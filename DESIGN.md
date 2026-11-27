@@ -951,6 +951,32 @@ practise standing in the door and stepping out, as at jump school.
     since an alias added to "All the Way" after it started stays empty in older saves.
     Retested: the conversation works (the author, 2026-11-27). So does the door run: the commands, the step out, the landing.
 
+#### The 34-foot tower
+
+The second half of jump school (the author, 2026-11-27): "exactly what it sounds like."
+
+- **The run:** a black hat at the bottom gives Nate his instructions. Nate climbs the tower,
+  and in the door **yells out his name and roster number** (a letter and three digits, as
+  "B325" or "A167"), then jumps. The harness catches him and he rides the cable down to the
+  berm.
+- **What the black hats grade:** a good door position, a good position in the air,
+  remembering to count in the air, and keeping his feet and knees together.
+- **True scale:** the door 34 ft (10.4 m) up.
+- **On the East Ramp past the mock door's pit** (the author agreed).
+- **Built, a first try (2026-11-27; `make_tower.py`, `scripts/esp/esp_tower.py`,
+  `DevilsTowerDoor.psc`):** a timber tower 31 m out from jump school's wall, the deck at 34 ft,
+  a plywood door shed on it (its door 1.2 x 2.4 m, bigger than the real one, so power armor fits
+  through it on the ride), four switchback flights up its west side with rails (ramps under the
+  treads), the cable 60 m east along the ramp to a post over an earth berm. **The ride:** no
+  zipline in vanilla, and script moves snap the player to navmesh, so Nate stands in the door on
+  an invisible platform (`DevilsTowerRide`) and the script carries him on it, as a vanilla
+  elevator carries the player: Step Out once, in power armor, standing in the door, and he yells
+  his name and roster number (a message naming the player through a Player alias on
+  `DevilsJumpSchoolTalk`; his roster number is fixed, B325, one of the author's examples); Step
+  Out again and the platform drops 3 m out of the door (the harness catching him), then slides
+  down the cable to the berm at 6 m/s. No harness or trolley to see yet, no black hat at the
+  bottom, no grading, no quest stage. To test: the climb, and whether the ride carries him.
+
 #### The bird is grounded
 
 The spine of the act: the C-130 needs an avionics part before it can fly, and the jump waits on

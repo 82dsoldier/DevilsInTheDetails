@@ -59,6 +59,9 @@ record of how it was made (DESIGN.md names several). The ones to know:
 - **`esp_airborne_talk.py`**: Sergeant Airborne's greetings moved into their own quest
   (`DevilsJumpSchoolTalk`) and given a conversation scene, so they show in dialogue. Run once,
   after `esp_jumpschool.py`; then `make_silent_voice.py` (it also installs the SEQ file).
+- **`esp_tower.py`**: the 34-foot tower (`make_tower.py`): the tower, its door activator, the ride's
+  platform and path markers, the yell message (and a Player alias on `DevilsJumpSchoolTalk`).
+  Run once, after `esp_airborne_talk.py`.
 
 The libraries:
 
