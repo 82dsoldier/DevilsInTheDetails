@@ -1073,6 +1073,10 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   follow him instead: moved onto him (Harness over his feet) over and over while he's on the
   cable, as fast as the game takes it, and put away a moment after he lands (unhooked, before he
   can walk off). The trolley still slides on the cable.
+- **Tested (the author, 2026-11-30): "They're vibrating and I fell off the platform again."**
+  Moved onto him every frame, the risers trailed a frame and shook, and the busy script made the
+  game hitch, which let the platform get ahead of him. Now they chase him instead: five times a
+  second, slid toward where he'll be (where he is plus how he's been moving), smooth between.
 
 #### The bird is grounded
 

@@ -28,6 +28,8 @@ ObjectReference Property Risers Auto Const
 {DevilsTowerRisersRef: the risers, hanging from the trolley to his shoulders; shown from the catch.}
 float Property Harness = 405.9 Auto Const
 {His feet under the cable (make_tower.py's HARNESS), game units: the trolley rides this far over him.}
+float Property ChaseStep = 0.2 Auto Const
+{Seconds between the risers' turns at catching up with him (see FollowFor).}
 
 Message Property YellMessage Auto Const Mandatory
 {DevilsTowerYell: his name (the Player alias) and his roster number, yelled.}
@@ -253,16 +255,47 @@ Function Jump(Actor player)
 EndFunction
 
 Function FollowFor(Actor player, float seconds)
-	{Waits, keeping the risers on his shoulders: moved onto him over and over, as fast as the
-	game takes them. The platform carries him in small slips and catch-ups, so risers sliding on
-	a path of their own came off his shoulders and back (tested 2026-11-30).}
-	float until = Utility.GetCurrentRealTime() + seconds
-	While Utility.GetCurrentRealTime() < until
-		If Risers && Risers.IsEnabled()
-			Risers.MoveTo(player, 0.0, 0.0, Harness, false)
-		Else
-			Utility.Wait(0.05)
+	{Waits, keeping the risers on his shoulders. The platform carries him in small slips and
+	catch-ups, so risers sliding on a path of their own came off his shoulders and back; moved
+	onto him every frame (MoveTo in a tight loop) they shook, and the busy script made the game
+	hitch and drop him off the platform (both tested 2026-11-30). So they chase him: every
+	ChaseStep seconds, slid toward where he'll be a step on (where he is, plus how he's been
+	moving), arriving as the next step starts; a few calls a step, and smooth between.}
+	float now = Utility.GetCurrentRealTime()
+	float until = now + seconds
+	float lastT = now
+	float lx = player.GetPositionX()
+	float ly = player.GetPositionY()
+	float lz = player.GetPositionZ()
+	While now < until
+		float step = ChaseStep
+		If until - now < step
+			step = until - now
 		EndIf
+		Utility.Wait(step)
+		now = Utility.GetCurrentRealTime()
+		If Risers && Risers.IsEnabled()
+			float px = player.GetPositionX()
+			float py = player.GetPositionY()
+			float pz = player.GetPositionZ()
+			float dt = now - lastT
+			If dt > 0.01
+				float tx = px + (px - lx) / dt * ChaseStep
+				float ty = py + (py - ly) / dt * ChaseStep
+				float tz = pz + Harness
+				float dx = tx - Risers.GetPositionX()
+				float dy = ty - Risers.GetPositionY()
+				float dz = tz - Risers.GetPositionZ()
+				float speed = Math.Sqrt(dx * dx + dy * dy + dz * dz) / ChaseStep
+				If speed > 1.0
+					Risers.TranslateTo(tx, ty, tz, 0.0, 0.0, Risers.GetAngleZ(), speed)
+				EndIf
+			EndIf
+			lx = px
+			ly = py
+			lz = pz
+		EndIf
+		lastT = now
 	EndWhile
 EndFunction
 
