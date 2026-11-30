@@ -995,6 +995,14 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   let him go from there, then locked his movement off it. Now the platform covers the shed's
   floor behind the door (1.1 m wide, 2 m deep), the check is that he stands on it, and the
   script traces each step to the Papyrus log (logging switched on in Fallout4Custom.ini).
+- **Third test (the author, 2026-11-30), with the log:** the platform moved the whole path (out
+  and down 3.6 m, the jerk, along the cable to the berm in 11 s), and he never moved: its top was
+  flush with the deck, so he stood on the deck. Now its top is 5 cm over the deck, it first
+  carries him straight out of the door past the deck's edge (by where he stands on it), then
+  drops; every point is offset by where he stands, so he hangs under the cable. The platform is
+  put back at its start whenever the tower's cell loads (a save keeps where it was moved). His
+  movement is free while he yells (to see whether locking it held his messages back: the yell and
+  the berm line came together, the yell about 13 s late, the whole time movement was off).
 
 #### The bird is grounded
 

@@ -5,11 +5,12 @@ the cable down to the berm.
 
 Nate stands on Platform, an invisible floor in the doorway whose collision is keyframed, so it
 slides and carries him (a fixed body only jumps to the end of a TranslateTo and leaves him
-behind: tested 2026-11-30). One use of the door ("Jump", in power armor, standing on it): he
-yells, and goes. The door's slab (this) is disabled; the platform drops out of the door past
+behind: tested 2026-11-30); its top is just over the deck, so he stands on it, not the deck. One
+use of the door ("Jump", in power armor, standing on it): he yells, and goes. The door's slab
+(this) is disabled; the platform carries him out of the door past the deck's edge, drops past
 Caught, jerks back up to it as the harness catches him, then slides down the cable to End on the
-berm. His movement is off from the yell to the berm, so he can't walk off it. Then it goes back
-up for the next man.
+berm. His movement is off from the step out to the berm, so he can't walk off it. Then it goes
+back up for the next man.
 
 Goes on the DevilsTowerDoorExit activator (an invisible slab across the doorway).}
 
@@ -36,6 +37,12 @@ float Property RideSpeed = 420.0 Auto Const
 {Units a second down the cable (6 m/s).}
 float Property YellSeconds = 2.0 Auto Const
 {From the yell to the jump.}
+float Property EdgeAhead = 63.0 Auto Const
+{The deck's edge outside the door, ahead of the platform's start (make_tower.py's path, "edge").}
+float Property Clear = 40.0 Auto Const
+{How far past the edge he's carried before the drop (his capsule in power armor, and some).}
+float Property StepSpeed = 150.0 Auto Const
+{Units a second, out of the door.}
 float Property PlatformX = 50.0 Auto Const
 float Property PlatformBack = 105.0 Auto Const
 float Property PlatformFront = 30.0 Auto Const
@@ -44,6 +51,13 @@ float Property PlatformFront = 30.0 Auto Const
 
 int doorState = 0                       ; 0 waiting, 1 jumping
 InputEnableLayer controls
+float standLy                           ; where he stood on the platform, along it (units)
+
+Event OnCellAttach()
+	If doorState == 0
+		Platform.MoveTo(StartMarker)      ; a save keeps where it was moved; the plugin may have changed
+	EndIf
+EndEvent
 
 Event OnActivate(ObjectReference akActionRef)
 	Actor player = Game.GetPlayer()
@@ -69,6 +83,7 @@ bool Function OnPlatform(Actor player)
 	float lx = dx * Math.Cos(h) - dy * Math.Sin(h)
 	float ly = dx * Math.Sin(h) + dy * Math.Cos(h)
 	Trace("door used: player at local " + lx + ", " + ly + ", " + dz + " from the platform")
+	standLy = ly
 	Return Math.Abs(lx) <= PlatformX && ly >= -PlatformBack && ly <= PlatformFront && Math.Abs(dz) <= 40.0
 EndFunction
 
@@ -85,25 +100,33 @@ Function Jump(Actor player)
 	TracePlatform("jump")
 	PlayerAlias.ForceRefTo(player)
 	YellMessage.Show()
-	controls = InputEnableLayer.Create()
-	controls.EnableMovement(false)
-	Trace("yelled, movement off")
+	Trace("yelled")
 	Utility.Wait(YellSeconds)
 
+	controls = InputEnableLayer.Create()
+	controls.EnableMovement(false)
 	Disable()
 	float a = Platform.GetAngleZ()
-	float cx = CaughtMarker.GetPositionX()
-	float cy = CaughtMarker.GetPositionY()
+	float ux = Math.Sin(a)                ; the platform's +y, out of the door
+	float uy = Math.Cos(a)
+	; Out of the door, past the deck's edge, then every point offset by where he stands on it, so
+	; he (not the platform's origin) drops to Caught and rides to End.
+	float out = EdgeAhead + Clear - standLy
+	float sz = StartMarker.GetPositionZ()
+	TracePlatform("step out " + out)
+	Platform.TranslateTo(StartMarker.GetPositionX() + ux * out, StartMarker.GetPositionY() + uy * out, sz, 0.0, 0.0, a, StepSpeed)
+	Utility.Wait(out / StepSpeed + 0.05)
+	float cx = CaughtMarker.GetPositionX() - ux * standLy
+	float cy = CaughtMarker.GetPositionY() - uy * standLy
 	float cz = CaughtMarker.GetPositionZ()
-	float fall = StartMarker.GetDistance(CaughtMarker) + Overshoot
 	TracePlatform("drop")
 	Platform.TranslateTo(cx, cy, cz - Overshoot, 0.0, 0.0, a, DropSpeed)
-	Utility.Wait(fall / DropSpeed + 0.05)
+	Utility.Wait((sz - cz + Overshoot) / DropSpeed + 0.1)
 	TracePlatform("jerk")
 	Platform.TranslateTo(cx, cy, cz, 0.0, 0.0, a, JerkSpeed)
 	Utility.Wait(Overshoot / JerkSpeed + 0.15)
 	TracePlatform("ride")
-	Platform.TranslateTo(EndMarker.GetPositionX(), EndMarker.GetPositionY(), EndMarker.GetPositionZ(), 0.0, 0.0, a, RideSpeed)
+	Platform.TranslateTo(EndMarker.GetPositionX() - ux * standLy, EndMarker.GetPositionY() - uy * standLy, EndMarker.GetPositionZ(), 0.0, 0.0, a, RideSpeed)
 	float ride = CaughtMarker.GetDistance(EndMarker) / RideSpeed + 0.3
 	float t0 = Utility.GetCurrentRealTime()
 	While Utility.GetCurrentRealTime() - t0 < ride

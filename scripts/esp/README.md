@@ -75,3 +75,5 @@ The libraries:
 
 Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, the game at
 `C:/Steam/steamapps/common/Fallout 4`); change them to yours.
+- **`esp_airborne_lines.py`**: Sergeant Airborne's lines corrected in place (and in the voice
+  lists). Safe to run again.

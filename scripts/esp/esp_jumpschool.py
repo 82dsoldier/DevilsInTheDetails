@@ -171,7 +171,7 @@ take_on = vmad("DevilsTopicStage", [prop_obj("MyQuest", quest.fid), prop_int("St
 infos = [
     greeting(["You're not one of mine. Brannock's line is two doors down."], [me, done(10, 0.0)]),
     greeting(["You're Brannock's latest? He sends me the best the wasteland has to offer. God help us all.",
-              "Get in your rig, get up those steps and into my door. Move like you've got somewhere to be."],
+              "Get in your rig, get up those steps and into my door. Move like you have a purpose!"],
              [me, done(10, 1.0), done(15, 0.0)], take_on),
     greeting(["That door's not going to jump itself, recruit. Rig on, up the steps, and into my door."],
              [me, done(15, 1.0), done(20, 0.0)]),

@@ -251,18 +251,22 @@ def parts(length):
     # the rider drops DROP as he goes out, then the harness has him, his feet HARNESS under the
     # cable, down to the berm's top.
     cz = lambda y: a[2] + (b[2] - a[2]) * (y - a[1]) / (b[1] - a[1])
-    start = (0.0, sy1 - 0.6, DECK_Z)
+    start = (0.0, sy1 - 0.6, DECK_Z + RIDE_RAISE)          # just over the deck, so he stands on it
     out_y = sy1 + 1.2
     caught = (0.0, out_y, cz(out_y) - HARNESS)
     end_y = yc + BERM_L / 2 - 1.0
     berm_top = BERM_H * (math.cos(min(1, abs(end_y - yc) / (BERM_L / 2 * 1.3)) * math.pi / 2) ** 1.5) - 0.1
     end = (0.0, end_y, max(berm_top, cz(end_y) - HARNESS))
-    return built, {"start": start, "caught": caught, "end": end, "berm": (0.0, yc, BERM_H)}
+    # edge: the deck's edge outside the door, ahead of the start (the platform slides him past it
+    # before it drops).
+    return built, {"start": start, "caught": caught, "end": end, "berm": (0.0, yc, BERM_H),
+                   "edge": (0.0, hy, DECK_Z)}
 
 
 # The ride's platform round its origin (its top, at the path's start): the doorway's width, from
 # the door back RIDE_BACK into the shed, so where he stands to use the door he's on it.
 RIDE_X, RIDE_BACK, RIDE_FRONT = 0.55, 1.4, 0.6
+RIDE_RAISE = 0.05
 
 
 def ride_platform():
