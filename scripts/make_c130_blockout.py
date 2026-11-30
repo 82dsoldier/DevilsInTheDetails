@@ -1217,9 +1217,19 @@ def tarmac_parts():
     return {"apron": ("tarmac", False, m)}
 
 
-def write_nif(path, root_name, built, s, tex, pyn, prefix="c130", materials=None):
+# A keyframed body's hknpMotionCinfo, from vanilla's PowerLiftCart01.nif (Mass Fusion's lift
+# cart, a platform that carries the player): inverse mass and inertia 0 (moved only by the
+# engine), centre of mass zeroed. Its layer is animated static (collision filter 2).
+KEYFRAMED_CINFO = bytes.fromhex(
+    "ffff0100000000000000803ff0ff7f5ff0ff7f5f" + "00" * 44
+    + "000000000000000000000000ffff7f3f" + "00" * 32)
+
+
+def write_nif(path, root_name, built, s, tex, pyn, prefix="c130", materials=None, keyframed=False):
     """One static model from {name: (material, collides, Mesh)}: material None is collision only.
-    Other models built with this file's Mesh pass their own texture prefix and materials."""
+    Other models built with this file's Mesh pass their own texture prefix and materials.
+    keyframed: the collision is a body the engine can slide (TranslateTo), carrying whatever
+    stands on it; a fixed body only jumps to the end (DESIGN.md, the C-130's doors)."""
     materials = MATERIALS if materials is None else materials
     NifFile, NiShapeBuf, PynBufferTypes, BSXFlags, bhkPhysicsSystem, CollisionShape, \
         PhysicsProps, pack_shapes, HAVOC_SCALE_FACTOR, SF1, SF2 = pyn
@@ -1266,14 +1276,16 @@ def write_nif(path, root_name, built, s, tex, pyn, prefix="c130", materials=None
     if not coll_verts:                   # nothing to bump into (the open door): no collision
         nif.save()
         return
-    physics = PhysicsProps(is_dynamic=False,
+    physics = PhysicsProps(is_dynamic=keyframed,
                            body_props_raw=bytes.fromhex("00ff003f003fcd3e01024c3deeff7f7f"),
-                           collision_filter_info=1)
+                           collision_filter_info=2 if keyframed else 1,
+                           motion_cinfo_raw=KEYFRAMED_CINFO if keyframed else b"")
     packed = pack_shapes([CollisionShape(shape_type="compressed_mesh", name="collision",
                                          transform=None, verts=coll_verts, faces=coll_tris,
                                          convex_radius=0.0, children=[], physics=physics)])
-    # BSX "has Havok" (2) plus 128, and collision flags 128, as vanilla statics have them.
-    BSXFlags.New(nif, flags=130, parent=nif.root)
+    # BSX "has Havok" (2) plus 128, and collision flags 128, as vanilla statics have them; a
+    # keyframed one "animated" (1), Havok, "complex" (8), as the lift cart (less its marker bit).
+    BSXFlags.New(nif, flags=0x0B if keyframed else 130, parent=nif.root)
     coll = nif.root.add_collision(None, flags=128,
                                   collision_type=PynBufferTypes.bhkNPCollisionObjectBufType,
                                   body_id=0)

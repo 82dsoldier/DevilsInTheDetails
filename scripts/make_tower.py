@@ -22,7 +22,7 @@ ground; +y along the cable, away from the tower; z up):
 Everything has collision but the steps (ramps instead) and the cable.
 
 Also writes TowerRide.nif: the invisible platform that carries the rider out of the door and
-down the cable (its script moves it), and out/hanscom/tower.json: where to place the tower, and
+down the cable (its script moves it; its body is keyframed, so it slides and carries him), and out/hanscom/tower.json: where to place the tower, and
 the ride's path (the platform's positions, model coordinates in game units).
 
 Writes:
@@ -300,7 +300,8 @@ def main():
     nif = mesh_dir / "Tower34.nif"
     c130.write_nif(nif, "Tower34", built, s, tex, pyn, prefix="mock", materials=MATERIALS)
     ride = mesh_dir / "TowerRide.nif"
-    c130.write_nif(ride, "TowerRide", ride_platform(), s, tex, pyn, prefix="mock", materials=MATERIALS)
+    c130.write_nif(ride, "TowerRide", ride_platform(), s, tex, pyn, prefix="mock", materials=MATERIALS,
+                   keyframed=True)
     door = mesh_dir / "TowerDoor.nif"
     slab = door_slab()
     c130.write_nif(door, "TowerDoor", slab, s, tex, pyn, prefix="mock", materials=MATERIALS)

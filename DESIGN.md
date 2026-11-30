@@ -976,6 +976,19 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   Out again and the platform drops 3 m out of the door (the harness catching him), then slides
   down the cable to the berm at 6 m/s. No harness or trolley to see yet, no black hat at the
   bottom, no grading, no quest stage. To test: the climb, and whether the ride carries him.
+- **First test (the author, 2026-11-30): it didn't work.** Two presses of Step Out were
+  confusing (and it wasn't clear whether the press or walking out set the platform off); the drop
+  had no jerk as the harness caught him; the platform then sat several seconds and, when it
+  moved along the cable, left him behind to fall. The platform's collision was a fixed body, and
+  the engine won't slide a fixed body with TranslateTo (the C-130's doors taught this): it jumps
+  it to the end.
+- **Second try (2026-11-30):** the platform's collision is now a keyframed body on the animated
+  static layer, as vanilla's Mass Fusion lift cart (`PowerLiftCart01.nif`) has it, which the
+  engine slides and which carries what stands on it (`write_nif(..., keyframed=True)` in
+  make_c130_blockout.py). One press: the prompt is **Jump**, and he yells, then two seconds later
+  goes (`esp_tower_jump.py`). The platform drops 0.5 m past the catch and jerks back up to it
+  (the harness), then rides the cable. His movement is off from the yell to the berm, so he
+  can't walk off it.
 
 #### The bird is grounded
 

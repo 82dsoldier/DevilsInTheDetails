@@ -171,7 +171,7 @@ vm = (struct.pack("<hhH", 6, 2, 1) + ws("DevilsTowerDoor") + b"\x00" + struct.pa
 door = new_rec("ACTI", new_fid(), [(b"EDID", z("DevilsTowerDoorExit")), (b"VMAD", vm),
                                    (b"OBND", struct.pack("<6h", *tw["door_bounds"])), (b"FULL", z("Tower Door")),
                                    (b"MODL", z(tw["door_nif"])), (b"MODT", jd[b"MODT"]), (b"PNAM", jd[b"PNAM"]),
-                                   (b"ATTX", z("Step Out")), (b"FNAM", b"\x00\x00")])
+                                   (b"ATTX", z("Jump")), (b"FNAM", b"\x00\x00")])
 group(b"ACTI").kids.append(door)
 door_ref = new_rec("REFR", new_fid(), [(b"NAME", fid4(door.fid)), (b"DATA", data(X, Y, Z))], 0x400)
 g8.kids.append(door_ref)

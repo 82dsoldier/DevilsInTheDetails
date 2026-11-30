@@ -62,6 +62,8 @@ record of how it was made (DESIGN.md names several). The ones to know:
 - **`esp_tower.py`**: the 34-foot tower (`make_tower.py`): the tower, its door activator, the ride's
   platform and path markers, the yell message (and a Player alias on `DevilsJumpSchoolTalk`).
   Run once, after `esp_airborne_talk.py`.
+- **`esp_tower_jump.py`**: the tower door's prompt made "Jump" (one press: yell, then go).
+  Safe to run again.
 
 The libraries:
 
