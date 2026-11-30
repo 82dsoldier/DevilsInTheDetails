@@ -9,7 +9,7 @@ them can skip it.
   3  the breach in the perimeter fence}
 
 GlobalVariable Property Trust Auto Const Mandatory
-{DevilsTrust: how many tasks are done.}
+{DevilsTrustCount: how many tasks are done.}
 GlobalVariable Property TrustGoal Auto Const Mandatory
 {DevilsTrustGoal: how many open the settlement.}
 Quest Property Recruiting Auto Const

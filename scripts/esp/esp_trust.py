@@ -3,7 +3,8 @@ settlement, shown to the player as an objective, and jump school is one of them 
 makes them airborne"). Decided: visible ("Earn the Devils' trust (1/3)"), any 3 of the 4 (jump
 school, the recruits, the leak, the fence breach), and jump school counts on passing the tower.
 
-  - Globals DevilsTrust (the count, 0) and DevilsTrustGoal (3; one number to change).
+  - Globals DevilsTrustCount (the count, 0; not DevilsTrust, the quest's editor ID: a clash
+    showed "[..]") and DevilsTrustGoal (3; one number to change).
   - Quest DevilsTrust, "Sympathy for the Devils": start-game enabled, script DevilsTrust (Earn(n) counts
     task n once). Stage 10 (the first task) shows objective 10, "Earn the Devils' trust (n/3)",
     the numbers from the globals (QTGL); stage 100 (trusted) completes it, and the quest.
@@ -18,7 +19,7 @@ import vmadlib
 
 TEMPLATE = 0x01008B42
 GOAL = 3
-OBJ = "Earn the Devils' trust (<Global=DevilsTrust>/<Global=DevilsTrustGoal>)"
+OBJ = "Earn the Devils' trust (<Global=DevilsTrustCount>/<Global=DevilsTrustGoal>)"
 LOG_10 = ("The Devils don't give anything away. But they keep count of who's been useful to them, and "
           "being useful to them looks like it might pay.")
 LOG_100 = "The Devils trust me now, as far as they trust anyone. Somebody up the chain should hear about it."
@@ -68,7 +69,7 @@ def add_props(rec, script, props):
     rec.set_body(pack_subs([(t, vmadlib.build(ver_, fmt, scripts, rest) if t == b"VMAD" else v) for t, v in s]))
 
 
-trust = new_rec("GLOB", new_fid(), [(b"EDID", z("DevilsTrust")), (b"FNAM", b"s"), (b"FLTV", struct.pack("<f", 0))])
+trust = new_rec("GLOB", new_fid(), [(b"EDID", z("DevilsTrustCount")), (b"FNAM", b"s"), (b"FLTV", struct.pack("<f", 0))])
 goal = new_rec("GLOB", new_fid(), [(b"EDID", z("DevilsTrustGoal")), (b"FNAM", b"s"),
                                    (b"FLTV", struct.pack("<f", GOAL))])
 group(b"GLOB").kids += [trust, goal]

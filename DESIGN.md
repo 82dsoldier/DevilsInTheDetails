@@ -872,7 +872,7 @@ also sent out to bring in recruits.
   tasks, and it's shown, not hidden: a quest, "Sympathy for the Devils" (the author's title, after the Rolling Stones), with the objective "Earn the
   Devils' trust (1/3)". Four tasks count, each once: **jump school** (passing the 34-foot tower;
   "it officially makes them airborne"), **the recruits**, **the leak**, **the fence breach**.
-  **Any three** open the settlement, so one can be skipped. Built: globals `DevilsTrust` (the
+  **Any three** open the settlement, so one can be skipped. Built: globals `DevilsTrustCount` (the
   count) and `DevilsTrustGoal` (3, the one number to change), quest `DevilsTrust` (script
   `DevilsTrust.psc`: `Earn(n, news)` counts task n once; 0 jump school, 1 recruits, 2 leak,
   3 breach), stage 10 (the first task) showing objective 10, stage 100 (trusted) completing it
