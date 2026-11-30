@@ -1054,6 +1054,19 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   You passed my tower," stage 30, 100 XP. The objectives' markers: him for "Report to the
   34-foot tower", the tower door for the jump (aliases 3 and 4, filled by the scripts as the
   objectives show, for saves from before). Nothing follows stage 30 yet.
+- **The trolley and risers (2026-11-30; `make_tower.py`'s TowerTrolley.nif and TowerRisers.nif,
+  `scripts/esp/esp_tower_trolley.py`):** a pulley block on the cable (two grooved wheels on top
+  of it between steel side plates, their axles, a bolt and a shackle under it), tilted with the
+  cable, waiting just past the anchor over the door; and two olive drab risers (the C-130
+  harness's webbing) from its shackle to his shoulders (1.85 m over his feet, in power armor).
+  Neither has collision; both are invisible-named activators, so no prompt. On the jump the
+  trolley runs out along the cable while he goes out and falls, to be over him as he's caught;
+  the risers show at the catch (they'd be slack before it, so they're hidden till then), and
+  both ride the cable over him at his speed, step for step with the platform. When he's walked
+  off, the risers are put away and the trolley goes back to the anchor (also whenever the
+  tower's cell loads). Nothing shows on him: worn gear doesn't show on power armor. To test:
+  whether they move at all (TranslateTo on a model without collision), and whether they stay
+  over him.
 
 #### The bird is grounded
 

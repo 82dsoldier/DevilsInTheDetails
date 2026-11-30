@@ -26,7 +26,8 @@ down the cable (its script moves it; its body is keyframed, so it slides and car
 the ride's path (the platform's positions, model coordinates in game units).
 
 Writes:
-  out/hanscom/mod/Meshes/DevilsInTheDetails/Hanscom/Tower34.nif, TowerRide.nif
+  out/hanscom/mod/Meshes/DevilsInTheDetails/Hanscom/Tower34.nif, TowerRide.nif, TowerDoor.nif,
+  TowerTrolley.nif (the trolley on the cable), TowerRisers.nif (the risers from it to the rider)
   out/hanscom/mod/Textures/DevilsInTheDetails/Hanscom/mock_{steel,earth}{,_n,_s}.dds (the
   other materials are the mock door's, make_mock_door.py)
   out/hanscom/tower.json
@@ -285,6 +286,78 @@ def ride_platform():
     return {"platform": (None, True, m)}
 
 
+SHOULDER = 1.85                 # his shoulders over his feet, in power armor: where the risers end
+TROLLEY_PARK = 0.45             # the trolley waits on the cable this far past the anchor's start
+
+
+def cable_ends(length):
+    """The cable's two ends (make the same as parts())."""
+    sy1 = TOWER_Y / 2 - 0.3
+    return (0.0, sy1 + 0.1, DECK_Z + DOOR_H + CABLE_UP), (0.0, length, CABLE_END)
+
+
+def obox(m, f, x0, x1, a0, a1, u0, u1):
+    """A box in a tilted frame: f(x, along, up) gives a point; faces' normals from the corners."""
+    c = {(i, j, k): f((x0, x1)[i], (a0, a1)[j], (u0, u1)[k]) for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+    mid = [sum(p[n] for p in c.values()) / 8 for n in range(3)]
+    for quad in (((0, 0, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1)), ((1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)),
+                 ((0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)), ((0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1)),
+                 ((0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)), ((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1))):
+        pts = [c[q] for q in quad]
+        fc = [sum(p[n] for p in pts) / 4 for n in range(3)]
+        nv = [fc[n] - mid[n] for n in range(3)]
+        ln = math.sqrt(sum(v * v for v in nv)) or 1.0
+        nv = tuple(v / ln for v in nv)
+        m.quad(*[m.vert(p, nv, (p[1] / 0.2, p[2] / 0.2)) for p in pts])
+
+
+def trolley(length):
+    """The trolley that rides the cable (the author, 2026-11-30: next after the ride), round its
+    origin on the cable: two grooved wheels on top of the cable between steel side plates, their
+    axles through them, and a shackle under it all for the risers. Tilted with the cable, so the
+    script slides it along without turning it. No collision. Returns (parts, the shackle's bottom,
+    in the model's frame, where the risers hang from)."""
+    a, b = cable_ends(length)
+    dy, dz = b[1] - a[1], b[2] - a[2]
+    ln = math.hypot(dy, dz)
+    t = (dy / ln, dz / ln)                       # along the cable, down it
+    n = (-t[1], t[0])                            # square to it, up
+    f = lambda x, al, up: (x, al * t[0] + up * n[0], al * t[1] + up * n[1])
+    m = c130.Mesh()
+    R = 0.055                                    # wheel radius; the cable's is 0.015
+    for al in (-0.1, 0.1):
+        m.tube(f(-0.02, al, 0.015 + R), f(0.02, al, 0.015 + R), R, steps=14, caps=True)       # wheel
+        m.tube(f(-0.045, al, 0.015 + R), f(0.045, al, 0.015 + R), 0.012, steps=8, caps=True)   # axle
+    for x0, x1 in ((-0.033, -0.025), (0.025, 0.033)):
+        obox(m, f, x0, x1, -0.18, 0.18, -0.13, 0.11)                                         # plates
+    m.tube(f(-0.045, 0.0, -0.1), f(0.045, 0.0, -0.1), 0.014, steps=8, caps=True)              # the bolt
+    obox(m, f, -0.018, 0.018, -0.03, 0.03, -0.21, -0.09)                                     # shackle
+    return {"trolley": ("steel", False, m)}, f(0.0, 0.0, -0.21)
+
+
+def risers(top):
+    """The risers, round the same origin as the trolley (on the cable), hanging straight down
+    from its shackle (top) to his shoulders, SHOULDER over his feet, which hang HARNESS under the
+    cable; a little behind his middle, either side. Olive drab webbing (the C-130 harness's), one
+    flat strap each, double-sided. No collision. Shown only once the harness has caught him."""
+    m = c130.Mesh()
+    W = 0.044
+    for side in (-1, 1):
+        p0 = top
+        p1 = (side * 0.25, -0.12, -(HARNESS - SHOULDER))
+        d = [p1[i] - p0[i] for i in range(3)]
+        ln = math.sqrt(sum(v * v for v in d))
+        d = [v / ln for v in d]
+        w = (-d[2], 0.0, d[0])                   # across the strap, square to it
+        wl = math.hypot(w[0], w[2])
+        w = (w[0] / wl * W / 2, 0.0, w[2] / wl * W / 2)
+        nrm = (0.0, 1.0, 0.0)
+        q = [m.vert((p[0] + s * w[0], p[1], p[2] + s * w[2]), nrm, (u, (s + 1) / 2))
+             for p, u in ((p0, 0.0), (p1, ln / 0.25)) for s in (-1, 1)]
+        m.quad(q[0], q[1], q[3], q[2])
+    return {"risers": ("harness", False, m)}
+
+
 def door_slab():
     """The tower door's activator: an invisible slab across the doorway, just inside it, in the
     tower's frame (placed as the tower is). Its script disables it while the platform carries
@@ -324,7 +397,21 @@ def main():
     door = mesh_dir / "TowerDoor.nif"
     slab = door_slab()
     c130.write_nif(door, "TowerDoor", slab, s, tex, pyn, prefix="mock", materials=MATERIALS)
-    files += [nif, ride, door]
+    tparts, shackle = trolley(args.length)
+    tnif = mesh_dir / "TowerTrolley.nif"
+    c130.write_nif(tnif, "TowerTrolley", tparts, s, tex, pyn, prefix="mock", materials=MATERIALS)
+    rparts = risers(shackle)
+    rnif = mesh_dir / "TowerRisers.nif"
+    ctex = "textures\\" + c130.MOD_PATH.replace("/", "\\")            # the C-130's harness webbing
+    c130.write_nif(rnif, "TowerRisers", rparts, s, ctex, pyn)
+    files += [nif, ride, door, tnif, rnif]
+    ca, cb = cable_ends(args.length)
+    park_y = ca[1] + TROLLEY_PARK
+    park = (0.0, park_y, ca[2] + (cb[2] - ca[2]) * (park_y - ca[1]) / (cb[1] - ca[1]))
+
+    def mbounds(parts_):
+        v = np.array([p for _, _, m in parts_.values() for p in m.verts]) * s
+        return [int(math.floor(c)) for c in v.min(axis=0)] + [int(math.ceil(c)) for c in v.max(axis=0)]
     dv = np.array(slab["activation"][2].verts) * s
     door_bounds = [int(math.floor(v)) for v in dv.min(axis=0)] + [int(math.ceil(v)) for v in dv.max(axis=0)]
     allv = np.array([v for _, _, m in built.values() for v in m.verts]) * s
@@ -336,6 +423,9 @@ def main():
             "ride_bounds": [round(-RIDE_X * s), round(-RIDE_BACK * s), -8, round(RIDE_X * s), round(RIDE_FRONT * s), round(RIDE_WALL * s)],
             "ride_area": [RIDE_X * s, RIDE_BACK * s, RIDE_FRONT * s], "length_m": args.length,
             "door_nif": f"{MOD_PATH}/TowerDoor.nif".replace("/", "\\"), "door_bounds": door_bounds,
+            "trolley_nif": f"{MOD_PATH}/TowerTrolley.nif".replace("/", "\\"), "trolley_bounds": mbounds(tparts),
+            "risers_nif": f"{MOD_PATH}/TowerRisers.nif".replace("/", "\\"), "risers_bounds": mbounds(rparts),
+            "trolley_park": [round(c * s, 1) for c in park], "harness": round(HARNESS * s, 1),
             "path": {k: [round(c * s, 1) for c in v] for k, v in path.items()}}
     (out / "tower.json").write_text(json.dumps(info, indent=1))
     tris = sum(len(m.tris) for _, _, m in built.values())

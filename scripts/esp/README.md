@@ -86,3 +86,6 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_trust.py`**: the Devils' trust, the count toward the settlement ("Earn the Devils'
   trust (1/3)"): globals, the quest `DevilsTrust` and its script, jump school counted at the
   tower. Run once.
+- **`esp_tower_trolley.py`**: the 34-foot tower's trolley on the cable and the risers from it
+  (`make_tower.py`'s TowerTrolley.nif, TowerRisers.nif), and the tower door's script told of
+  them. Run once.

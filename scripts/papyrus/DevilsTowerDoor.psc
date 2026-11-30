@@ -22,6 +22,13 @@ ObjectReference Property StartMarker Auto Const Mandatory
 ObjectReference Property CaughtMarker Auto Const Mandatory
 ObjectReference Property EndMarker Auto Const Mandatory
 
+ObjectReference Property Trolley Auto Const
+{DevilsTowerTrolleyRef: the pulley block on the cable, waiting by the anchor (its editor place).}
+ObjectReference Property Risers Auto Const
+{DevilsTowerRisersRef: the risers, hanging from the trolley to his shoulders; shown from the catch.}
+float Property Harness = 405.9 Auto Const
+{His feet under the cable (make_tower.py's HARNESS), game units: the trolley rides this far over him.}
+
 Message Property YellMessage Auto Const Mandatory
 {DevilsTowerYell: his name (the Player alias) and his roster number, yelled.}
 
@@ -69,6 +76,7 @@ float standLy                           ; where he stood on the platform, along 
 Event OnCellAttach()
 	If doorState == 0
 		Platform.MoveTo(StartMarker)      ; a save keeps where it was moved; the plugin may have changed
+		ParkTrolley()
 	EndIf
 EndEvent
 
@@ -154,14 +162,29 @@ Function Jump(Actor player)
 	; he (not the platform's origin) drops to Caught and rides to End.
 	float out = EdgeAhead + Clear - standLy
 	float sz = StartMarker.GetPositionZ()
+	float cz = CaughtMarker.GetPositionZ()
+	; The trolley runs out along the cable while he goes out and falls, to be over him as the
+	; risers come taut.
+	float fallTime = out / StepSpeed + (sz - cz + Overshoot) / DropSpeed
+	If Trolley
+		float tx = CaughtMarker.GetPositionX()
+		float ty = CaughtMarker.GetPositionY()
+		float tz = cz + Harness
+		float run = Math.Sqrt((tx - Trolley.GetPositionX()) * (tx - Trolley.GetPositionX()) + (ty - Trolley.GetPositionY()) * (ty - Trolley.GetPositionY()) + (tz - Trolley.GetPositionZ()) * (tz - Trolley.GetPositionZ()))
+		Trolley.TranslateTo(tx, ty, tz, 0.0, 0.0, Trolley.GetAngleZ(), run / fallTime)
+	EndIf
 	Platform.TranslateTo(StartMarker.GetPositionX() + ux * out, StartMarker.GetPositionY() + uy * out, sz, 0.0, 0.0, a, StepSpeed)
 	Utility.Wait(out / StepSpeed)
 	float cx = CaughtMarker.GetPositionX() - ux * standLy
 	float cy = CaughtMarker.GetPositionY() - uy * standLy
-	float cz = CaughtMarker.GetPositionZ()
 	TracePlatform("drop")
 	Platform.TranslateTo(cx, cy, cz - Overshoot, 0.0, 0.0, a, DropSpeed)
 	Utility.Wait((sz - cz + Overshoot) / DropSpeed)
+	; Taut: the risers, from the trolley down to him.
+	If Trolley && Risers
+		Risers.MoveTo(Trolley)
+		Risers.Enable()
+	EndIf
 	; The opening shock: snapped up, then bouncing in the harness, a little less each time.
 	Platform.TranslateTo(cx, cy, cz + Overshoot * 0.3, 0.0, 0.0, a, SnapSpeed)
 	Utility.Wait(Overshoot * 1.3 / SnapSpeed)
@@ -191,6 +214,15 @@ Function Jump(Actor player)
 			speed = RideSpeed * 1.1
 		EndIf
 		Platform.TranslateTo(cx + (ex - cx) * f1, cy + (ey - cy) * f1, cz + (ez - cz) * f1, 0.0, 0.0, a, speed)
+		If Trolley                        ; over him on the cable, the same run
+			float rx = CaughtMarker.GetPositionX() + (EndMarker.GetPositionX() - CaughtMarker.GetPositionX()) * f1
+			float ry = CaughtMarker.GetPositionY() + (EndMarker.GetPositionY() - CaughtMarker.GetPositionY()) * f1
+			float rz = cz + (ez - cz) * f1 + Harness
+			Trolley.TranslateTo(rx, ry, rz, 0.0, 0.0, Trolley.GetAngleZ(), speed)
+			If Risers
+				Risers.TranslateTo(rx, ry, rz, 0.0, 0.0, Risers.GetAngleZ(), speed)
+			EndIf
+		EndIf
 		Utility.Wait(pathLen * (f1 - f0) / speed)
 		TracePlatform("riding " + i)
 		f0 = f1
@@ -214,6 +246,19 @@ Function Jump(Actor player)
 	TracePlatform("off")
 	Platform.StopTranslation()
 	Platform.MoveTo(StartMarker)
+	ParkTrolley()
 	Enable()
 	doorState = 0
+EndFunction
+
+Function ParkTrolley()
+	{The trolley back by the anchor, the risers put away, for the next man.}
+	If Risers
+		Risers.StopTranslation()
+		Risers.Disable()
+	EndIf
+	If Trolley
+		Trolley.StopTranslation()
+		Trolley.MoveToMyEditorLocation()
+	EndIf
 EndFunction
