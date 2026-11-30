@@ -9,8 +9,8 @@ behind: tested 2026-11-30); its top is just over the deck, so he stands on it, n
 use of the door ("Jump", in power armor, standing on it): he yells, and goes. The door's slab
 (this) is disabled; the platform carries him out of the door past the deck's edge, drops past
 Caught, snaps back up and bounces as the harness catches him (the author found it too smooth),
-then rides down the cable to End in stretches, picking up speed and bobbing, and stops short on
-the berm. His first jump gives XP. His movement is off from the step out to the berm, so he can't walk off it. Then it goes
+then rides down the cable to End, picking up speed, and stops short on the berm. The platform
+has invisible walls at its front and sides, so he can't slide off it. His first jump gives XP. His movement is off from the step out to the berm, so he can't walk off it. Then it goes
 back up for the next man.
 
 Goes on the DevilsTowerDoorExit activator (an invisible slab across the doorway).}
@@ -36,13 +36,7 @@ float Property Overshoot = 55.0 Auto Const
 float Property SnapSpeed = 800.0 Auto Const
 {The snap back up: the opening shock.}
 float Property RideSpeed = 420.0 Auto Const
-{Units a second down the cable, on average (6 m/s): it starts slower and picks up.}
-float Property Bob = 22.0 Auto Const
-{Units he bounces in the harness at the start of the ride, dying away as he goes.}
-float Property BobPeriod = 1.4 Auto Const
-{Seconds a bounce takes.}
-float Property Step = 0.35 Auto Const
-{Seconds a stretch of the ride takes (the platform's moved in stretches, to bounce him).}
+{Units a second down the cable (6 m/s): it starts at 0.7 of that, and ends at 1.1.}
 float Property StepSpeed = 260.0 Auto Const
 {Units a second, out of the door: a hard exit.}
 float Property YellSeconds = 2.0 Auto Const
@@ -141,38 +135,31 @@ Function Jump(Actor player)
 	Platform.TranslateTo(cx, cy, cz, 0.0, 0.0, a, SnapSpeed * 0.35)
 	Utility.Wait(Overshoot * 0.35 / (SnapSpeed * 0.35))
 
-	; Down the cable in stretches: slow off the anchor, picking up, bobbing as he goes.
+	; Down the cable, picking up speed in steps. Only ever faster: a change of speed or direction
+	; on the way lifts him off the platform for an instant, and he's left behind a little each
+	; time (bobbing in stretches dropped him off halfway, 2026-11-30).
 	float ex = EndMarker.GetPositionX() - ux * standLy
 	float ey = EndMarker.GetPositionY() - uy * standLy
 	float ez = EndMarker.GetPositionZ()
 	float pathLen = CaughtMarker.GetDistance(EndMarker)
-	float run = 0.0                       ; how far along, units
-	float px = cx
-	float py = cy
-	float pz = cz
-	float time = 0.0
 	TracePlatform("ride")
-	While run < pathLen
-		float speed = RideSpeed * (0.45 + 0.75 * Math.Sqrt(run / pathLen))
-		run += speed * Step
-		If run > pathLen
-			run = pathLen
+	float f0 = 0.0
+	int i = 0
+	While i < 3
+		float f1 = 0.15
+		float speed = RideSpeed * 0.7
+		If i == 1
+			f1 = 0.4
+			speed = RideSpeed * 0.9
+		ElseIf i == 2
+			f1 = 1.0
+			speed = RideSpeed * 1.1
 		EndIf
-		time += Step
-		float f = run / pathLen
-		float lift = 0.0
-		If run < pathLen
-			lift = Bob * (1.0 - 0.7 * f) * Math.Sin(360.0 * time / BobPeriod)
-		EndIf
-		float nx = cx + (ex - cx) * f
-		float ny = cy + (ey - cy) * f
-		float nz = cz + (ez - cz) * f + lift
-		float d = Math.Sqrt((nx - px) * (nx - px) + (ny - py) * (ny - py) + (nz - pz) * (nz - pz))
-		Platform.TranslateTo(nx, ny, nz, 0.0, 0.0, a, d / Step)
-		Utility.Wait(Step)
-		px = nx
-		py = ny
-		pz = nz
+		Platform.TranslateTo(cx + (ex - cx) * f1, cy + (ey - cy) * f1, cz + (ez - cz) * f1, 0.0, 0.0, a, speed)
+		Utility.Wait(pathLen * (f1 - f0) / speed)
+		TracePlatform("riding " + i)
+		f0 = f1
+		i += 1
 	EndWhile
 	; Into the berm: stopped short.
 	Platform.TranslateTo(ex, ey, ez - 12.0, 0.0, 0.0, a, 300.0)

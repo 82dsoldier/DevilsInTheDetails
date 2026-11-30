@@ -1021,6 +1021,13 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   up and bouncing twice, the ride down the cable in 0.35 s stretches, slow off the anchor and
   picking up, bobbing in the harness and dying away, and a short stop into the berm. The yell is
   his name and roster number alone: "<name>! B325!" (the author: not "Roster number").
+- **Fifth test (the author, 2026-11-30): "worked OK except I fell off halfway to the berm."** The
+  bobbing ride moved the platform in 0.35 s stretches, each a change of speed and direction;
+  each lifted him off it for an instant (the character isn't carried while he's off it), and he
+  was left behind a little each time till he went off. The ride is one run again, in three
+  steps, each only faster (0.7, 0.9, 1.1 of 6 m/s), no bobbing; the roughness is in the exit,
+  the opening shock and the stop. The platform has invisible walls 1 m high at its front (in
+  the doorway) and sides (inside the jambs); he steps on from the back.
 
 #### The bird is grounded
 

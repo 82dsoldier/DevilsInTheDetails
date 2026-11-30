@@ -269,9 +269,19 @@ RIDE_X, RIDE_BACK, RIDE_FRONT = 0.55, 1.4, 0.6
 RIDE_RAISE = 0.05
 
 
+RIDE_WALL = 1.0                 # walls at its front and sides, so he can't slide off on the ride
+
+
 def ride_platform():
+    """The floor, and walls RIDE_WALL high at its front (in the doorway) and sides (inside the
+    door's jambs), all invisible; he steps on from the back, inside the shed (the author fell off
+    halfway down, 2026-11-30)."""
     m = c130.Mesh()
     m.box(-RIDE_X, -RIDE_BACK, -0.1, RIDE_X, RIDE_FRONT, 0.0, "tbnsew")
+    w = 0.04
+    m.box(-RIDE_X, RIDE_FRONT - w, 0.0, RIDE_X, RIDE_FRONT, RIDE_WALL, "tbnsew")
+    for sx in (-RIDE_X, RIDE_X - w):
+        m.box(sx, -RIDE_BACK, 0.0, sx + w, RIDE_FRONT, RIDE_WALL, "tbnsew")
     return {"platform": (None, True, m)}
 
 
@@ -323,7 +333,7 @@ def main():
                     "coordinates in game units (TowerRide.nif's origin is its top)",
             "nif": f"{MOD_PATH}/Tower34.nif".replace("/", "\\"), "bounds": bounds,
             "ride_nif": f"{MOD_PATH}/TowerRide.nif".replace("/", "\\"),
-            "ride_bounds": [round(-RIDE_X * s), round(-RIDE_BACK * s), -8, round(RIDE_X * s), round(RIDE_FRONT * s), 0],
+            "ride_bounds": [round(-RIDE_X * s), round(-RIDE_BACK * s), -8, round(RIDE_X * s), round(RIDE_FRONT * s), round(RIDE_WALL * s)],
             "ride_area": [RIDE_X * s, RIDE_BACK * s, RIDE_FRONT * s], "length_m": args.length,
             "door_nif": f"{MOD_PATH}/TowerDoor.nif".replace("/", "\\"), "door_bounds": door_bounds,
             "path": {k: [round(c * s, 1) for c in v] for k, v in path.items()}}
