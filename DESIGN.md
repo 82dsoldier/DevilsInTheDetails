@@ -868,6 +868,17 @@ also sent out to bring in recruits.
   items** (anything marked junk), brought to the breach. The rest of the perimeter already
   shows the Devils' patches (junk walls, sandbags, Jersey barriers where the chain-link is
   down), so the fix fits in.
+- **The Devils' trust (decided, the author, 2026-11-30; built):** the standing is a count of
+  tasks, and it's shown, not hidden: a quest, "The Devils' Trust", with the objective "Earn the
+  Devils' trust (1/3)". Four tasks count, each once: **jump school** (passing the 34-foot tower;
+  "it officially makes them airborne"), **the recruits**, **the leak**, **the fence breach**.
+  **Any three** open the settlement, so one can be skipped. Built: globals `DevilsTrust` (the
+  count) and `DevilsTrustGoal` (3, the one number to change), quest `DevilsTrust` (script
+  `DevilsTrust.psc`: `Earn(n, news)` counts task n once; 0 jump school, 1 recruits, 2 leak,
+  3 breach), stage 10 (the first task) showing objective 10, stage 100 (trusted) completing it
+  (`scripts/esp/esp_trust.py`). The tower door counts jump school when it passes the player
+  ("You're airborne."); a save that passed the tower before this counts it when the quest
+  starts. Stage 100 is where the commander's offer goes, once it's written.
 - **Why:** the author wants the world alive and the space used, with **no follow quests and
   few fetch quests**. Most of the life should be systemic, not quests: recruits walking in,
   caravans to the DRMO (hit while the leak is open), a Devils collector who comes round for the

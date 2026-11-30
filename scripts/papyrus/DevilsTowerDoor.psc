@@ -59,6 +59,8 @@ int Property ObjectiveJump = 25 Auto Const
 int Property XP = 100 Auto Const
 {Experience for his first jump off the tower (the author, 2026-11-30: "we should be giving points
 for finishing tasks"), as vanilla's XPFactionRadiantBigger (100).}
+DevilsTrust Property Trust Auto Const
+{Passing the tower counts toward the Devils' trust: it makes the player airborne.}
 
 int doorState = 0                       ; 0 waiting, 1 jumping
 InputEnableLayer controls
@@ -127,6 +129,10 @@ Function Grade()
 		MyQuest.SetStage(StageDone)
 		MyQuest.SetObjectiveCompleted(ObjectiveJump)
 		Game.RewardPlayerXP(XP)
+		If Trust
+			Utility.Wait(2.0)
+			Trust.Earn(0, "You're airborne.")
+		EndIf
 	EndIf
 EndFunction
 

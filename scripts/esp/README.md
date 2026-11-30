@@ -83,3 +83,6 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   ("Requires Player Activation"). Safe to run again.
 - **`esp_tower_hat.py`**: the 34-foot tower's black hat, his talk (`DevilsTowerTalk`), "All the
   Way"'s stages 25 and 30 and objective 25. Run once; then `make_silent_voice.py`.
+- **`esp_trust.py`**: the Devils' trust, the count toward the settlement ("Earn the Devils'
+  trust (1/3)"): globals, the quest `DevilsTrust` and its script, jump school counted at the
+  tower. Run once.
