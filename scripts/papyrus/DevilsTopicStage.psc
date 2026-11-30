@@ -14,11 +14,16 @@ int Property ObjectiveToComplete = -1 Auto Const
 int Property ObjectiveToShow = -1 Auto Const
 {-1 for none.}
 
+int Property XP = 75 Auto Const
+{Experience for finishing the task (the author, 2026-11-30: "we should be giving points for
+finishing tasks"), as vanilla's XPRadiant (75), given once.}
+
 Event OnEnd(ObjectReference akSpeakerRef, bool abHasBeenSaid)
 	If MyQuest.GetStageDone(StageToSet)
 		Return
 	EndIf
 	MyQuest.SetStage(StageToSet)
+	Game.RewardPlayerXP(XP)
 	If ObjectiveToComplete >= 0
 		MyQuest.SetObjectiveCompleted(ObjectiveToComplete)
 	EndIf

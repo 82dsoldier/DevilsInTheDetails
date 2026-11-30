@@ -157,7 +157,7 @@ ts += [(b"ALST", fid4(1)), (b"ALID", z("Player")), (b"FNAM", fid4(0)), (b"ALFR",
        (b"VTCK", fid4(0)), (b"ALED", b"")]
 talk.set_body(pack_subs(ts))
 yell = new_rec("MESG", new_fid(), [(b"EDID", z("DevilsTowerYell")),
-                                   (b"DESC", z(f'You: "<Alias=Player>! Roster number {ROSTER}!"')),
+                                   (b"DESC", z(f'You: "<Alias=Player>! {ROSTER}!"')),
                                    (b"INAM", fid4(0)), (b"QNAM", fid4(talk.fid)), (b"DNAM", fid4(0)),
                                    (b"TNAM", fid4(3))])
 group(b"MESG").kids.append(yell)

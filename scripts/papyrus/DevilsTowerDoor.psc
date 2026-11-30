@@ -8,8 +8,9 @@ slides and carries him (a fixed body only jumps to the end of a TranslateTo and 
 behind: tested 2026-11-30); its top is just over the deck, so he stands on it, not the deck. One
 use of the door ("Jump", in power armor, standing on it): he yells, and goes. The door's slab
 (this) is disabled; the platform carries him out of the door past the deck's edge, drops past
-Caught, jerks back up to it as the harness catches him, then slides down the cable to End on the
-berm. His movement is off from the step out to the berm, so he can't walk off it. Then it goes
+Caught, snaps back up and bounces as the harness catches him (the author found it too smooth),
+then rides down the cable to End in stretches, picking up speed and bobbing, and stops short on
+the berm. His first jump gives XP. His movement is off from the step out to the berm, so he can't walk off it. Then it goes
 back up for the next man.
 
 Goes on the DevilsTowerDoorExit activator (an invisible slab across the doorway).}
@@ -28,30 +29,41 @@ ReferenceAlias Property PlayerAlias Auto Const Mandatory
 {DevilsJumpSchoolTalk's Player alias, for the message's name: filled here, since an alias added
 to a quest that's already running stays empty.}
 
-float Property DropSpeed = 900.0 Auto Const
-{Units a second, the drop out of the door (a man falls about that fast after 3 m).}
-float Property Overshoot = 35.0 Auto Const
-{Units he drops past Caught before the harness jerks him back up.}
-float Property JerkSpeed = 250.0 Auto Const
+float Property DropSpeed = 1000.0 Auto Const
+{Units a second, the fall out of the door till the risers come taut.}
+float Property Overshoot = 55.0 Auto Const
+{Units he falls past Caught before the harness snaps him back up.}
+float Property SnapSpeed = 800.0 Auto Const
+{The snap back up: the opening shock.}
 float Property RideSpeed = 420.0 Auto Const
-{Units a second down the cable (6 m/s).}
+{Units a second down the cable, on average (6 m/s): it starts slower and picks up.}
+float Property Bob = 22.0 Auto Const
+{Units he bounces in the harness at the start of the ride, dying away as he goes.}
+float Property BobPeriod = 1.4 Auto Const
+{Seconds a bounce takes.}
+float Property Step = 0.35 Auto Const
+{Seconds a stretch of the ride takes (the platform's moved in stretches, to bounce him).}
+float Property StepSpeed = 260.0 Auto Const
+{Units a second, out of the door: a hard exit.}
 float Property YellSeconds = 2.0 Auto Const
 {From the yell to the jump.}
 float Property EdgeAhead = 63.0 Auto Const
 {The deck's edge outside the door, ahead of the platform's start (make_tower.py's path, "edge").}
 float Property Clear = 40.0 Auto Const
 {How far past the edge he's carried before the drop (his capsule in power armor, and some).}
-float Property StepSpeed = 150.0 Auto Const
-{Units a second, out of the door.}
 float Property PlatformX = 50.0 Auto Const
 float Property PlatformBack = 105.0 Auto Const
 float Property PlatformFront = 30.0 Auto Const
 {Where he must stand to go, round the platform's origin (its top at the door; TowerRide.nif is
 0.55 m either side, 1.4 m back and 0.6 m forward of it), in units: in the shed, in the door.}
+int Property XP = 100 Auto Const
+{Experience for his first jump off the tower (the author, 2026-11-30: "we should be giving points
+for finishing tasks"), as vanilla's XPFactionRadiantBigger (100).}
 
 int doorState = 0                       ; 0 waiting, 1 jumping
 InputEnableLayer controls
 float standLy                           ; where he stood on the platform, along it (units)
+bool jumped                             ; his first jump's been rewarded
 
 Event OnCellAttach()
 	If doorState == 0
@@ -113,31 +125,70 @@ Function Jump(Actor player)
 	; he (not the platform's origin) drops to Caught and rides to End.
 	float out = EdgeAhead + Clear - standLy
 	float sz = StartMarker.GetPositionZ()
-	TracePlatform("step out " + out)
 	Platform.TranslateTo(StartMarker.GetPositionX() + ux * out, StartMarker.GetPositionY() + uy * out, sz, 0.0, 0.0, a, StepSpeed)
-	Utility.Wait(out / StepSpeed + 0.05)
+	Utility.Wait(out / StepSpeed)
 	float cx = CaughtMarker.GetPositionX() - ux * standLy
 	float cy = CaughtMarker.GetPositionY() - uy * standLy
 	float cz = CaughtMarker.GetPositionZ()
 	TracePlatform("drop")
 	Platform.TranslateTo(cx, cy, cz - Overshoot, 0.0, 0.0, a, DropSpeed)
-	Utility.Wait((sz - cz + Overshoot) / DropSpeed + 0.1)
-	TracePlatform("jerk")
-	Platform.TranslateTo(cx, cy, cz, 0.0, 0.0, a, JerkSpeed)
-	Utility.Wait(Overshoot / JerkSpeed + 0.15)
+	Utility.Wait((sz - cz + Overshoot) / DropSpeed)
+	; The opening shock: snapped up, then bouncing in the harness, a little less each time.
+	Platform.TranslateTo(cx, cy, cz + Overshoot * 0.3, 0.0, 0.0, a, SnapSpeed)
+	Utility.Wait(Overshoot * 1.3 / SnapSpeed)
+	Platform.TranslateTo(cx, cy, cz - Overshoot * 0.35, 0.0, 0.0, a, SnapSpeed * 0.5)
+	Utility.Wait(Overshoot * 0.65 / (SnapSpeed * 0.5))
+	Platform.TranslateTo(cx, cy, cz, 0.0, 0.0, a, SnapSpeed * 0.35)
+	Utility.Wait(Overshoot * 0.35 / (SnapSpeed * 0.35))
+
+	; Down the cable in stretches: slow off the anchor, picking up, bobbing as he goes.
+	float ex = EndMarker.GetPositionX() - ux * standLy
+	float ey = EndMarker.GetPositionY() - uy * standLy
+	float ez = EndMarker.GetPositionZ()
+	float pathLen = CaughtMarker.GetDistance(EndMarker)
+	float run = 0.0                       ; how far along, units
+	float px = cx
+	float py = cy
+	float pz = cz
+	float time = 0.0
 	TracePlatform("ride")
-	Platform.TranslateTo(EndMarker.GetPositionX() - ux * standLy, EndMarker.GetPositionY() - uy * standLy, EndMarker.GetPositionZ(), 0.0, 0.0, a, RideSpeed)
-	float ride = CaughtMarker.GetDistance(EndMarker) / RideSpeed + 0.3
-	float t0 = Utility.GetCurrentRealTime()
-	While Utility.GetCurrentRealTime() - t0 < ride
-		Utility.Wait(1.0)
-		TracePlatform("riding")
+	While run < pathLen
+		float speed = RideSpeed * (0.45 + 0.75 * Math.Sqrt(run / pathLen))
+		run += speed * Step
+		If run > pathLen
+			run = pathLen
+		EndIf
+		time += Step
+		float f = run / pathLen
+		float lift = 0.0
+		If run < pathLen
+			lift = Bob * (1.0 - 0.7 * f) * Math.Sin(360.0 * time / BobPeriod)
+		EndIf
+		float nx = cx + (ex - cx) * f
+		float ny = cy + (ey - cy) * f
+		float nz = cz + (ez - cz) * f + lift
+		float d = Math.Sqrt((nx - px) * (nx - px) + (ny - py) * (ny - py) + (nz - pz) * (nz - pz))
+		Platform.TranslateTo(nx, ny, nz, 0.0, 0.0, a, d / Step)
+		Utility.Wait(Step)
+		px = nx
+		py = ny
+		pz = nz
 	EndWhile
+	; Into the berm: stopped short.
+	Platform.TranslateTo(ex, ey, ez - 12.0, 0.0, 0.0, a, 300.0)
+	Utility.Wait(0.1)
+	Platform.TranslateTo(ex, ey, ez, 0.0, 0.0, a, 150.0)
+	Utility.Wait(0.2)
+	TracePlatform("berm")
 
 	controls.EnableMovement(true)
 	controls.Delete()
 	controls = None
 	Debug.Notification("Sergeant Airborne (on the berm): Feet and knees together! Let go, recruit, you're on the ground!")
+	If !jumped
+		jumped = true
+		Game.RewardPlayerXP(XP)
+	EndIf
 	Utility.Wait(3.0)
 	While player.GetDistance(Platform) < 120.0
 		Utility.Wait(1.0)                ; until he's off it

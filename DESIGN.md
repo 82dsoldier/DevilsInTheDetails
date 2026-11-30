@@ -515,6 +515,11 @@ the recruiting drive.
 
 The choices have consequences; these are what Nate gets for them.
 
+- **XP for finishing tasks (the author, 2026-11-30: "we should be giving points for finishing
+  tasks"):** each step of "All the Way" gives experience the first time, at vanilla's own rates:
+  signing up, reporting to jump school and the mock door 75 each (`XPRadiant`), the first jump
+  off the 34-foot tower 100 (`XPFactionRadiantBigger`). Set as each script's `XP` property.
+
 - **Every ending: the armory's contents.** Pre-war 82nd gear: weapons, ammo, and **fusion cores**
   (which finally matter, since cores are scarce); woodland BDUs, a maroon beret, jump wings. And an
   **"Airborne" perk**: reduced fall damage outside power armor.
@@ -950,6 +955,13 @@ practise standing in the door and stepping out, as at jump school.
     door?" / "Later", in its own start-game quest (`DevilsJumpSchoolTalk`, him as alias 0),
     since an alias added to "All the Way" after it started stays empty in older saves.
     Retested: the conversation works (the author, 2026-11-27). So does the door run: the commands, the step out, the landing.
+  - **They grabbed him as he walked up (the author, 2026-11-30):** Brannock and Sergeant
+    Airborne started their conversations unprompted, the dialogue camera on and nothing said,
+    even from a save that never met them. A trace on the greetings (`esp_greet_trace.py`)
+    showed each begin with the player about 2 m off and no dialogue open: the game had them
+    greet him on their own, and the greeting's scene pulled him in. Every greeting now has
+    "Requires Player Activation" (INFO flag 0x0008, on 767 of vanilla's 4,115 greetings;
+    `esp_greet_activation.py`). His line is now "Move like you have a purpose!" (the author).
 
 #### The 34-foot tower
 
@@ -1003,6 +1015,12 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   put back at its start whenever the tower's cell loads (a save keeps where it was moved). His
   movement is free while he yells (to see whether locking it held his messages back: the yell and
   the berm line came together, the yell about 13 s late, the whole time movement was off).
+- **Fourth test (the author, 2026-11-30): "it worked this time"**, the yell on time (so locking
+  movement had held it back), "a little smooth for a 34-foot-tower jump." Now rougher: a hard
+  exit out of the door, a faster fall 0.8 m past the catch, the opening shock snapping him back
+  up and bouncing twice, the ride down the cable in 0.35 s stretches, slow off the anchor and
+  picking up, bobbing in the harness and dying away, and a short stop into the berm. The yell is
+  his name and roster number alone: "<name>! B325!" (the author: not "Roster number").
 
 #### The bird is grounded
 

@@ -19,9 +19,16 @@ int Property StageToSet = 10 Auto Const
 int Property ObjectiveToShow = 10 Auto Const
 {Report to jump school.}
 
+int Property XP = 75 Auto Const
+{Experience for finishing the task (the author, 2026-11-30: "we should be giving points for
+finishing tasks"), as vanilla's XPRadiant (75), given once.}
+
 Event OnEnd(ObjectReference akSpeakerRef, bool abHasBeenSaid)
 	Debug.Trace(self + " signing up: rank " + RankValue + ", stage " + StageToSet)
 	Rank.SetValue(RankValue)
+	If !MyQuest.GetStageDone(StageToSet)
+		Game.RewardPlayerXP(XP)
+	EndIf
 	MyQuest.SetStage(StageToSet)
 	MyQuest.SetObjectiveDisplayed(ObjectiveToShow)
 EndEvent

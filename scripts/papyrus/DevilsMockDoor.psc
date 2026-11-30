@@ -31,6 +31,10 @@ float Property GoDelay = 2.5 Auto Const
 float Property StallTime = 6.0 Auto Const
 {How long he waits after "GO!" before he hurries Nate, and again before he gives up.}
 
+int Property XP = 75 Auto Const
+{Experience for finishing the task (the author, 2026-11-30: "we should be giving points for
+finishing tasks"), as vanilla's XPRadiant (75), given once.}
+
 int doorState = 0                          ; 0 waiting, 1 in the door, 2 GO given, 3 hurried
 int TimerGo = 1
 int TimerStall = 2
@@ -91,5 +95,6 @@ Function StepOut(Actor player)
 		MyQuest.SetStage(StageDone)
 		MyQuest.SetObjectiveCompleted(ObjectiveDoor)
 		MyQuest.SetObjectiveDisplayed(ObjectiveTower)
+		Game.RewardPlayerXP(XP)
 	EndIf
 EndFunction

@@ -79,3 +79,5 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   lists). Safe to run again.
 - **`esp_greet_trace.py`**: a diagnostic, DevilsGreetTrace on every greeting (logs how the
   conversations start). `--remove` takes it off.
+- **`esp_greet_activation.py`**: every greeting waits for the player to talk first
+  ("Requires Player Activation"). Safe to run again.

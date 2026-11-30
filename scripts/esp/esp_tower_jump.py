@@ -3,7 +3,8 @@ its prompt is "Jump", and the script (DevilsTowerDoor) has him yell and go on th
 the ride's platform made bigger (make_tower.py: it covers where he stands to use the door), its
 bounds from out/hanscom/tower.json; and the platform and its start marker put at the path's start,
 now just over the deck (he stood on the deck, flush with it, and it slid away under him: tested
-2026-11-30). Safe to run again.
+2026-11-30). And the yell is his name and roster number alone (the author: not "Roster number").
+Safe to run again.
 
     python esp_tower_jump.py in.esp out.esp
 """
@@ -31,6 +32,10 @@ for r in refs:
             return struct.pack("<6f", *x)
         r.set_body(pack_subs([(t, put(v) if t == b"DATA" else v) for t, v in sublist(r.body())]))
         print(f"  {edid(r) or 'ride ref'} {r.fid:08X} at z {start_z:.1f}")
+ROSTER = "B325"
+yell = [n for n, *_ in walk(top) if isinstance(n, Rec) and n.type == "MESG" and edid(n) == "DevilsTowerYell"][0]
+yell.set_body(pack_subs([(t, f'You: "<Alias=Player>! {ROSTER}!"'.encode("cp1252") + b"\0" if t == b"DESC" else v)
+                         for t, v in sublist(yell.body())]))
 door.set_body(pack_subs([(t, b"Jump\0" if t == b"ATTX" else v) for t, v in sublist(door.body())]))
 open(dst, "wb").write(b"".join(n.bytes() for n in top))
 print(f"tower door {door.fid:08X}: prompt Jump; ride {ride.fid:08X} bounds {bounds}")
