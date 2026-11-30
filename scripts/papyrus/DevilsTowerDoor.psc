@@ -222,8 +222,7 @@ Function Jump(Actor player)
 			float rz = cz + (ez - cz) * f1 + Harness
 			Trolley.TranslateTo(rx, ry, rz, 0.0, 0.0, Trolley.GetAngleZ(), speed)
 		EndIf
-		FollowFor(player, pathLen * (f1 - f0) / speed)
-		TracePlatform("riding " + i)
+		FollowFor(player, pathLen * (f1 - f0) / speed - 0.05)   ; the next stretch starts just before this one ends: never a stop
 		f0 = f1
 		i += 1
 	EndWhile
@@ -261,27 +260,23 @@ Function FollowFor(Actor player, float seconds)
 	hitch and drop him off the platform (both tested 2026-11-30). So they chase him: every
 	ChaseStep seconds, slid toward where he'll be a step on (where he is, plus how he's been
 	moving), arriving as the next step starts; a few calls a step, and smooth between.}
+	; The work first, then the wait, cut to what's left: the script's own calls take time, and
+	; done after the wait they ran past the deadline, so the platform finished its stretch and
+	; stood still before the next began, and he fell off (tested 2026-11-30).
 	float now = Utility.GetCurrentRealTime()
 	float until = now + seconds
-	float lastT = now
-	float lx = player.GetPositionX()
-	float ly = player.GetPositionY()
-	float lz = player.GetPositionZ()
+	float lastT = -1.0
+	float lx = 0.0
+	float ly = 0.0
 	While now < until
-		float step = ChaseStep
-		If until - now < step
-			step = until - now
-		EndIf
-		Utility.Wait(step)
-		now = Utility.GetCurrentRealTime()
-		If Risers && Risers.IsEnabled()
+		If Risers && Risers.IsEnabled() && until - now > 0.08
 			float px = player.GetPositionX()
 			float py = player.GetPositionY()
 			float pz = player.GetPositionZ()
-			float dt = now - lastT
-			If dt > 0.01
-				float tx = px + (px - lx) / dt * ChaseStep
-				float ty = py + (py - ly) / dt * ChaseStep
+			float t = Utility.GetCurrentRealTime()
+			If lastT > 0.0 && t - lastT > 0.01
+				float tx = px + (px - lx) / (t - lastT) * ChaseStep
+				float ty = py + (py - ly) / (t - lastT) * ChaseStep
 				float tz = pz + Harness
 				float dx = tx - Risers.GetPositionX()
 				float dy = ty - Risers.GetPositionY()
@@ -293,9 +288,17 @@ Function FollowFor(Actor player, float seconds)
 			EndIf
 			lx = px
 			ly = py
-			lz = pz
+			lastT = t
 		EndIf
-		lastT = now
+		now = Utility.GetCurrentRealTime()
+		float step = ChaseStep
+		If until - now < step
+			step = until - now
+		EndIf
+		If step > 0.0
+			Utility.Wait(step)
+		EndIf
+		now = Utility.GetCurrentRealTime()
 	EndWhile
 EndFunction
 

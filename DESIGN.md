@@ -1077,6 +1077,11 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   Moved onto him every frame, the risers trailed a frame and shook, and the busy script made the
   game hitch, which let the platform get ahead of him. Now they chase him instead: five times a
   second, slid toward where he'll be (where he is plus how he's been moving), smooth between.
+- **Tested (the author, 2026-11-30): "still fell."** The script's calls after each wait ran past
+  the stretch's end, so the platform stood still a moment before the next stretch, and a stop
+  throws him off. Now each wait does its work first and waits only what's left, each stretch of
+  the ride starts 0.05 s before the last one ends, and nothing else runs between them (a trace
+  there took several calls).
 
 #### The bird is grounded
 
