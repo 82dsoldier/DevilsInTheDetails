@@ -1027,7 +1027,22 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   was left behind a little each time till he went off. The ride is one run again, in three
   steps, each only faster (0.7, 0.9, 1.1 of 6 m/s), no bobbing; the roughness is in the exit,
   the opening shock and the stop. The platform has invisible walls 1 m high at its front (in
-  the doorway) and sides (inside the jambs); he steps on from the back.
+  the doorway) and sides (inside the jambs); he steps on from the back. **Tested: "That'll work"** (the author,
+  2026-11-30).
+- **The tower's black hat (decided, the author, 2026-11-30): a different black hat** from the
+  mock door's, at the foot of the stairs; he says what's graded and nothing more; **one pass**:
+  "Just the once. Don't want to frustrate anyone." Built (`esp_tower_hat.py`):
+  `DevilsTowerBlackHat`, "Sergeant Airborne" too (every black hat answers to it), Sergeant
+  Airborne's base and kit with another vanilla face (EncMinutemenFaceM03b, MaleRough), standing
+  back from the first step facing the stairs. His talk is its own start-game quest
+  (`DevilsTowerTalk`): before the mock door, "Not yet, recruit..."; then the briefing (a good
+  door position, a tight body, count out loud, feet and knees together), which sets stage 25
+  ("Jump from the 34-foot tower"); then a conversation, I'm ready / What do I do? / What are you
+  looking for? / Later. The tower door turns him back till he's been briefed. On the berm the
+  black hat calls out one of the four (at random); the first jump passes him: "...Good enough.
+  You passed my tower," stage 30, 100 XP. The objectives' markers: him for "Report to the
+  34-foot tower", the tower door for the jump (aliases 3 and 4, filled by the scripts as the
+  objectives show, for saves from before). Nothing follows stage 30 yet.
 
 #### The bird is grounded
 

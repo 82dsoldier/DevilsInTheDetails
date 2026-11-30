@@ -25,6 +25,11 @@ int Property StageDone = 20 Auto Const
 int Property ObjectiveDoor = 15 Auto Const
 int Property ObjectiveTower = 20 Auto Const
 
+ReferenceAlias Property MarkAlias Auto Const
+ObjectReference Property MarkRef Auto Const
+{The next objective's target, put in its alias (MarkAlias) as the objective's shown: in a save
+from before the alias was added, it's empty and the objective has no marker.}
+
 float Property GoDelay = 2.5 Auto Const
 {From "Stand in the door!" to "GO!".}
 
@@ -95,6 +100,9 @@ Function StepOut(Actor player)
 		MyQuest.SetStage(StageDone)
 		MyQuest.SetObjectiveCompleted(ObjectiveDoor)
 		MyQuest.SetObjectiveDisplayed(ObjectiveTower)
+		If MarkAlias && MarkRef
+			MarkAlias.ForceRefTo(MarkRef)
+		EndIf
 		Game.RewardPlayerXP(XP)
 	EndIf
 EndFunction

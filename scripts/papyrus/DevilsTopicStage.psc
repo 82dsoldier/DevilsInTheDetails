@@ -18,6 +18,11 @@ int Property XP = 75 Auto Const
 {Experience for finishing the task (the author, 2026-11-30: "we should be giving points for
 finishing tasks"), as vanilla's XPRadiant (75), given once.}
 
+ReferenceAlias Property MarkAlias Auto Const
+ObjectReference Property MarkRef Auto Const
+{The shown objective's target, put in its alias (MarkAlias): in a save from before the alias was
+added, it's empty and the objective has no marker.}
+
 Event OnEnd(ObjectReference akSpeakerRef, bool abHasBeenSaid)
 	If MyQuest.GetStageDone(StageToSet)
 		Return
@@ -29,5 +34,8 @@ Event OnEnd(ObjectReference akSpeakerRef, bool abHasBeenSaid)
 	EndIf
 	If ObjectiveToShow >= 0
 		MyQuest.SetObjectiveDisplayed(ObjectiveToShow)
+		If MarkAlias && MarkRef
+			MarkAlias.ForceRefTo(MarkRef)
+		EndIf
 	EndIf
 EndEvent

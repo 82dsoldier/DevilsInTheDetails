@@ -50,6 +50,12 @@ float Property PlatformBack = 105.0 Auto Const
 float Property PlatformFront = 30.0 Auto Const
 {Where he must stand to go, round the platform's origin (its top at the door; TowerRide.nif is
 0.55 m either side, 1.4 m back and 0.6 m forward of it), in units: in the shed, in the door.}
+Quest Property MyQuest Auto Const
+{DevilsRecruiting ("All the Way"): his briefing (StageBriefed) before he jumps; his first jump
+passes him (StageDone, ObjectiveJump).}
+int Property StageBriefed = 25 Auto Const
+int Property StageDone = 30 Auto Const
+int Property ObjectiveJump = 25 Auto Const
 int Property XP = 100 Auto Const
 {Experience for his first jump off the tower (the author, 2026-11-30: "we should be giving points
 for finishing tasks"), as vanilla's XPFactionRadiantBigger (100).}
@@ -57,7 +63,6 @@ for finishing tasks"), as vanilla's XPFactionRadiantBigger (100).}
 int doorState = 0                       ; 0 waiting, 1 jumping
 InputEnableLayer controls
 float standLy                           ; where he stood on the platform, along it (units)
-bool jumped                             ; his first jump's been rewarded
 
 Event OnCellAttach()
 	If doorState == 0
@@ -70,7 +75,9 @@ Event OnActivate(ObjectReference akActionRef)
 	If akActionRef != player || doorState != 0
 		Return
 	EndIf
-	If !player.IsInPowerArmor()
+	If MyQuest && !MyQuest.GetStageDone(StageBriefed)
+		Debug.Notification("Sergeant Airborne (below): Nobody goes off my tower without my briefing, recruit! Get down here!")
+	ElseIf !player.IsInPowerArmor()
 		Debug.Notification("Sergeant Airborne (below): Where's your rig, recruit? Nobody goes off my tower in his pajamas!")
 	ElseIf !OnPlatform(player)
 		Debug.Notification("Sergeant Airborne (below): Stand IN the door, recruit!")
@@ -99,6 +106,28 @@ EndFunction
 
 Function TracePlatform(string s)
 	Trace(s + ": platform at " + Platform.GetPositionX() + ", " + Platform.GetPositionY() + ", " + Platform.GetPositionZ() + "; player at " + Game.GetPlayer().GetPositionX() + ", " + Game.GetPlayer().GetPositionY() + ", " + Game.GetPlayer().GetPositionZ())
+EndFunction
+
+Function Grade()
+	{The black hat calls out one thing he saw (the author, 2026-11-30: what they grade); the first
+	jump passes, "just the once. Don't want to frustrate anyone."}
+	int pick = Utility.RandomInt(0, 3)
+	If pick == 0
+		Debug.Notification("Sergeant Airborne: What kind of door position was that? Hands outside the door, eyes on the horizon, recruit!")
+	ElseIf pick == 1
+		Debug.Notification("Sergeant Airborne: Tight body position! Chin on your chest, elbows in, not flapping like a chicken!")
+	ElseIf pick == 2
+		Debug.Notification("Sergeant Airborne: I didn't hear a count! One thousand, two thousand, three thousand, four thousand! Out loud!")
+	Else
+		Debug.Notification("Sergeant Airborne: Feet and knees together, recruit! You want to break both legs on my berm?")
+	EndIf
+	If MyQuest && !MyQuest.GetStageDone(StageDone)
+		Utility.Wait(3.0)
+		Debug.Notification("Sergeant Airborne: ...Good enough. You passed my tower.")
+		MyQuest.SetStage(StageDone)
+		MyQuest.SetObjectiveCompleted(ObjectiveJump)
+		Game.RewardPlayerXP(XP)
+	EndIf
 EndFunction
 
 Function Jump(Actor player)
@@ -171,11 +200,7 @@ Function Jump(Actor player)
 	controls.EnableMovement(true)
 	controls.Delete()
 	controls = None
-	Debug.Notification("Sergeant Airborne (on the berm): Feet and knees together! Let go, recruit, you're on the ground!")
-	If !jumped
-		jumped = true
-		Game.RewardPlayerXP(XP)
-	EndIf
+	Grade()
 	Utility.Wait(3.0)
 	While player.GetDistance(Platform) < 120.0
 		Utility.Wait(1.0)                ; until he's off it

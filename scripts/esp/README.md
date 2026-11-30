@@ -81,3 +81,5 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   conversations start). `--remove` takes it off.
 - **`esp_greet_activation.py`**: every greeting waits for the player to talk first
   ("Requires Player Activation"). Safe to run again.
+- **`esp_tower_hat.py`**: the 34-foot tower's black hat, his talk (`DevilsTowerTalk`), "All the
+  Way"'s stages 25 and 30 and objective 25. Run once; then `make_silent_voice.py`.
