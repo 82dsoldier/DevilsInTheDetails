@@ -182,16 +182,16 @@ Function Jump(Actor player)
 	Utility.Wait((sz - cz + Overshoot) / DropSpeed)
 	; Taut: the risers, from the trolley down to him.
 	If Trolley && Risers
-		Risers.MoveTo(Trolley)
+		Risers.MoveTo(player, 0.0, 0.0, Harness, false)
 		Risers.Enable()
 	EndIf
 	; The opening shock: snapped up, then bouncing in the harness, a little less each time.
 	Platform.TranslateTo(cx, cy, cz + Overshoot * 0.3, 0.0, 0.0, a, SnapSpeed)
-	Utility.Wait(Overshoot * 1.3 / SnapSpeed)
+	FollowFor(player, Overshoot * 1.3 / SnapSpeed)
 	Platform.TranslateTo(cx, cy, cz - Overshoot * 0.35, 0.0, 0.0, a, SnapSpeed * 0.5)
-	Utility.Wait(Overshoot * 0.65 / (SnapSpeed * 0.5))
+	FollowFor(player, Overshoot * 0.65 / (SnapSpeed * 0.5))
 	Platform.TranslateTo(cx, cy, cz, 0.0, 0.0, a, SnapSpeed * 0.35)
-	Utility.Wait(Overshoot * 0.35 / (SnapSpeed * 0.35))
+	FollowFor(player, Overshoot * 0.35 / (SnapSpeed * 0.35))
 
 	; Down the cable, picking up speed in steps. Only ever faster: a change of speed or direction
 	; on the way lifts him off the platform for an instant, and he's left behind a little each
@@ -219,21 +219,22 @@ Function Jump(Actor player)
 			float ry = CaughtMarker.GetPositionY() + (EndMarker.GetPositionY() - CaughtMarker.GetPositionY()) * f1
 			float rz = cz + (ez - cz) * f1 + Harness
 			Trolley.TranslateTo(rx, ry, rz, 0.0, 0.0, Trolley.GetAngleZ(), speed)
-			If Risers
-				Risers.TranslateTo(rx, ry, rz, 0.0, 0.0, Risers.GetAngleZ(), speed)
-			EndIf
 		EndIf
-		Utility.Wait(pathLen * (f1 - f0) / speed)
+		FollowFor(player, pathLen * (f1 - f0) / speed)
 		TracePlatform("riding " + i)
 		f0 = f1
 		i += 1
 	EndWhile
 	; Into the berm: stopped short.
 	Platform.TranslateTo(ex, ey, ez - 12.0, 0.0, 0.0, a, 300.0)
-	Utility.Wait(0.1)
+	FollowFor(player, 0.1)
 	Platform.TranslateTo(ex, ey, ez, 0.0, 0.0, a, 150.0)
-	Utility.Wait(0.2)
+	FollowFor(player, 0.2)
 	TracePlatform("berm")
+	FollowFor(player, 0.8)
+	If Risers
+		Risers.Disable()                  ; unhooked, before he can walk off
+	EndIf
 
 	controls.EnableMovement(true)
 	controls.Delete()
@@ -249,6 +250,20 @@ Function Jump(Actor player)
 	ParkTrolley()
 	Enable()
 	doorState = 0
+EndFunction
+
+Function FollowFor(Actor player, float seconds)
+	{Waits, keeping the risers on his shoulders: moved onto him over and over, as fast as the
+	game takes them. The platform carries him in small slips and catch-ups, so risers sliding on
+	a path of their own came off his shoulders and back (tested 2026-11-30).}
+	float until = Utility.GetCurrentRealTime() + seconds
+	While Utility.GetCurrentRealTime() < until
+		If Risers && Risers.IsEnabled()
+			Risers.MoveTo(player, 0.0, 0.0, Harness, false)
+		Else
+			Utility.Wait(0.05)
+		EndIf
+	EndWhile
 EndFunction
 
 Function ParkTrolley()

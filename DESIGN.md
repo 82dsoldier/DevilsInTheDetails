@@ -1067,6 +1067,12 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   tower's cell loads). Nothing shows on him: worn gear doesn't show on power armor. To test:
   whether they move at all (TranslateTo on a model without collision), and whether they stay
   over him.
+- **Tested (the author, 2026-11-30): "it did OK"**, but the risers "kept jumping back and forth
+  on and off my shoulders, like it would get caught and then catch up." The platform carries him
+  in small slips and catch-ups, and the risers slid smoothly on a path of their own. Now they
+  follow him instead: moved onto him (Harness over his feet) over and over while he's on the
+  cable, as fast as the game takes it, and put away a moment after he lands (unhooked, before he
+  can walk off). The trolley still slides on the cable.
 
 #### The bird is grounded
 
