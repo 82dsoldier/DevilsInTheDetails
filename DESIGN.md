@@ -989,6 +989,12 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   goes (`esp_tower_jump.py`). The platform drops 0.5 m past the catch and jerks back up to it
   (the harness), then rides the cable. His movement is off from the yell to the berm, so he
   can't walk off it.
+- **Second test (the author, 2026-11-30):** after the press, a delay of several seconds, then
+  his yell showed at the same time as Sergeant Airborne's line, and he couldn't move onto the
+  platform. The door's prompt reaches a step back from the platform, and the check (within 1 m)
+  let him go from there, then locked his movement off it. Now the platform covers the shed's
+  floor behind the door (1.1 m wide, 2 m deep), the check is that he stands on it, and the
+  script traces each step to the Papyrus log (logging switched on in Fallout4Custom.ini).
 
 #### The bird is grounded
 

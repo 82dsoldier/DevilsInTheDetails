@@ -36,6 +36,11 @@ float Property RideSpeed = 420.0 Auto Const
 {Units a second down the cable (6 m/s).}
 float Property YellSeconds = 2.0 Auto Const
 {From the yell to the jump.}
+float Property PlatformX = 50.0 Auto Const
+float Property PlatformBack = 105.0 Auto Const
+float Property PlatformFront = 30.0 Auto Const
+{Where he must stand to go, round the platform's origin (its top at the door; TowerRide.nif is
+0.55 m either side, 1.4 m back and 0.6 m forward of it), in units: in the shed, in the door.}
 
 int doorState = 0                       ; 0 waiting, 1 jumping
 InputEnableLayer controls
@@ -47,19 +52,42 @@ Event OnActivate(ObjectReference akActionRef)
 	EndIf
 	If !player.IsInPowerArmor()
 		Debug.Notification("Sergeant Airborne (below): Where's your rig, recruit? Nobody goes off my tower in his pajamas!")
-	ElseIf player.GetDistance(Platform) > 70.0
+	ElseIf !OnPlatform(player)
 		Debug.Notification("Sergeant Airborne (below): Stand IN the door, recruit!")
 	Else
 		Jump(player)
 	EndIf
 EndEvent
 
+bool Function OnPlatform(Actor player)
+	{Whether he stands on the platform (PlatformX either side, PlatformBack behind its origin to
+	PlatformFront ahead of it, its local +y out of the door).}
+	float h = Platform.GetAngleZ()
+	float dx = player.GetPositionX() - Platform.GetPositionX()
+	float dy = player.GetPositionY() - Platform.GetPositionY()
+	float dz = player.GetPositionZ() - Platform.GetPositionZ()
+	float lx = dx * Math.Cos(h) - dy * Math.Sin(h)
+	float ly = dx * Math.Sin(h) + dy * Math.Cos(h)
+	Trace("door used: player at local " + lx + ", " + ly + ", " + dz + " from the platform")
+	Return Math.Abs(lx) <= PlatformX && ly >= -PlatformBack && ly <= PlatformFront && Math.Abs(dz) <= 40.0
+EndFunction
+
+Function Trace(string s)
+	Debug.Trace("DevilsTowerDoor " + Utility.GetCurrentRealTime() + ": " + s)
+EndFunction
+
+Function TracePlatform(string s)
+	Trace(s + ": platform at " + Platform.GetPositionX() + ", " + Platform.GetPositionY() + ", " + Platform.GetPositionZ() + "; player at " + Game.GetPlayer().GetPositionX() + ", " + Game.GetPlayer().GetPositionY() + ", " + Game.GetPlayer().GetPositionZ())
+EndFunction
+
 Function Jump(Actor player)
 	doorState = 1
-	controls = InputEnableLayer.Create()
-	controls.EnableMovement(false)
+	TracePlatform("jump")
 	PlayerAlias.ForceRefTo(player)
 	YellMessage.Show()
+	controls = InputEnableLayer.Create()
+	controls.EnableMovement(false)
+	Trace("yelled, movement off")
 	Utility.Wait(YellSeconds)
 
 	Disable()
@@ -68,12 +96,20 @@ Function Jump(Actor player)
 	float cy = CaughtMarker.GetPositionY()
 	float cz = CaughtMarker.GetPositionZ()
 	float fall = StartMarker.GetDistance(CaughtMarker) + Overshoot
+	TracePlatform("drop")
 	Platform.TranslateTo(cx, cy, cz - Overshoot, 0.0, 0.0, a, DropSpeed)
 	Utility.Wait(fall / DropSpeed + 0.05)
+	TracePlatform("jerk")
 	Platform.TranslateTo(cx, cy, cz, 0.0, 0.0, a, JerkSpeed)
 	Utility.Wait(Overshoot / JerkSpeed + 0.15)
+	TracePlatform("ride")
 	Platform.TranslateTo(EndMarker.GetPositionX(), EndMarker.GetPositionY(), EndMarker.GetPositionZ(), 0.0, 0.0, a, RideSpeed)
-	Utility.Wait(CaughtMarker.GetDistance(EndMarker) / RideSpeed + 0.3)
+	float ride = CaughtMarker.GetDistance(EndMarker) / RideSpeed + 0.3
+	float t0 = Utility.GetCurrentRealTime()
+	While Utility.GetCurrentRealTime() - t0 < ride
+		Utility.Wait(1.0)
+		TracePlatform("riding")
+	EndWhile
 
 	controls.EnableMovement(true)
 	controls.Delete()
@@ -83,6 +119,7 @@ Function Jump(Actor player)
 	While player.GetDistance(Platform) < 120.0
 		Utility.Wait(1.0)                ; until he's off it
 	EndWhile
+	TracePlatform("off")
 	Platform.StopTranslation()
 	Platform.MoveTo(StartMarker)
 	Enable()

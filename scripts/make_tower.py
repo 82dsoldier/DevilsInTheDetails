@@ -260,9 +260,14 @@ def parts(length):
     return built, {"start": start, "caught": caught, "end": end, "berm": (0.0, yc, BERM_H)}
 
 
+# The ride's platform round its origin (its top, at the path's start): the doorway's width, from
+# the door back RIDE_BACK into the shed, so where he stands to use the door he's on it.
+RIDE_X, RIDE_BACK, RIDE_FRONT = 0.55, 1.4, 0.6
+
+
 def ride_platform():
     m = c130.Mesh()
-    m.box(-0.6, -0.6, -0.1, 0.6, 0.6, 0.0, "tbnsew")
+    m.box(-RIDE_X, -RIDE_BACK, -0.1, RIDE_X, RIDE_FRONT, 0.0, "tbnsew")
     return {"platform": (None, True, m)}
 
 
@@ -314,7 +319,8 @@ def main():
                     "coordinates in game units (TowerRide.nif's origin is its top)",
             "nif": f"{MOD_PATH}/Tower34.nif".replace("/", "\\"), "bounds": bounds,
             "ride_nif": f"{MOD_PATH}/TowerRide.nif".replace("/", "\\"),
-            "ride_bounds": [-43, -43, -8, 43, 43, 0], "length_m": args.length,
+            "ride_bounds": [round(-RIDE_X * s), round(-RIDE_BACK * s), -8, round(RIDE_X * s), round(RIDE_FRONT * s), 0],
+            "ride_area": [RIDE_X * s, RIDE_BACK * s, RIDE_FRONT * s], "length_m": args.length,
             "door_nif": f"{MOD_PATH}/TowerDoor.nif".replace("/", "\\"), "door_bounds": door_bounds,
             "path": {k: [round(c * s, 1) for c in v] for k, v in path.items()}}
     (out / "tower.json").write_text(json.dumps(info, indent=1))
