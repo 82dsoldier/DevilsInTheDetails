@@ -77,3 +77,5 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 `C:/Steam/steamapps/common/Fallout 4`); change them to yours.
 - **`esp_airborne_lines.py`**: Sergeant Airborne's lines corrected in place (and in the voice
   lists). Safe to run again.
+- **`esp_greet_trace.py`**: a diagnostic, DevilsGreetTrace on every greeting (logs how the
+  conversations start). `--remove` takes it off.
