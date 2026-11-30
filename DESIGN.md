@@ -869,7 +869,7 @@ also sent out to bring in recruits.
   shows the Devils' patches (junk walls, sandbags, Jersey barriers where the chain-link is
   down), so the fix fits in.
 - **The Devils' trust (decided, the author, 2026-11-30; built):** the standing is a count of
-  tasks, and it's shown, not hidden: a quest, "The Devils' Trust", with the objective "Earn the
+  tasks, and it's shown, not hidden: a quest, "Sympathy for the Devils" (the author's title, after the Rolling Stones), with the objective "Earn the
   Devils' trust (1/3)". Four tasks count, each once: **jump school** (passing the 34-foot tower;
   "it officially makes them airborne"), **the recruits**, **the leak**, **the fence breach**.
   **Any three** open the settlement, so one can be skipped. Built: globals `DevilsTrust` (the

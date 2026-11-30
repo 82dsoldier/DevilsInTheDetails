@@ -4,7 +4,7 @@ makes them airborne"). Decided: visible ("Earn the Devils' trust (1/3)"), any 3 
 school, the recruits, the leak, the fence breach), and jump school counts on passing the tower.
 
   - Globals DevilsTrust (the count, 0) and DevilsTrustGoal (3; one number to change).
-  - Quest DevilsTrust, "The Devils' Trust": start-game enabled, script DevilsTrust (Earn(n) counts
+  - Quest DevilsTrust, "Sympathy for the Devils": start-game enabled, script DevilsTrust (Earn(n) counts
     task n once). Stage 10 (the first task) shows objective 10, "Earn the Devils' trust (n/3)",
     the numbers from the globals (QTGL); stage 100 (trusted) completes it, and the quest.
   - The tower door's script (DevilsTowerDoor) gets the quest as Trust: passing calls Earn(0).
@@ -79,7 +79,7 @@ quest_fid = new_fid()
 script = vmadlib.build(6, 2, [["DevilsTrust", 0, [prop_obj("Trust", trust.fid), prop_obj("TrustGoal", goal.fid),
                                                  prop_obj("Recruiting", recruiting.fid)]]], b"")
 quest = new_rec("QUST", quest_fid, [
-    (b"EDID", z("DevilsTrust")), (b"VMAD", script), (b"FULL", z("The Devils' Trust")),
+    (b"EDID", z("DevilsTrust")), (b"VMAD", script), (b"FULL", z("Sympathy for the Devils")),
     (b"DNAM", rd[b"DNAM"]),             # "All the Way"'s: start-game enabled, a side quest
     (b"QTGL", fid4(trust.fid)), (b"QTGL", fid4(goal.fid)),
     (b"FLTR", z("DevilsInTheDetails\\")), (b"NEXT", b""),
