@@ -1082,6 +1082,10 @@ The second half of jump school (the author, 2026-11-27): "exactly what it sounds
   throws him off. Now each wait does its work first and waits only what's left, each stretch of
   the ride starts 0.05 s before the last one ends, and nothing else runs between them (a trace
   there took several calls).
+- **Tested (the author, 2026-12-01): no fall, "ready to count that as a win."** Known issue,
+  left for later: the risers showed only once, at the start of the ride, then not again
+  (likely the chase loses them after the first stretch). In first person few will see them;
+  "How many people will be doing this in third person anyway?"
 
 #### The bird is grounded
 
