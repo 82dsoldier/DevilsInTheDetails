@@ -1,8 +1,11 @@
 """Hanscom's locations, the way the Commonwealth is cut into towns (the author, 2026-12-03).
 
-  - Hanscom Field (DevilsHanscomLocation), under the Commonwealth's location (Hanscom is in
-    Bedford): the worldspace's location (WRLD XLCN), and every cell's that no area below takes
-    (the gate, the derelicts, the margin and the filler ring).
+  - Hanscom Field (DevilsHanscomLocation), top-level, as Far Harbor's and Nuka-World's are: the
+    Pip-Boy shows the map of the worldspace whose location is the top of the one you're in, so
+    under the Commonwealth's (the first try) it showed the Commonwealth's map, the arrow at
+    Hanscom's coordinates on it (the author, 2026-12-03). It's the worldspace's location (WRLD
+    XLCN), and every cell's that no area below takes (the gate, the derelicts, the margin and
+    the filler ring).
   - Its areas, by whole cells (a location can't be drawn finer than a cell, 4096 units):
       Hangar 1715         the ramp, the bird and the hangar: the settlement to be
       Recruiting Station  Brannock's
@@ -22,7 +25,6 @@ from esplib import *
 from landh import load_heights, height_at
 
 HANSCOM = 0x0100A22E
-COMMONWEALTH_LOC = 0x00002CF0
 TEMPLATE = 0x01008B42
 MAP_MARKER = 0x00000010
 BORDER_REGION = "DevilsHanscomBorder"
@@ -153,7 +155,7 @@ def location(spec, parent):
     e, name, kws, _, zone_flags, m = spec
     fid = new_fid()
     s = [(b"EDID", z(e)), (b"FULL", z(name)), (b"KSIZ", struct.pack("<I", len(kws))),
-         (b"KWDA", struct.pack(f"<{len(kws)}I", *kws)), (b"PNAM", fid4(parent))]
+         (b"KWDA", struct.pack(f"<{len(kws)}I", *kws))] + ([(b"PNAM", fid4(parent))] if parent else [])
     mk = marker(name, m) if m else None
     if mk:
         s.append((b"MNAM", fid4(mk.fid)))
@@ -166,7 +168,7 @@ def location(spec, parent):
     return fid, zone, mk
 
 
-parent_loc, parent_zone, _ = location(PARENT, COMMONWEALTH_LOC)
+parent_loc, parent_zone, _ = location(PARENT, None)
 owner = {}
 for spec in AREAS:
     loc, zone, mk = location(spec, parent_loc)

@@ -845,9 +845,15 @@ Hanscom is cut into named areas the way the Commonwealth is cut into towns, so t
 encounter zones, map markers and quests that pick a place by keyword have something to work
 with. A location takes whole cells (4096 units), so the lines follow the cell grid.
 
-- **Hanscom Field**, under the Commonwealth's location (Hanscom is in Bedford): the worldspace,
+- **Hanscom Field**, a top-level location, as Far Harbor's and Nuka-World's are: the worldspace,
   and every cell no area below takes (the gate, the derelicts, the margin and the filler ring).
-  Map marker just inside the gate (military base).
+  Map marker just inside the gate (military base). **Not under the Commonwealth (the author,
+  2026-12-03):** the first try put it there (Hanscom is in Bedford), and the Pip-Boy showed the
+  Commonwealth's map in Hanscom, the arrow at Hanscom's coordinates on it. The Pip-Boy shows the
+  map of the worldspace whose location is at the top of the one you're in (so Diamond City,
+  under the Commonwealth, shows the Commonwealth's). The cost: vanilla's "somewhere in the
+  Commonwealth" checks (the Minutemen's radiant settlement quests) won't find Hanscom; if Preston
+  should know about the ramp, the settlement work handles it directly.
 - **Hangar 1715** (cells x -1 to 3, y -8 to -5): the ramp, the bird and the hangar, the
   settlement to be (the workshop keywords come with the settlement). Marker on the ramp (airfield).
 - **Recruiting Station** (x 4 to 7): Brannock's. Marker on the ramp past him (military base).

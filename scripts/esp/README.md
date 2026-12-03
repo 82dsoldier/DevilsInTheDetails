@@ -103,9 +103,12 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   workbench counts them) instead of 10 junk; the junk lists go. Run once, after
   `esp_breach_choice.py`.
 - **`esp_locations.py`**: Hanscom's locations, like the Commonwealth's towns: Hanscom Field
-  (under the Commonwealth, the worldspace's own) and its areas, Hangar 1715, the Recruiting
-  Station, the Jump School and the DRMO, by whole cells; an encounter zone each (level 5 up, no
-  cap; the Devils' ground never resets); map markers for all but the Jump School. Run once.
+  (top-level, so the Pip-Boy shows Hanscom's own map; the worldspace's own) and its areas,
+  Hangar 1715, the Recruiting Station, the Jump School and the DRMO, by whole cells; an encounter
+  zone each (level 5 up, no cap; the Devils' ground never resets); map markers for all but the
+  Jump School. Run once.
+- **`esp_location_top.py`**: drops Hanscom Field's parent (the Commonwealth) in a plugin built
+  before `esp_locations.py` made it top-level. Safe to run again.
 - **`esp_world_map.py`**: a worldspace's Pip-Boy map: its texture (`ICON`) and the cells it covers
   (`MNAM`, north-west and south-east, inclusive). Hanscom's by default; the map from
   `scripts/make_hanscom_map.py`. Safe to run again.
