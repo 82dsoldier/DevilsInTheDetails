@@ -25,6 +25,7 @@ out/hanscom/pipboy_map.png.
 import argparse
 import json
 import shutil
+import struct
 import sys
 from pathlib import Path
 
@@ -41,7 +42,6 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "esp"))
 from make_heightmap import CELL_UNITS, UNIT_M, out_dir                         # noqa: E402
 import make_hanscom_paving as paving                                           # noqa: E402
-from ddsutil import save_dds                                                   # noqa: E402
 from esplib import parse                                                       # noqa: E402
 from landh import load_heights                                                 # noqa: E402
 
@@ -157,6 +157,20 @@ def osm_layers(out):
     return unary_union(list(areas.values())), streets, buildings, water
 
 
+def save_map_dds(img, path):
+    """A BC1 DDS with one level and a true linear size, as Far Harbor's map is. ddsutil's mip
+    chain (fine for models) leaves Pillow's linear size wrong (8,204 for 2,097,152); the Pip-Boy
+    loads its map through the interface, not the renderer, so it gets what vanilla's has."""
+    img.save(path, format="DDS", pixel_format="DXT1")
+    d = bytearray(path.read_bytes())
+    flags = struct.unpack_from("<I", d, 8)[0]
+    struct.pack_into("<I", d, 8, (flags | 0x80000) & ~0x8 & ~0x20000)    # LINEARSIZE, no PITCH, no MIPMAPCOUNT
+    struct.pack_into("<I", d, 20, (img.width // 4) * (img.height // 4) * 8)
+    struct.pack_into("<I", d, 28, 1)
+    assert len(d) == 128 + (img.width // 4) * (img.height // 4) * 8, "not a plain BC1"
+    path.write_bytes(bytes(d))
+
+
 def dashed(draw, a, b, color, width, dash=26, gap=14):
     (x0, y0), (x1, y1) = a, b
     length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
@@ -206,7 +220,7 @@ def main():
 
     dds = out / "mod" / "Textures" / Path(TEX)
     dds.parent.mkdir(parents=True, exist_ok=True)
-    save_dds(img, dds)
+    save_map_dds(img, dds)
     img.save(out / "pipboy_map.png")
     print(f"{dds} ({SIZE} x {SIZE}, {PX:.0f} units a pixel); cells {NW} to {SE}")
     if args.install:
