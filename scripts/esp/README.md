@@ -93,3 +93,9 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   `DevilsBreach` and its script, the construction barrier you patch it at (`DevilsBreachPatch`),
   three junk walls across the gap (disabled till then), the raiders' spawn markers, the junk lists
   (`DevilsJunk00`..), and Brannock's line that starts it. Run once; then `make_silent_voice.py`.
+- **`esp_breach_choice.py`**: Brannock asks about the breach instead of handing it out: its own
+  scene (I'll fix it / Where is it? / Why me? / Not my problem), and "no" is stage 5, after which
+  he doesn't ask again. Run once, after `esp_breach.py`; then `make_silent_voice.py`.
+- **`esp_land_seams.py`**: closes cracks between terrain cells (neighbours' copies of an edge a
+  height step apart), setting every shared vertex to the highest copy. Safe to run again; run it
+  after any tool that changes terrain heights.
