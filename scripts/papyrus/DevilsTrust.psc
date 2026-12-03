@@ -53,6 +53,11 @@ Function Earn(int which, string news)
 			SetStage(StageTrusted)
 		EndIf
 	Else
+		; The objective's (n/3) is filled in when it's shown: hide it and show it again, or it
+		; keeps the old count (the author, 2026-12-03: the fence counted, the objective still said 1/3).
+		If IsObjectiveDisplayed(ObjectiveTrust)
+			SetObjectiveDisplayed(ObjectiveTrust, false)
+		EndIf
 		SetObjectiveDisplayed(ObjectiveTrust, true, true)
 	EndIf
 EndFunction

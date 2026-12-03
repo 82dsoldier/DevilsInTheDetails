@@ -892,6 +892,13 @@ also sent out to bring in recruits.
   is stage 20, "Patch the breach with 10 junk items". A vanilla construction barrier stands in
   the gap ("Fence Breach", prompt "Patch"): it takes any 10 junk items (every scrappable misc
   item but the shipments), the junk walls come on, the barrier goes, stage 30, 75 XP, trust 3.
+- **Tested and changed (the author, 2026-12-03):** no forced quest ("I've heard too many people
+  bitch about that from Preston"): Brannock asks, with I'll fix it / Where is it? / Why me? / Not
+  my problem (stage 5: he doesn't ask again, and the raid still waits at the breach). After the
+  breach talk his After choices came up; now the talk ends. **The patch takes 5 wood, 5 steel and
+  2 rubber** ("5 iron (or steel)": the game has no iron), counted and taken as a workbench
+  does (`esp_breach_materials.py`). The trust count went to 2 but the objective still said
+  1/3: the (n/3) is filled in when it's shown, so `Earn` hides and re-shows it.
 - **Why:** the author wants the world alive and the space used, with **no follow quests and
   few fetch quests**. Most of the life should be systemic, not quests: recruits walking in,
   caravans to the DRMO (hit while the leak is open), a Devils collector who comes round for the

@@ -99,3 +99,6 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_land_seams.py`**: closes cracks between terrain cells (neighbours' copies of an edge a
   height step apart), setting every shared vertex to the highest copy. Safe to run again; run it
   after any tool that changes terrain heights.
+- **`esp_breach_materials.py`**: the breach takes 5 wood, 5 steel and 2 rubber (components, as a
+  workbench counts them) instead of 10 junk; the junk lists go. Run once, after
+  `esp_breach_choice.py`.
