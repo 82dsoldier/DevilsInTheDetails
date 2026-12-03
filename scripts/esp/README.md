@@ -89,3 +89,7 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_tower_trolley.py`**: the 34-foot tower's trolley on the cable and the risers from it
   (`make_tower.py`'s TowerTrolley.nif, TowerRisers.nif), and the tower door's script told of
   them. Run once.
+- **`esp_breach.py`**: "Mending Fences", the breach in the south fence (trust task 3): the quest
+  `DevilsBreach` and its script, the construction barrier you patch it at (`DevilsBreachPatch`),
+  three junk walls across the gap (disabled till then), the raiders' spawn markers, the junk lists
+  (`DevilsJunk00`..), and Brannock's line that starts it. Run once; then `make_silent_voice.py`.

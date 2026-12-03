@@ -879,6 +879,19 @@ also sent out to bring in recruits.
   (`scripts/esp/esp_trust.py`). The tower door counts jump school when it passes the player
   ("You're airborne."); a save that passed the tower before this counts it when the quest
   starts. Stage 100 is where the commander's offer goes, once it's written.
+- **The fence breach, first pass (decided, the author, 2026-12-03):** Brannock tells Nate
+  about it (a new line in his "After" dialogue), which starts the quest with a marker at the
+  breach. **One raid:** the first time Nate reaches the breach, a few raiders come through and
+  he fights them off. Then he patches it with 10 junk items, and **junk walls** appear across
+  the gap, like the Devils' other patches (placed now, disabled till then). Trust task 3.
+  Recurring raids wait for the systemic life (caravans, the collector) and the navmesh.
+  Built (2026-12-03; `scripts/esp/esp_breach.py`, `DevilsBreach.psc`, `DevilsBreachPatch.psc`):
+  quest `DevilsBreach`, **"Mending Fences"**. Brannock's first greeting after Nate signs up:
+  "Hold up. There's a hole in the south fence..." (stage 10, "Check the breach in the south
+  fence"). Within about 43 m of the gap, three leveled raiders appear in it and attack; all dead
+  is stage 20, "Patch the breach with 10 junk items". A vanilla construction barrier stands in
+  the gap ("Fence Breach", prompt "Patch"): it takes any 10 junk items (every scrappable misc
+  item but the shipments), the junk walls come on, the barrier goes, stage 30, 75 XP, trust 3.
 - **Why:** the author wants the world alive and the space used, with **no follow quests and
   few fetch quests**. Most of the life should be systemic, not quests: recruits walking in,
   caravans to the DRMO (hit while the leak is open), a Devils collector who comes round for the
