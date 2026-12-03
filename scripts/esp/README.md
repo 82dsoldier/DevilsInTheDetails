@@ -106,3 +106,6 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   (under the Commonwealth, the worldspace's own) and its areas, Hangar 1715, the Recruiting
   Station, the Jump School and the DRMO, by whole cells; an encounter zone each (level 5 up, no
   cap; the Devils' ground never resets); map markers for all but the Jump School. Run once.
+- **`esp_world_map.py`**: a worldspace's Pip-Boy map: its texture (`ICON`) and the cells it covers
+  (`MNAM`, north-west and south-east, inclusive). Hanscom's by default; the map from
+  `scripts/make_hanscom_map.py`. Safe to run again.
