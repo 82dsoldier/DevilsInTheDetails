@@ -847,7 +847,10 @@ with. A location takes whole cells (4096 units), so the lines follow the cell gr
 
 - **Hanscom Field**, a top-level location, as Far Harbor's and Nuka-World's are: the worldspace,
   and every cell no area below takes (the gate, the derelicts, the margin and the filler ring).
-  Map marker just inside the gate (military base). **Not under the Commonwealth (the author,
+  Map marker just inside the gate (military base). It carries `LocTypeWorld`, as the
+  Commonwealth's, Far Harbor's and Nuka-World's world locations do: the Pip-Boy shows the map
+  of the world location above you, and without one it fell back to the Commonwealth's map and
+  name, even for a fresh character (the author's test, 2026-12-03). **Not under the Commonwealth (the author,
   2026-12-03):** the first try put it there (Hanscom is in Bedford), and the Pip-Boy showed the
   Commonwealth's map in Hanscom, the arrow at Hanscom's coordinates on it. The Pip-Boy shows the
   map of the worldspace whose location is at the top of the one you're in (so Diamond City,

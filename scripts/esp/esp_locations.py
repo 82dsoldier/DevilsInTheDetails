@@ -3,7 +3,9 @@
   - Hanscom Field (DevilsHanscomLocation), top-level, as Far Harbor's and Nuka-World's are: the
     Pip-Boy shows the map of the worldspace whose location is the top of the one you're in, so
     under the Commonwealth's (the first try) it showed the Commonwealth's map, the arrow at
-    Hanscom's coordinates on it (the author, 2026-12-03). It's the worldspace's location (WRLD
+    Hanscom's coordinates on it (the author, 2026-12-03). And it carries LocTypeWorld, as the
+    Commonwealth's, Far Harbor's and Nuka-World's world locations do: without it the Pip-Boy
+    found no world above Hanscom and still fell back to the Commonwealth's map and name. It's the worldspace's location (WRLD
     XLCN), and every cell's that no area below takes (the gate, the derelicts, the margin and
     the filler ring).
   - Its areas, by whole cells (a location can't be drawn finer than a cell, 4096 units):
@@ -29,13 +31,14 @@ TEMPLATE = 0x01008B42
 MAP_MARKER = 0x00000010
 BORDER_REGION = "DevilsHanscomBorder"
 LOC_SET_MILITARY, LOC_SET_AIRPORT, LOC_SET_SALVAGE = 0x000581CF, 0x000581D0, 0x00058209
+LOC_TYPE_WORLD = 0x00249F16                       # the Pip-Boy shows the map of the world location above you
 MILITARY, AIRFIELD, JUNKYARD = 7, 16, 36          # map marker types (TNAM), as Fort Hagen's, Big John's
 NEVER_RESETS = 0x01
 MIN_LEVEL, MAX_LEVEL = 5, 0                       # 0: no cap
 
 # edid, name, keywords, cells (x0, x1, y0, y1, inclusive; None: whatever no area takes), zone flags,
 # marker (x, y, heading degrees, type, discovery radius) or None
-PARENT = ("DevilsHanscomLocation", "Hanscom Field", [LOC_SET_MILITARY, LOC_SET_AIRPORT], None, 0,
+PARENT = ("DevilsHanscomLocation", "Hanscom Field", [LOC_TYPE_WORLD, LOC_SET_MILITARY, LOC_SET_AIRPORT], None, 0,
           (15700.0, -43600.0, 0.0, MILITARY, 2000.0))          # just inside the gate, facing in
 AREAS = [
     ("DevilsHangarLocation", "Hangar 1715", [LOC_SET_AIRPORT], (-1, 3, -8, -5), NEVER_RESETS,
