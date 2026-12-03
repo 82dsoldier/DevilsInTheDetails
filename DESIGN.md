@@ -839,6 +839,28 @@ bus stop isn't worth it, so Hanscom gets the mod's first act: good gameplay, not
   the recruiting sergeant points the way, isn't decided.) Players who brought their own just
   jump in it.
 
+#### Locations (the author, 2026-12-03; `scripts/esp/esp_locations.py`)
+
+Hanscom is cut into named areas the way the Commonwealth is cut into towns, so the settlement,
+encounter zones, map markers and quests that pick a place by keyword have something to work
+with. A location takes whole cells (4096 units), so the lines follow the cell grid.
+
+- **Hanscom Field**, under the Commonwealth's location (Hanscom is in Bedford): the worldspace,
+  and every cell no area below takes (the gate, the derelicts, the margin and the filler ring).
+  Map marker just inside the gate (military base).
+- **Hangar 1715** (cells x -1 to 3, y -8 to -5): the ramp, the bird and the hangar, the
+  settlement to be (the workshop keywords come with the settlement). Marker on the ramp (airfield).
+- **Recruiting Station** (x 4 to 7): Brannock's. Marker on the ramp past him (military base).
+- **Jump School** (x 8 to 9): the school and the tower. No marker of its own: it's 100 m from
+  the recruiting station's.
+- **The DRMO** (x 4 to 9, y -11 to -9): the yard, and the south fence below it with the breach.
+  Marker north of the yard (junkyard).
+- **Encounter zones,** one each: level 5 and up, no cap, so the fights keep up with the player
+  whenever they come. The Devils' own ground (the hangar, the station, the school) never
+  resets.
+- Markers are hidden until found, as vanilla's. Sicily, Bragg Boulevard and the barracks get
+  theirs when their gameplay does.
+
 #### The recruiting drive and the settlement (the author, 2026-11-23)
 
 The ramp where the bird parks (around Hangar 1715) becomes a settlement, and the player is

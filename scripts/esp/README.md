@@ -102,3 +102,7 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_breach_materials.py`**: the breach takes 5 wood, 5 steel and 2 rubber (components, as a
   workbench counts them) instead of 10 junk; the junk lists go. Run once, after
   `esp_breach_choice.py`.
+- **`esp_locations.py`**: Hanscom's locations, like the Commonwealth's towns: Hanscom Field
+  (under the Commonwealth, the worldspace's own) and its areas, Hangar 1715, the Recruiting
+  Station, the Jump School and the DRMO, by whole cells; an encounter zone each (level 5 up, no
+  cap; the Devils' ground never resets); map markers for all but the Jump School. Run once.
