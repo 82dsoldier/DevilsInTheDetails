@@ -23,6 +23,7 @@ PLUGIN = "DevilsInTheDetails.esp"
 FOLDERS = ["Meshes/DevilsInTheDetails", "Textures/DevilsInTheDetails", "Sound/FX/DevilsInTheDetails",
            "Sound/Voice/DevilsInTheDetails.esp", "Materials/DevilsInTheDetails"]
 SCRIPTS = "Scripts/Devils*.pex"
+MAPS = "Textures/Interface/Pip-Boy/Devils*.dds"   # the Pip-Boy maps, beside vanilla's
 SEQ = "SEQ/DevilsInTheDetails.seq"          # the start-game quests, for their dialogue
 
 
@@ -67,8 +68,8 @@ def main():
     for folder in FOLDERS:
         if (data / folder).exists():
             copied += mirror(data / folder, od / "Data" / folder)
-    for f in data.glob(SCRIPTS):
-        t = od / "Data" / "Scripts" / f.name
+    for f in [*data.glob(SCRIPTS), *data.glob(MAPS)]:
+        t = od / "Data" / f.relative_to(data)
         if not t.exists() or t.stat().st_mtime < f.stat().st_mtime:
             t.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, t)

@@ -872,7 +872,7 @@ with. A location takes whole cells (4096 units), so the lines follow the cell gr
 - **The Pip-Boy map (`scripts/make_hanscom_map.py`, `scripts/esp/esp_world_map.py`).** A
   worldspace names its map texture in `ICON` (under Textures\) and the cells it covers in
   `MNAM` (north-west and south-east, inclusive; vanilla's are square, 2048 px). Hanscom's is
-  `DevilsInTheDetails\Interface\Map\HanscomMap.dds`, cells -4, 2 to 15, -17 (20 square,
+  `Interface\Pip-Boy\DevilsHanscomMap.dds` (beside vanilla's), cells -4, 2 to 15, -17 (20 square,
   40 units a pixel), drawn in vanilla's style: grey land in soft height bands from the plugin's
   own terrain, OSM's runways, aprons, streets, buildings and water (only in the cells the crop
   kept), a line on every cell's edge and the fence dashed. Redraw it after the layout changes.

@@ -19,7 +19,7 @@ fenced map (x -1 to 12, y -11 to -5). Drawn from:
 
     python scripts/make_hanscom_map.py [--install "<Fallout 4>/Data"]
 
-Writes out/hanscom/mod/Textures/DevilsInTheDetails/Interface/Map/HanscomMap.dds and a preview,
+Writes out/hanscom/mod/Textures/Interface/Pip-Boy/DevilsHanscomMap.dds and a preview,
 out/hanscom/pipboy_map.png.
 """
 import argparse
@@ -51,7 +51,7 @@ SIZE = 2048
 NW, SE = (-4, 2), (15, -17)                     # cells, inclusive (WRLD MNAM)
 KEPT = (-4, 15, -14, -2)                        # the real Hanscom the crop kept: x0, x1, y0, y1
 FENCE = (-1 * CELL_UNITS + 128, 13 * CELL_UNITS - 128, -11 * CELL_UNITS + 128, -4 * CELL_UNITS - 128)
-TEX = "DevilsInTheDetails/Interface/Map/HanscomMap.dds"
+TEX = "Interface/Pip-Boy/DevilsHanscomMap.dds"          # beside vanilla's WorldMap_d
 
 # Vanilla's greys (sampled from WorldMap_d).
 LAND_LOW, LAND_HIGH, BANDS = 50, 74, 7

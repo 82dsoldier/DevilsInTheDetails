@@ -8,7 +8,7 @@ scripts/make_hanscom_map.py. Safe to run again (it sets both).
 import struct, sys
 from esplib import *
 
-DEFAULT = ["DevilsHanscomWorld", "DevilsInTheDetails\\Interface\\Map\\HanscomMap.dds", "-4", "2", "15", "-17"]
+DEFAULT = ["DevilsHanscomWorld", "Interface\\Pip-Boy\\DevilsHanscomMap.dds", "-4", "2", "15", "-17"]
 
 src, dst = sys.argv[1:3]
 world, icon, *corners = sys.argv[3:9] if len(sys.argv) > 3 else DEFAULT
