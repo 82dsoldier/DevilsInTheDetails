@@ -1,13 +1,10 @@
 """Hanscom's locations, the way the Commonwealth is cut into towns (the author, 2026-12-03).
 
-  - Hanscom Field (DevilsHanscomLocation), top-level, as Far Harbor's and Nuka-World's are: the
-    Pip-Boy shows the map of the worldspace whose location is the top of the one you're in, so
-    under the Commonwealth's (the first try) it showed the Commonwealth's map, the arrow at
-    Hanscom's coordinates on it (the author, 2026-12-03). And it carries LocTypeWorld, as the
-    Commonwealth's, Far Harbor's and Nuka-World's world locations do: without it the Pip-Boy
-    found no world above Hanscom and still fell back to the Commonwealth's map and name. It's the worldspace's location (WRLD
-    XLCN), and every cell's that no area below takes (the gate, the derelicts, the margin and
-    the filler ring).
+  - Hanscom Field (DevilsHanscomLocation), under the Commonwealth's (CommonwealthLocation), as
+    its towns are. It's the worldspace's location (WRLD XLCN), and every cell's that no area below
+    takes (the gate, the derelicts, the margin and the filler ring). (It was top-level for a day,
+    with LocTypeWorld, on the guess that the Pip-Boy picks its map by location; it picks by
+    worldspace, and needs LOD settings: scripts/make_hanscom_map.py.)
   - Its areas, by whole cells (a location can't be drawn finer than a cell, 4096 units):
       Hangar 1715         the ramp, the bird and the hangar: the settlement to be
       Recruiting Station  Brannock's
@@ -31,14 +28,14 @@ TEMPLATE = 0x01008B42
 MAP_MARKER = 0x00000010
 BORDER_REGION = "DevilsHanscomBorder"
 LOC_SET_MILITARY, LOC_SET_AIRPORT, LOC_SET_SALVAGE = 0x000581CF, 0x000581D0, 0x00058209
-LOC_TYPE_WORLD = 0x00249F16                       # the Pip-Boy shows the map of the world location above you
+COMMONWEALTH = 0x00002CF0                         # CommonwealthLocation
 MILITARY, AIRFIELD, JUNKYARD = 7, 16, 36          # map marker types (TNAM), as Fort Hagen's, Big John's
 NEVER_RESETS = 0x01
 MIN_LEVEL, MAX_LEVEL = 5, 0                       # 0: no cap
 
 # edid, name, keywords, cells (x0, x1, y0, y1, inclusive; None: whatever no area takes), zone flags,
 # marker (x, y, heading degrees, type, discovery radius) or None
-PARENT = ("DevilsHanscomLocation", "Hanscom Field", [LOC_TYPE_WORLD, LOC_SET_MILITARY, LOC_SET_AIRPORT], None, 0,
+PARENT = ("DevilsHanscomLocation", "Hanscom Field", [LOC_SET_MILITARY, LOC_SET_AIRPORT], None, 0,
           (15700.0, -43600.0, 0.0, MILITARY, 2000.0))          # just inside the gate, facing in
 AREAS = [
     ("DevilsHangarLocation", "Hangar 1715", [LOC_SET_AIRPORT], (-1, 3, -8, -5), NEVER_RESETS,
@@ -171,7 +168,7 @@ def location(spec, parent):
     return fid, zone, mk
 
 
-parent_loc, parent_zone, _ = location(PARENT, None)
+parent_loc, parent_zone, _ = location(PARENT, COMMONWEALTH)
 owner = {}
 for spec in AREAS:
     loc, zone, mk = location(spec, parent_loc)
