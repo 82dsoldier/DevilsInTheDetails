@@ -876,6 +876,11 @@ with. A location takes whole cells (4096 units), so the lines follow the cell gr
   40 units a pixel), drawn in vanilla's style: grey land in soft height bands from the plugin's
   own terrain, OSM's runways, aprons, streets, buildings and water (only in the cells the crop
   kept), a line on every cell's edge and the fence dashed. Redraw it after the layout changes.
+  **The Pip-Boy needs the worldspace's LOD settings** (`LODSettings\DevilsHanscomWorld.LOD`,
+  written with the map). Found in Fallout4.exe: it shows the player's root worldspace's map
+  only if that worldspace's terrain LOD came up, which needs that file; otherwise it shows the
+  default worldspace's, the Commonwealth's map and name. No field in the plugin changes that
+  (the top-level location, the world keyword and the map's folder were all tried first).
 
 #### The recruiting drive and the settlement (the author, 2026-11-23)
 

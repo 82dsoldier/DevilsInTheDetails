@@ -21,6 +21,14 @@ fenced map (x -1 to 12, y -11 to -5). Drawn from:
 
 Writes out/hanscom/mod/Textures/Interface/Pip-Boy/DevilsHanscomMap.dds and a preview,
 out/hanscom/pipboy_map.png.
+
+And LODSettings\\DevilsHanscomWorld.LOD, without which the Pip-Boy ignores the map. Found in
+Fallout4.exe (2026-12-04): the Pip-Boy takes the player's root worldspace, but falls back to the
+default one (the Commonwealth, map and name) unless that worldspace's terrain LOD came up, and it
+comes up only from LODSettings\\<editor ID>.LOD. 16 bytes: the south-west cell (two int16), the
+size in cells, the lowest and highest LOD level (int32s), as vanilla's (Nuka-World's: -32, -32,
+64, 4, 32). Hanscom has no LOD meshes, so the file says where they'd be and nothing is drawn.
+A Creation Kit LOD run writes its own; let it.
 """
 import argparse
 import json
@@ -52,6 +60,8 @@ NW, SE = (-4, 2), (15, -17)                     # cells, inclusive (WRLD MNAM)
 KEPT = (-4, 15, -14, -2)                        # the real Hanscom the crop kept: x0, x1, y0, y1
 FENCE = (-1 * CELL_UNITS + 128, 13 * CELL_UNITS - 128, -11 * CELL_UNITS + 128, -4 * CELL_UNITS - 128)
 TEX = "Interface/Pip-Boy/DevilsHanscomMap.dds"          # beside vanilla's WorldMap_d
+LOD = "LODSettings/DevilsHanscomWorld.LOD"
+LOD_SETTINGS = (-16, -32, 64, 4, 32)            # covers cells -16..47, -32..31; Hanscom's are inside
 
 # Vanilla's greys (sampled from WorldMap_d).
 LAND_LOW, LAND_HIGH, BANDS = 50, 74, 7
@@ -223,11 +233,16 @@ def main():
     save_map_dds(img, dds)
     img.save(out / "pipboy_map.png")
     print(f"{dds} ({SIZE} x {SIZE}, {PX:.0f} units a pixel); cells {NW} to {SE}")
+    lod = out / "mod" / Path(LOD)
+    lod.parent.mkdir(parents=True, exist_ok=True)
+    lod.write_bytes(struct.pack("<hhIII", *LOD_SETTINGS))
+    print(f"{lod} {LOD_SETTINGS}")
     if args.install:
-        dest = Path(args.install) / "Textures" / Path(TEX)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(dds, dest)
-        print(f"  installed {dest}")
+        for src, rel in [(dds, Path("Textures") / TEX), (lod, Path(LOD))]:
+            dest = Path(args.install) / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest)
+            print(f"  installed {dest}")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,7 @@ FOLDERS = ["Meshes/DevilsInTheDetails", "Textures/DevilsInTheDetails", "Sound/FX
            "Sound/Voice/DevilsInTheDetails.esp", "Materials/DevilsInTheDetails"]
 SCRIPTS = "Scripts/Devils*.pex"
 MAPS = "Textures/Interface/Pip-Boy/Devils*.dds"   # the Pip-Boy maps, beside vanilla's
+LODS = "LODSettings/Devils*.LOD"                  # the worldspaces' LOD settings (the Pip-Boy needs them)
 SEQ = "SEQ/DevilsInTheDetails.seq"          # the start-game quests, for their dialogue
 
 
@@ -68,7 +69,7 @@ def main():
     for folder in FOLDERS:
         if (data / folder).exists():
             copied += mirror(data / folder, od / "Data" / folder)
-    for f in [*data.glob(SCRIPTS), *data.glob(MAPS)]:
+    for f in [*data.glob(SCRIPTS), *data.glob(MAPS), *data.glob(LODS)]:
         t = od / "Data" / f.relative_to(data)
         if not t.exists() or t.stat().st_mtime < f.stat().st_mtime:
             t.parent.mkdir(parents=True, exist_ok=True)
