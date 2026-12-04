@@ -113,3 +113,8 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   `LODSettings\<editor ID>.LOD`, which `make_hanscom_map.py` writes): its texture (`ICON`) and the cells it covers
   (`MNAM`, north-west and south-east, inclusive). Hanscom's by default; the map from
   `scripts/make_hanscom_map.py`. Safe to run again.
+- **`esp_leak.py`**: the leak, part one (`DevilsLeak`, "The Leak", trust task 2): four recruits in
+  a line out from Brannock (Tom Kessler, the scout; Vic; Dunbar; Skeeter) with their talk and
+  their footlockers, Brannock asking, the clues (stages 20 and 30; two are proof), the accusation
+  and handing Kessler over. Scripts `DevilsLeak.psc`, `DevilsLeakNote.psc`. Run once; then
+  `make_silent_voice.py`. The recruits' bases are in `esp_restore_npcs.py`'s list.

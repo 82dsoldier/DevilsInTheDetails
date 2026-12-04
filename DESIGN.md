@@ -987,6 +987,20 @@ watch the field.
   Drive with the Devils (and Nate) waiting. Either way, trust task 2.
 - **Building it needs Hanscom's navmesh** round the recruiting station, the fence and the drop:
   the night walks are NPCs moving on their own. The line, the talk and the footlockers don't.
+- **Part one built (2026-12-04; `scripts/esp/esp_leak.py`, `DevilsLeak.psc`, `DevilsLeakNote.psc`):**
+  quest `DevilsLeak`, **"The Leak"**. The four stand in a line out from Brannock, facing him,
+  each with his footlocker beside him (owned: taking is stealing). Brannock asks once Nate's
+  signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
+  I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
+  recruit's talk: Where are you from? / Why join the Devils? / Seen anything odd? / That's all
+  (Dunbar's third: "At ease. Talk like a person."; it, and Skeeter's, point at the red herring
+  and at Kessler). Clues: Kessler's "Why join?" lets the caravan days slip, once the quest's on
+  (stage 20); his caravan schedule from his footlocker (stage 30). Two clues show "Tell Brannock
+  who the scout is". Accusing: a name each; Kessler with proof is stage 50 and the choice (He's
+  all yours / What happens to him? / Give me a minute); the others, or no proof, "Bring me
+  something I can hang a man on." Handing him over is stage 60, 75 XP, trust task 2, and he's
+  gone once Nate isn't looking. **Part two:** the night walks, the drop (stage 40), "Let me turn
+  him" and the ambush.
 
 #### Jump school's mock door
 
