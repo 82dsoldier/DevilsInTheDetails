@@ -118,7 +118,7 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   their footlockers, Brannock asking, the clues (stages 20 and 30; two are proof), the accusation
   and handing Kessler over. Scripts `DevilsLeak.psc`, `DevilsLeakNote.psc`. Run once; then
   `make_silent_voice.py`. The recruits' bases are in `esp_restore_npcs.py`'s list.
-- **`esp_leak_bunks.py`**: the recruits' bunks in Hangar 1715: four vanilla military cots
-  (`DevilsRecruitCot`, no workshop script) along the inside of the west wall toward the back, one
-  owned by each recruit, and his footlocker moved from the line to the foot of it. Run once,
-  after `esp_leak.py`.
+- **`esp_leak_bunks.py`**: the recruits' bunks in the recruiting station (the hangar behind
+  Brannock): four vanilla military cots (`DevilsRecruitCot`, no workshop script) along the inside
+  of its west wall toward the back, one owned by each recruit, and his footlocker at the foot of
+  it. Run after `esp_leak.py`; run again, it moves what's there.

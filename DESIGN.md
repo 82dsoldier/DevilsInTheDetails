@@ -989,9 +989,10 @@ watch the field.
   the night walks are NPCs moving on their own. The line, the talk and the footlockers don't.
 - **Part one built (2026-12-04; `scripts/esp/esp_leak.py`, `DevilsLeak.psc`, `DevilsLeakNote.psc`):**
   quest `DevilsLeak`, **"The Leak"**. The four stand in a line out from Brannock, facing him,
-  their footlockers stowed at the foot of their cots in Hangar 1715 (the author: "It'd be kind
-  of odd to rifle through someone's footlocker with them standing right there"; four cots along
-  the west wall toward the back, `esp_leak_bunks.py`; owned: taking is stealing). Brannock asks once Nate's
+  their footlockers stowed at the foot of their cots in the recruiting station, the hangar
+  behind Brannock (the author: "It'd be kind of odd to rifle through someone's footlocker with
+  them standing right there"; four cots along its west wall toward the back, `esp_leak_bunks.py`;
+  owned: taking is stealing; Hangar 1715, the first try, wasn't where they are). Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
   recruit's talk: Where are you from? / Why join the Devils? / Seen anything odd? / That's all
