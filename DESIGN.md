@@ -953,6 +953,40 @@ watch the field.
 - **The choice:** hand him to the Devils, and their justice, or turn him and feed the raiders a
   false schedule to set up an ambush on the road. It joins the recruiting station to the DRMO and
   shows how the Devils deal out justice before Bragg does.
+- **The suspects (the author, 2026-12-04): four recruits in Brannock's line.** Names are
+  placeholders (not Dale: that's Brannock).
+  - **Tom Kessler, the average guy. He's the scout (decided).** Answers every question
+    plainly, from a settlement up the road, joining for the food and the boots. Nothing wrong
+    with any one answer; the story's one hole, his gear and his nights give him away.
+  - **Vic, the jackass.** Tells Nate where to go, short of swearing: "I answer to the
+    sergeant. You ain't him. Beat it." Push him (Charisma) and he talks, or squares up.
+    Red herring: his footlocker has Devils rations he's been stealing. A thief, not a spy.
+  - **Dunbar, the overzealous one.** "Sir, yes sir!" to everything, questions that aren't
+    yes-or-no included ("Where are you from?" "Sir, yes sir!"). Comic, and useless until Nate
+    gets past it (tell him to stand at ease and talk like a person). Innocent: he just really
+    wants this.
+  - **Skeeter, the jittery one.** Twitchy, rambles, loses his own sentences, high on Jet half
+    the day. Looks guiltiest of all. Red herring: Jet inhalers in his footlocker, and he
+    sneaks to the fence at night, which looks like signalling; it's a Jet buy from a dealer
+    on the other side.
+- **The clues (proposed, the author to check):**
+  - **Stories:** where they're from, why they're joining, what they did before. Tom's hole: he
+    knows something about the caravans he shouldn't (which day they run, or that they come up
+    Hanscom Drive), or names a place that doesn't line up with what Brannock knows of it.
+  - **Gear:** a footlocker each, searchable (stealing from it is stealing). Tom's: a raider's
+    signal flare wrapped in a shirt, and a scrap of the caravan schedule in his handwriting.
+  - **Night:** Tom slips out to a dead drop (a hollow in a derelict's wall, or a mailbox by the
+    gate) and leaves a note; follow him, or find the note after. The note names the next
+    caravan.
+  - **Proof, no fail state:** accuse anyone to Brannock and he wants proof ("Bring me
+    something I can hang a man on"). Proof is two of: the hole in the story, the flare and
+    schedule, the note. Accusing the wrong man costs nothing but a talking-to.
+- **The ending (proposed):** with proof, Nate chooses. **Hand Tom over:** the Devils deal with
+  him (off-screen, and nobody says how; the line's a man short the next day). **Turn him:**
+  Tom carries a false schedule to the drop, and the raiders hit an empty caravan on Hanscom
+  Drive with the Devils (and Nate) waiting. Either way, trust task 2.
+- **Building it needs Hanscom's navmesh** round the recruiting station, the fence and the drop:
+  the night walks are NPCs moving on their own. The line, the talk and the footlockers don't.
 
 #### Jump school's mock door
 
