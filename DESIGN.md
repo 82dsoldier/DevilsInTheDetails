@@ -1011,7 +1011,12 @@ watch the field.
   school's floor is an island too, Hangar 1715 has none. Joined in the CK (the author,
   2026-12-07): one mesh now across the doorway and the floor, none of it through a wall. That
   save also rewrote 494 LAND records, the templated NPCs and the Decide scene (its neutral
-  topics dropped), so only the navmesh was kept (`esp_take_navmesh.py`). Brannock asks once Nate's
+  topics dropped), so only the navmesh was kept (`esp_take_navmesh.py`). **Still nobody moved:**
+  a logging script (`DevilsAIWatch.psc`) showed all five on the stay package at night, in a save
+  and in a fresh world, and split tests (`esp_ai_test.py`) found it: a scheduled package whose
+  schedule's first byte (the month) is FF never runs; with 00 it does. Fallout4.esm has both, and
+  ours were copied from DefaultSleepNoLock24x8's FF. `esp_package_month.py` set all five to 00.
+  Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
   recruit's talk: Where are you from? / Why join the Devils? / Seen anything odd? / That's all

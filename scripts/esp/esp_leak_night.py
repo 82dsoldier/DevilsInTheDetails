@@ -122,7 +122,7 @@ def package(name, vanilla, hour, minutes, near, radius):
             v = z(name)
         elif t == b"PSDT":
             v = bytearray(v)
-            v[0], v[3] = 0xFF, hour                 # any month (the sandbox had 0), from this hour
+            v[0], v[3] = 0, hour                    # month byte 0: with FF a scheduled package never runs (tested)
             struct.pack_into("<i", v, 8, minutes)
             v = bytes(v)
         elif t == b"PLDT" and u32(v) == 3:          # near editor location -> near a reference

@@ -134,6 +134,11 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_group_order.py`**: the top groups in the game's order. A persistent reference whose
   base's group comes after WRLD never shows (the footlockers); scripts that add a group append
   it at the end, so run this after them. Safe to rerun.
+- **`esp_package_month.py`**: every scheduled package of ours, its schedule's month byte 0 (FF:
+  never runs, tested). Also takes `esp_ai_test.py`'s test packages out. Safe to rerun.
+- **`esp_ai_watch.py`** (`--off` to remove) and **`esp_ai_test.py`**: debugging. The first puts
+  `DevilsAIWatch.psc` (logs each actor's running package every 10 s) on Brannock and the
+  recruits; the second gave each recruit a different test package.
 - **`esp_leak_walks.py`**: the leak's night walks. Kessler (02:00) to his dead drop, an empty
   vanilla mailbox in the alley past the jump school, where he leaves `DevilsLeakDropNote` (stage
   40) once the quest's on (`DevilsLeakDrop.psc` on his base); Skeeter (23:00) to the north fence,
