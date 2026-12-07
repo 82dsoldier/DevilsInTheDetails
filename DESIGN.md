@@ -992,7 +992,10 @@ watch the field.
   their footlockers stowed at the foot of their cots in the recruiting station, the hangar
   behind Brannock (the author: "It'd be kind of odd to rifle through someone's footlocker with
   them standing right there"; four cots along its west wall toward the back, `esp_leak_bunks.py`;
-  owned: taking is stealing; Hangar 1715, the first try, wasn't where they are). Brannock asks once Nate's
+  owned: taking is stealing; Hangar 1715, the first try, wasn't where they are). At night they
+  leave the line (`esp_leak_night.py`): 19:00 to 22:00 they hang about the cots, 22:00 to 06:00
+  they sleep in them; Brannock has a cot past theirs and sleeps midnight to 06:00. The
+  footlockers got fresh form IDs then: test saves had them where they stood before. Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
   recruit's talk: Where are you from? / Why join the Devils? / Seen anything odd? / That's all

@@ -122,3 +122,8 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   Brannock): four vanilla military cots (`DevilsRecruitCot`, no workshop script) along the inside
   of its west wall toward the back, one owned by each recruit, and his footlocker at the foot of
   it. Run after `esp_leak.py`; run again, it moves what's there.
+- **`esp_leak_night.py`**: night at the recruiting station. Sleep (22:00, 8 hours, in his own
+  cot) and evening sandbox (19:00, 3 hours, round the cots) packages ahead of the recruits'
+  stay-in-line one; Brannock's cot past theirs and his sleep (midnight, 6 hours). New form IDs
+  for the footlockers (saves keep persistent references where they were). Run once, after
+  `esp_leak_bunks.py`.
