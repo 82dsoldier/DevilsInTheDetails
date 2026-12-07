@@ -1001,7 +1001,14 @@ watch the field.
   dealer waits outside, there only while he is (`DevilsJetRun.psc`); Kessler, 02:00 for 90
   minutes, to his dead drop, a mailbox in the alley between the jump school and the derelict
   east of it, and once the quest's on he leaves a note naming the next caravan the first time
-  (`DevilsLeakDrop.psc`); taking or reading it is stage 40, the third clue. Brannock asks once Nate's
+  (`DevilsLeakDrop.psc`); taking or reading it is stage 40, the third clue. **Tested 2026-12-07:
+  no footlockers, and nobody left the line.** The footlockers' CONT group sat after WRLD in the
+  file (esp_leak.py appended it), and the game loads a world's persistent references as it reads
+  WRLD, so they had no base; `esp_group_order.py` puts the groups in the game's order. And the
+  station's floor navmesh is an island, not joined to the ramp's through the openings (traced
+  across the navmeshes' edge links: 54 triangles inside, none reaching out; nearest at about
+  28800, -21250 on the north wall), so no one could path to a cot and the sleep failed; the jump
+  school's floor is an island too, Hangar 1715 has none. Joined in the CK. Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
   recruit's talk: Where are you from? / Why join the Devils? / Seen anything odd? / That's all
