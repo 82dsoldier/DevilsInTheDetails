@@ -127,3 +127,9 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   stay-in-line one; Brannock's cot past theirs and his sleep (midnight, 6 hours). New form IDs
   for the footlockers (saves keep persistent references where they were). Run once, after
   `esp_leak_bunks.py`.
+- **`esp_leak_walks.py`**: the leak's night walks. Kessler (02:00) to his dead drop, an empty
+  vanilla mailbox in the alley past the jump school, where he leaves `DevilsLeakDropNote` (stage
+  40) once the quest's on (`DevilsLeakDrop.psc` on his base); Skeeter (23:00) to the north fence,
+  a Jet dealer outside it enabled only while he's there (`DevilsJetRun.psc`). Sandbox packages
+  near a reference, ahead of the sleep; stage 40's journal entry. Run once, after
+  `esp_leak_night.py`.

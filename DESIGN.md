@@ -995,7 +995,13 @@ watch the field.
   owned: taking is stealing; Hangar 1715, the first try, wasn't where they are). At night they
   leave the line (`esp_leak_night.py`): 19:00 to 22:00 they hang about the cots, 22:00 to 06:00
   they sleep in them; Brannock has a cot past theirs and sleeps midnight to 06:00. The
-  footlockers got fresh form IDs then: test saves had them where they stood before. Brannock asks once Nate's
+  footlockers got fresh form IDs then: test saves had them where they stood before. **The night
+  walks** (`esp_leak_walks.py`; the author: "I thought they were supposed to wander at night"):
+  Skeeter, 23:00 for 90 minutes, to the north fence straight up from the station, where a Jet
+  dealer waits outside, there only while he is (`DevilsJetRun.psc`); Kessler, 02:00 for 90
+  minutes, to his dead drop, a mailbox in the alley between the jump school and the derelict
+  east of it, and once the quest's on he leaves a note naming the next caravan the first time
+  (`DevilsLeakDrop.psc`); taking or reading it is stage 40, the third clue. Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
   recruit's talk: Where are you from? / Why join the Devils? / Seen anything odd? / That's all
@@ -1005,8 +1011,7 @@ watch the field.
   who the scout is". Accusing: a name each; Kessler with proof is stage 50 and the choice (He's
   all yours / What happens to him? / Give me a minute); the others, or no proof, "Bring me
   something I can hang a man on." Handing him over is stage 60, 75 XP, trust task 2, and he's
-  gone once Nate isn't looking. **Part two:** the night walks, the drop (stage 40), "Let me turn
-  him" and the ambush.
+  gone once Nate isn't looking. **Still to build:** "Let me turn him" and the ambush.
 
 #### Jump school's mock door
 
