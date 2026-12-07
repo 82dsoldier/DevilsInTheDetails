@@ -10,6 +10,10 @@ record of how it was made (DESIGN.md names several). The ones to know:
 - **`esp_restore_npcs.py in.esp known_good.esp out.esp`**: run after **every** Creation Kit
   save. The CK rewrites the two paratrooper bases (their race becomes SynthGen2RaceValentine,
   among other recalculations); this puts their whole records back from a plugin from before.
+- **`esp_take_navmesh.py good.esp cksaved.esp out.esp`**: after a CK save made only for navmesh,
+  take just its NAVM records (changed, new, deleted) and NAVI into the last good plugin, so the
+  CK's other rewrites (LAND, the templated NPCs, scenes' topics) don't come along. Then
+  `esp_restore_npcs.py` and `esp_largerefs.py` aren't needed.
 - **`esp_largerefs.py in.esp out.esp`**: also after every CK save. The plugin overrides the
   Commonwealth's worldspace record (for the barricade door north of Lexington), and the CK writes
   it without Fallout4.esm's large-reference table (RNAM), which wipes the table for the whole

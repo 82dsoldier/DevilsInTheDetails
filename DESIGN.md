@@ -1008,7 +1008,10 @@ watch the field.
   station's floor navmesh is an island, not joined to the ramp's through the openings (traced
   across the navmeshes' edge links: 54 triangles inside, none reaching out; nearest at about
   28800, -21250 on the north wall), so no one could path to a cot and the sleep failed; the jump
-  school's floor is an island too, Hangar 1715 has none. Joined in the CK. Brannock asks once Nate's
+  school's floor is an island too, Hangar 1715 has none. Joined in the CK (the author,
+  2026-12-07): one mesh now across the doorway and the floor, none of it through a wall. That
+  save also rewrote 494 LAND records, the templated NPCs and the Decide scene (its neutral
+  topics dropped), so only the navmesh was kept (`esp_take_navmesh.py`). Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
   recruit's talk: Where are you from? / Why join the Devils? / Seen anything odd? / That's all

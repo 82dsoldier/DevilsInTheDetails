@@ -5,7 +5,8 @@ import sys, struct
 from esplib import *
 src, good, dst = sys.argv[1:4]
 BASES = (0x010073D7, 0x010073EB, 0x01012D15, 0x01012D5B, 0x01012D81,   # the two paratroopers, SSG Brannock, Sergeant Airborne, the tower's black hat
-         0x01012DE6, 0x01012DEA, 0x01012DEE, 0x01012DF2)   # the leak's recruits: Kessler, Vic, Dunbar, Skeeter
+         0x01012DE6, 0x01012DEA, 0x01012DEE, 0x01012DF2,   # the leak's recruits: Kessler, Vic, Dunbar, Skeeter
+         0x01012E96)                                         # the Jet dealer
 top = parse(open(src, "rb").read())
 old = {n.fid: n for n, *_ in walk(parse(open(good, "rb").read())) if isinstance(n, Rec)}
 for n, *_ in walk(top):
