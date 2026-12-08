@@ -145,3 +145,6 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   a Jet dealer outside it enabled only while he's there (`DevilsJetRun.psc`). Sandbox packages
   near a reference, ahead of the sleep; stage 40's journal entry. Run once, after
   `esp_leak_night.py`.
+- **`esp_leak_spread.py`**: the cots 180 apart, not 110 (a cot is 68 wide; the middle two couldn't
+  be got into), Brannock's at 1300 along; cots and footlockers get fresh form IDs and the sleep
+  packages follow. Run once, after `esp_leak_walks.py`.

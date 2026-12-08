@@ -25,7 +25,7 @@ OLD_LOCKERS = [0x01012DE9, 0x01012DED, 0x01012DF1, 0x01012DF5]
 SLEEP, SANDBOX, STAY = 0x00002F77, 0x00107AEA, 0x00003641
 SW, NW = (24965.0, -23875.0), (25420.0, -20777.0)   # esp_leak_bunks.py's wall
 FLOOR_Z = 327.1
-BRANNOCK_ALONG, COT_IN = 1000.0, 115.0              # the recruits' are 500 to 830 along
+BRANNOCK_ALONG, COT_IN = 1300.0, 115.0              # the recruits' are 500 to 1040 along (esp_leak_spread.py)
 RECRUITS = ["Kessler", "Vic", "Dunbar", "Skeeter"]
 
 src, dst = sys.argv[1:3]

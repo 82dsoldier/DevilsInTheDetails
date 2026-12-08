@@ -1016,6 +1016,14 @@ watch the field.
   and in a fresh world, and split tests (`esp_ai_test.py`) found it: a scheduled package whose
   schedule's first byte (the month) is FF never runs; with 00 it does. Fallout4.esm has both, and
   ours were copied from DefaultSleepNoLock24x8's FF. `esp_package_month.py` set all five to 00.
+  **Tested 2026-12-08:** the packages ran (Skeeter to the fence, Kessler to the drop), but Vic
+  and Dunbar stood at their cots and never lay down, the dealer never showed and there was no
+  note. The cots were 110 apart and 68 wide, so only the end one (Skeeter's) could be got into
+  from the side; `esp_leak_spread.py` set them 180 apart, Brannock's at 1300 along, with fresh
+  form IDs. And the game never sent OnPackageStart or OnPackageEnd to the recruits (the logging
+  script listened for both: none in an hour of package changes), which is what
+  `DevilsJetRun.psc` and `DevilsLeakDrop.psc` waited on; they now check the running package on a
+  timer.
   Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
