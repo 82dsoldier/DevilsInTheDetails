@@ -152,3 +152,6 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   the dealer at it (fresh IDs for him and Skeeter's spot), the dealer's greeting, stages 35
   (seen) and 36 (Skeeter owns up), his confession and Brannock's answer after it. Writes
   `out/voice/lines_leak_jet.json`. Run once, after `esp_leak_spread.py`.
+- **`esp_leak_mailbox.py`**: Kessler's drop moved from the alley to the jump school's front
+  north-east corner (OSM's footprint corner), fresh form ID; his package and script follow. Run
+  once, after `esp_leak_jet.py`.

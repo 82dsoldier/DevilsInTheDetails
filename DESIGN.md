@@ -1031,6 +1031,11 @@ watch the field.
   on, that or seeing the two of them at the gap is stage 35, and then Skeeter owns up the first
   time he's spoken to (stage 36: "It's Jet, okay? Just Jet."); after that Brannock, if Nate
   names Skeeter, already knows about the Jet. Not proof: the red herring, cleared.
+  Still no note from Kessler (most likely the save hadn't reached Brannock's ask, stage 10; the
+  drop script now logs why when it doesn't leave one). And the drop moved (the author: "better
+  for the mailbox to be on the front corner of one of the buildings rather than in the middle of
+  an alley"): `esp_leak_mailbox.py` puts it at the jump school's front north-east corner, on the
+  ramp side at the alley's mouth, facing the ramp.
   Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each

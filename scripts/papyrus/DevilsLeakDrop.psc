@@ -26,12 +26,22 @@ Event OnLoad()
 	StartTimer(Every)
 EndEvent
 
+bool told = false
+
 Event OnTimer(int aiTimerID)
-	If GetCurrentPackage() == DropPackage && (!Is3DLoaded() || GetDistance(Mailbox) <= Reach)
+	bool out = GetCurrentPackage() == DropPackage
+	If out && (!Is3DLoaded() || GetDistance(Mailbox) <= Reach)
 		If Leak.GetStageDone(StageStarted) && !Leak.GetStageDone(StageDrop) && Mailbox.GetItemCount(DropNote) == 0 && Game.GetPlayer().GetItemCount(DropNote) == 0
 			Mailbox.AddItem(DropNote)
 			Debug.Trace("DevilsLeakDrop: the note's in the mailbox")
+		ElseIf !told
+			Debug.Trace("DevilsLeakDrop: at the drop, no note: quest asked " + Leak.GetStageDone(StageStarted) + ", drop found " + Leak.GetStageDone(StageDrop) + ", note in the box " + Mailbox.GetItemCount(DropNote) + ", Nate has " + Game.GetPlayer().GetItemCount(DropNote))
 		EndIf
+		told = true
+	ElseIf out && !told
+		Debug.Trace("DevilsLeakDrop: on the way, " + GetDistance(Mailbox) + " from the mailbox")
+	ElseIf !out
+		told = false
 	EndIf
 	StartTimer(Every)
 EndEvent
