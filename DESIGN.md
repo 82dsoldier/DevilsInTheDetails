@@ -1024,6 +1024,13 @@ watch the field.
   script listened for both: none in an hour of package changes), which is what
   `DevilsJetRun.psc` and `DevilsLeakDrop.psc` waited on; they now check the running package on a
   timer.
+  **Then (2026-12-08):** the dealer showed, but too far past the fence to read his name or talk
+  to, and Skeeter said nothing new. `esp_leak_jet.py`: a gap in the fence where they meet (one
+  panel out: Skeeter's cut), the dealer just outside it and Skeeter just inside; the dealer
+  talks ("You ain't Skeeter." / "Jet. Ten caps a hit, and you never saw me."); once the quest's
+  on, that or seeing the two of them at the gap is stage 35, and then Skeeter owns up the first
+  time he's spoken to (stage 36: "It's Jet, okay? Just Jet."); after that Brannock, if Nate
+  names Skeeter, already knows about the Jet. Not proof: the red herring, cleared.
   Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each

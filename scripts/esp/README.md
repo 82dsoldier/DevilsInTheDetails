@@ -148,3 +148,7 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_leak_spread.py`**: the cots 180 apart, not 110 (a cot is 68 wide; the middle two couldn't
   be got into), Brannock's at 1300 along; cots and footlockers get fresh form IDs and the sleep
   packages follow. Run once, after `esp_leak_walks.py`.
+- **`esp_leak_jet.py`**: Skeeter's Jet run, findable: a gap in the north fence where they meet,
+  the dealer at it (fresh IDs for him and Skeeter's spot), the dealer's greeting, stages 35
+  (seen) and 36 (Skeeter owns up), his confession and Brannock's answer after it. Writes
+  `out/voice/lines_leak_jet.json`. Run once, after `esp_leak_spread.py`.
