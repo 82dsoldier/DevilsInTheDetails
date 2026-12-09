@@ -1036,6 +1036,15 @@ watch the field.
   for the mailbox to be on the front corner of one of the buildings rather than in the middle of
   an alley"): `esp_leak_mailbox.py` puts it at the jump school's front north-east corner, on the
   ramp side at the alley's mouth, facing the ramp.
+  **Tested 2026-12-09:** the note was in the mailbox, but Kessler went missing after the first
+  night and Brannock couldn't get back to the line. Both were navmesh islands: Brannock's cot, at
+  1300 along, was on a 5-triangle strip by the station's west wall that wasn't joined to the
+  floor, and Kessler's drop (a sandbox 150 round the mailbox) reaches the jump school, which had
+  no floor navmesh then; the log has him standing still 538 from the mailbox for the whole of
+  the second night. The author redid the navmesh in the CK (kept with `esp_take_navmesh.py`):
+  every cot is now on the floor that joins the line. The jump school's new floor is still its
+  own island (79 triangles, not joined to the ramp). The mailbox faced backward (the model's
+  door is on its -Y side); turned round, with a fresh form ID.
   Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each

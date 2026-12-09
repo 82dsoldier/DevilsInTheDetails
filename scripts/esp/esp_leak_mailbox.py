@@ -37,7 +37,9 @@ out = (-a[1], a[0])                                  # the front's outward side:
 if out[1] < 0:
     out = (a[1], -a[0])
 x, y = CORNER[0] + IN_ALONG * a[0] + OUT * out[0], CORNER[1] + IN_ALONG * a[1] + OUT * out[1]
-rz = math.atan2(out[0], out[1])                      # its front to the ramp
+# Its front to the ramp. Prewar_Mailbox's front (the door) is on its -Y side, not +Y: the first
+# placement faced its back to the ramp (the author, 2026-12-09: "The mailbox is backward").
+rz = math.atan2(out[0], out[1]) + math.pi
 hs = load_heights(top, HANSCOM)
 d = list(struct.unpack("<6f", dict(sublist(ref.body()))[b"DATA"]))
 ref.set_body(pack_subs([(t, struct.pack("<6f", x, y, height_at(hs, x, y), d[3], d[4], rz) if t == b"DATA" else v)
