@@ -1066,8 +1066,10 @@ watch the field.
   the author.
 - **Built (`esp_blackhat_night.py`; `DevilsMockDoor.psc`, `DevilsTowerDoor.psc`):** cots
   01014582 (Airborne) and 01014583 (tower), sleep packages ahead of the stay, a night greeting
-  first in each talk quest. **Needs** the jump school's floor navmesh joined to the ramp through
-  the doorway (CK): it's still an island, so they can't walk in yet.
+  first in each talk quest. The jump school's floor was an island: the author's doorway triangles
+  met the ramp's along the whole hangar door but 2 units apart, unjoined ("sometimes it draws
+  navmesh, sometimes it removes" in the CK); `esp_nav_weld.py` joined the seam, and now the cots,
+  the stations, the station and the mailbox are all one navmesh. Untested in game.
 
 #### Jump school's mock door
 
