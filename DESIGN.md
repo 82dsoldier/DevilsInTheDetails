@@ -1057,6 +1057,18 @@ watch the field.
   something I can hang a man on." Handing him over is stage 60, 75 XP, trust task 2, and he's
   gone once Nate isn't looking. **Still to build:** "Let me turn him" and the ambush.
 
+#### The black hats at night
+
+- **Decided (the author, 2026-12-09):** they looked strange standing at their stations all night.
+  Sergeant Airborne and the tower's black hat sleep 22:00 to 06:00 in cots on the jump school's
+  back wall, inside. Talk to one at night and he wakes and sends Nate off ("Training's at
+  oh-six-hundred"); the mock door and the tower refuse till 06:00. Lines are placeholders for
+  the author.
+- **Built (`esp_blackhat_night.py`; `DevilsMockDoor.psc`, `DevilsTowerDoor.psc`):** cots
+  01014582 (Airborne) and 01014583 (tower), sleep packages ahead of the stay, a night greeting
+  first in each talk quest. **Needs** the jump school's floor navmesh joined to the ramp through
+  the doorway (CK): it's still an island, so they can't walk in yet.
+
 #### Jump school's mock door
 
 Nobody goes on the bird without going through the mock door: a fuselage mock-up where recruits

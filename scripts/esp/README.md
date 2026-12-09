@@ -155,3 +155,6 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_leak_mailbox.py`**: Kessler's drop moved from the alley to the jump school's front
   north-east corner (OSM's footprint corner), fresh form ID; his package and script follow. Run
   once, after `esp_leak_jet.py`.
+- **`esp_blackhat_night.py`**: the black hats sleep 22:00 to 06:00 in cots on the jump school's
+  back wall; at night a woken one sends Nate off (greeting + one-choice scene), and the mock door
+  and tower door refuse. Run once, after `esp_leak_mailbox.py`.

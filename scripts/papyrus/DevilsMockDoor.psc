@@ -49,7 +49,9 @@ Event OnActivate(ObjectReference akActionRef)
 	If akActionRef != player
 		Return
 	EndIf
-	If !MyQuest.GetStageDone(StageReported)
+	If doorState == 0 && LightsOut()
+		Debug.Notification("Nobody's at the mock door. Training's at 0600.")
+	ElseIf !MyQuest.GetStageDone(StageReported)
 		Debug.Notification("Sergeant Airborne: Who said you could get in my door? Report to me first, recruit.")
 	ElseIf !player.IsInPowerArmor()
 		Debug.Notification("Sergeant Airborne: Where's your rig, recruit? Nobody goes out my door in his pajamas.")
@@ -105,4 +107,11 @@ Function StepOut(Actor player)
 		EndIf
 		Game.RewardPlayerXP(XP)
 	EndIf
+EndFunction
+
+bool Function LightsOut()
+	{22:00 to 06:00 the black hats are asleep in the jump school (esp_blackhat_night.py).}
+	float t = Utility.GetCurrentGameTime()
+	float h = (t - Math.Floor(t)) * 24.0
+	Return h >= 22.0 || h < 6.0
 EndFunction

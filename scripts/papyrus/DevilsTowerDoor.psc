@@ -87,7 +87,9 @@ Event OnActivate(ObjectReference akActionRef)
 	If akActionRef != player || doorState != 0
 		Return
 	EndIf
-	If MyQuest && !MyQuest.GetStageDone(StageBriefed)
+	If LightsOut()
+		Debug.Notification("Nobody's at the bottom of the tower. Training's at 0600.")
+	ElseIf MyQuest && !MyQuest.GetStageDone(StageBriefed)
 		Debug.Notification("Sergeant Airborne (below): Nobody goes off my tower without my briefing, recruit! Get down here!")
 	ElseIf !player.IsInPowerArmor()
 		Debug.Notification("Sergeant Airborne (below): Where's your rig, recruit? Nobody goes off my tower in his pajamas!")
@@ -312,4 +314,11 @@ Function ParkTrolley()
 		Trolley.StopTranslation()
 		Trolley.MoveToMyEditorLocation()
 	EndIf
+EndFunction
+
+bool Function LightsOut()
+	{22:00 to 06:00 the black hats are asleep in the jump school (esp_blackhat_night.py).}
+	float t = Utility.GetCurrentGameTime()
+	float h = (t - Math.Floor(t)) * 24.0
+	Return h >= 22.0 || h < 6.0
 EndFunction
