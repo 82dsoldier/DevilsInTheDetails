@@ -1045,6 +1045,9 @@ watch the field.
   every cot is now on the floor that joins the line. The jump school's new floor is still its
   own island (79 triangles, not joined to the ramp). The mailbox faced backward (the model's
   door is on its -Y side); turned round, with a fresh form ID.
+  **Walk there, walk back (the author, 2026-12-09):** no hanging about the mailbox. At the drop he
+  sets DevilsKesslerDropDone, which his drop package needs at 0, and heads back to his cot
+  (`esp_leak_drop_return.py`, `DevilsLeakDrop.psc`); it's reset outside 02:00 to 03:30.
   Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each

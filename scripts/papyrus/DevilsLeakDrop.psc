@@ -17,6 +17,11 @@ int Property StageDrop = 40 Auto Const
 float Property Reach = 300.0 Auto Const
 {He's at the drop this close to the mailbox.}
 float Property Every = 3.0 Auto Const
+GlobalVariable Property Done Auto Const Mandatory
+{DevilsKesslerDropDone: 1 once he's been to the drop tonight.}
+float Property DropStart = 2.0 Auto Const
+float Property DropEnd = 3.5 Auto Const
+{The drop package's hours (02:00 for 90 minutes).}
 
 Event OnInit()
 	StartTimer(Every)
@@ -26,22 +31,26 @@ Event OnLoad()
 	StartTimer(Every)
 EndEvent
 
-bool told = false
-
 Event OnTimer(int aiTimerID)
-	bool out = GetCurrentPackage() == DropPackage
-	If out && (!Is3DLoaded() || GetDistance(Mailbox) <= Reach)
-		If Leak.GetStageDone(StageStarted) && !Leak.GetStageDone(StageDrop) && Mailbox.GetItemCount(DropNote) == 0 && Game.GetPlayer().GetItemCount(DropNote) == 0
-			Mailbox.AddItem(DropNote)
-			Debug.Trace("DevilsLeakDrop: the note's in the mailbox")
-		ElseIf !told
-			Debug.Trace("DevilsLeakDrop: at the drop, no note: quest asked " + Leak.GetStageDone(StageStarted) + ", drop found " + Leak.GetStageDone(StageDrop) + ", note in the box " + Mailbox.GetItemCount(DropNote) + ", Nate has " + Game.GetPlayer().GetItemCount(DropNote))
+	float t = Utility.GetCurrentGameTime()
+	float h = (t - Math.Floor(t)) * 24.0
+	If Done.GetValue() != 0 && (h < DropStart || h >= DropEnd)
+		Done.SetValue(0)
+	EndIf
+	If GetCurrentPackage() == DropPackage
+		If !Is3DLoaded() || GetDistance(Mailbox) <= Reach
+			If Leak.GetStageDone(StageStarted) && !Leak.GetStageDone(StageDrop) && Mailbox.GetItemCount(DropNote) == 0 && Game.GetPlayer().GetItemCount(DropNote) == 0
+				Mailbox.AddItem(DropNote)
+				Debug.Trace("DevilsLeakDrop: the note's in the mailbox")
+			Else
+				Debug.Trace("DevilsLeakDrop: at the drop, no note: quest asked " + Leak.GetStageDone(StageStarted) + ", drop found " + Leak.GetStageDone(StageDrop) + ", note in the box " + Mailbox.GetItemCount(DropNote) + ", Nate has " + Game.GetPlayer().GetItemCount(DropNote))
+			EndIf
+			Done.SetValue(1)
+			EvaluatePackage()
+			Debug.Trace("DevilsLeakDrop: done at the drop; back to his cot")
+		Else
+			Debug.Trace("DevilsLeakDrop: on the way, " + GetDistance(Mailbox) + " from the mailbox")
 		EndIf
-		told = true
-	ElseIf out && !told
-		Debug.Trace("DevilsLeakDrop: on the way, " + GetDistance(Mailbox) + " from the mailbox")
-	ElseIf !out
-		told = false
 	EndIf
 	StartTimer(Every)
 EndEvent
