@@ -6,7 +6,10 @@ the third clue (stage 40, DevilsLeakNote). Follow him, or look after.
 
 The game never sent OnPackageStart to the recruits (2026-12-08), so this checks his package every
 few seconds. Out of the player's sight (no 3D) he isn't really walking, so the note goes in as soon
-as he's on the drop package: it's there when the player looks later.}
+as he's on the drop package: it's there when the player looks later.
+
+Turned (stage 65), his next walk is the false schedule's (stage 70; DevilsLeak puts it in the
+mailbox). That's his last: Done stays 1 and he sleeps nights.}
 
 Package Property DropPackage Auto Const Mandatory
 ObjectReference Property Mailbox Auto Const Mandatory
@@ -14,6 +17,8 @@ Book Property DropNote Auto Const Mandatory
 Quest Property Leak Auto Const Mandatory
 int Property StageStarted = 10 Auto Const
 int Property StageDrop = 40 Auto Const
+int Property StageAgreed = 65 Auto Const
+int Property StageFalseDrop = 70 Auto Const
 float Property Reach = 300.0 Auto Const
 {He's at the drop this close to the mailbox.}
 float Property Every = 3.0 Auto Const
@@ -34,12 +39,21 @@ EndEvent
 Event OnTimer(int aiTimerID)
 	float t = Utility.GetCurrentGameTime()
 	float h = (t - Math.Floor(t)) * 24.0
-	If Done.GetValue() != 0 && (h < DropStart || h >= DropEnd)
+	If Leak.GetStageDone(StageFalseDrop)
+		If Done.GetValue() == 0
+			Done.SetValue(1)
+			EvaluatePackage()
+		EndIf
+	ElseIf Done.GetValue() != 0 && (h < DropStart || h >= DropEnd)
 		Done.SetValue(0)
 	EndIf
 	If GetCurrentPackage() == DropPackage
 		If !Is3DLoaded() || GetDistance(Mailbox) <= Reach
-			If Leak.GetStageDone(StageStarted) && !Leak.GetStageDone(StageDrop) && Mailbox.GetItemCount(DropNote) == 0 && Game.GetPlayer().GetItemCount(DropNote) == 0
+			If Leak.GetStageDone(StageAgreed)
+				If !Leak.GetStageDone(StageFalseDrop)
+					Leak.SetStage(StageFalseDrop)
+				EndIf
+			ElseIf Leak.GetStageDone(StageStarted) && !Leak.GetStageDone(StageDrop) && Mailbox.GetItemCount(DropNote) == 0 && Game.GetPlayer().GetItemCount(DropNote) == 0
 				Mailbox.AddItem(DropNote)
 				Debug.Trace("DevilsLeakDrop: the note's in the mailbox")
 			Else

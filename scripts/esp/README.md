@@ -164,3 +164,11 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_blackhat_night.py`**: the black hats sleep 22:00 to 06:00 in cots on the jump school's
   back wall; at night a woken one sends Nate off (greeting + one-choice scene), and the mock door
   and tower door refuse. Run once, after `esp_leak_mailbox.py`.
+- **`esp_leak_turn.py`**: the leak's other ending: Kessler turned, the false schedule, the ambush on
+  the gate road (`DevilsAmbushTrooper`, `DevilsPackBrahmin`, crates, one enable parent), stages 55
+  and 65 to 90. Run once, after `esp_blackhat_night.py`; then `make_silent_voice.py`.
+- **`navpieces.py plugin.esp X,Y ...`**: which connected piece of Hanscom's navmesh each point is
+  on (a library too): actors can only walk between points on the same piece.
+
+Compiling a script: copy it to the game's `Data/Scripts/Source/User` first. The compiler takes the
+copy there over one on the import path, and says it succeeded either way.

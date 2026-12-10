@@ -1059,7 +1059,20 @@ watch the field.
   who the scout is". Accusing: a name each; Kessler with proof is stage 50 and the choice (He's
   all yours / What happens to him? / Give me a minute); the others, or no proof, "Bring me
   something I can hang a man on." Handing him over is stage 60, 75 XP, trust task 2, and he's
-  gone once Nate isn't looking. **Still to build:** "Let me turn him" and the ambush.
+  gone once Nate isn't looking.
+- **Turning him (decided, the author, 2026-12-10; built, `scripts/esp/esp_leak_turn.py`,
+  `DevilsLeak.psc`, `DevilsLeakDrop.psc`):** Brannock's choice gets "Let me turn him" (stage 55).
+  Kessler folds, no speech check (65), and at 02:00 walks a false schedule to his mailbox (70; if
+  Nate sleeps or waits through it, it's done by 04:00). At 08:00 (75) four unnamed Devils, two pack
+  brahmin and empty crates are out on the gate road; Brannock stays at his post. Nate there (80)
+  brings five raiders round the building by the gate; all dead is 85 (if Nate leaves, the Devils
+  finish it). Brannock's told: 90, 100 XP (handing him over is 75), the same trust task 2.
+  **Kessler stays in the line,** a recruit the Devils own, with his own talk about it.
+  - **Where:** Eglin Street, at 17100, -36850, not Hanscom Drive, which is off the cropped map. So
+    the false schedule also says the gate watch is pulled, and the raiders come in. The row of
+    cells along the south fence (y under -40960) isn't joined to the rest of the navmesh, so the
+    whole fight is north of it.
+  - The lines are placeholders for the author. Untested in game.
 
 #### The black hats at night
 
