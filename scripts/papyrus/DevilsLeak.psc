@@ -4,7 +4,7 @@ counting the caravans to the DRMO. Brannock asks Nate to find him: yes is stage 
 (he asks again). The clues are stages; any two are proof, and Brannock takes an accusation only
 with proof:
   20  Kessler's story: he knows the caravan days (his answer to "Why join the Devils?")
-  30  Kessler's caravan schedule, from his footlocker (DevilsLeakNote)
+  30  Kessler's caravan schedule (DevilsLeakNote) or the flare (DevilsLeakLocker), from his footlocker
   40  the note at the dead drop (part two: the night walks)
 Accusing him with proof is stage 50; handing him over, 60, completes it (trust task 2), and he's
 gone once Nate isn't looking.
@@ -24,6 +24,10 @@ int Property ProofNeeded = 2 Auto Const
 DevilsTrust Property Trust Auto Const Mandatory
 Book Property Schedule Auto Const Mandatory
 {Kessler's caravan schedule: picked up before the quest started, it counts when it starts.}
+ObjectReference Property Locker Auto Const Mandatory
+{Kessler's footlocker.}
+Ammo Property Flare Auto Const Mandatory
+{The flare in it: the same, if it's gone from there and Nate has one.}
 ReferenceAlias Property Scout Auto Const Mandatory
 {Tom Kessler.}
 int Property StageDeclined = 5 Auto Const
@@ -78,13 +82,14 @@ int[] unseen
 
 Event OnStageSet(int auiStageID, int auiItemID)
 	If auiStageID == StageStarted
-		If Game.GetPlayer().GetItemCount(Schedule) > 0
+		Actor nate = Game.GetPlayer()
+		If nate.GetItemCount(Schedule) > 0 || (Locker.GetItemCount(Flare) == 0 && nate.GetItemCount(Flare) > 0)
 			SetStage(StageSchedule)
 		EndIf
 	ElseIf auiStageID == StageStory
 		Clue("Kessler knows the caravan days. How would a farmhand know that?")
 	ElseIf auiStageID == StageSchedule
-		Clue("A caravan schedule, in Kessler's hand.")
+		Clue("Kessler's footlocker: a raider's flare, and a caravan schedule in his hand.")
 	ElseIf auiStageID == StageDrop
 		Clue("Kessler's note at the drop: the next caravan.")
 	ElseIf auiStageID == StageHandedOver

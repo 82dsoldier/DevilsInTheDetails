@@ -1060,6 +1060,11 @@ watch the field.
   all yours / What happens to him? / Give me a minute); the others, or no proof, "Bring me
   something I can hang a man on." Handing him over is stage 60, 75 XP, trust task 2, and he's
   gone once Nate isn't looking.
+- **The proof made plainer (the author, 2026-12-10; `scripts/esp/esp_leak_hints.py`,
+  `DevilsLeakLocker.psc`):** the flare looked like evidence and wasn't. Taking either it or the
+  schedule from Kessler's footlocker is now stage 30 (one clue between them). Naming Kessler with one
+  clue, Brannock says what's wrong with it and where else to look; with none, he says any two of
+  what he says, his footlocker and his nights. Untested in game.
 - **Turning him (decided, the author, 2026-12-10; built, `scripts/esp/esp_leak_turn.py`,
   `DevilsLeak.psc`, `DevilsLeakDrop.psc`):** Brannock's choice gets "Let me turn him" (stage 55).
   Kessler folds, no speech check (65), and at 02:00 walks a false schedule to his mailbox (70; if
