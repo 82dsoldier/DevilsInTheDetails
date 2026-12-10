@@ -201,7 +201,7 @@ A pre-war story in three pieces, two in the vault and one on the surface. Names 
   first. Keep it to a few objects: other mods change Taffington.
 - **Technical:** Fallout 4 has pickup trucks, but probably no jet ski; that would be a small model of our own.
 
-## The room plan (proposed, 2026-12-10)
+## The room plan (approved, 2026-12-10)
 
 ![Floor plan](docs/vault_hanscom_plan.png)
 
@@ -254,7 +254,8 @@ jet ski. A search of the base game by name found no jet ski and no office printe
 **To try out first:** opening the gear door with the Pip-Boy, and walkable ground (navmesh) for an interior this
 size, so Snuffy and the roaches can move.
 
-**For the author to decide:** the layout, the graves in hydroponics, and the key in the sick bay.
+**Approved by the author:** the layout, the graves in hydroponics, and the key in the sick bay. Next: a small
+test build (the gear door, the entry hall and Snuffy), after the weekend's playtest.
 
 ## Settled (the author, 2026-12-10)
 
@@ -262,6 +263,7 @@ size, so Snuffy and the roaches can move.
 - Some of the colonels are Air Force.
 - The robot is Private (later Corporal) Snuffy.
 - Captain Ellis is never "he" or "she".
+- The room plan, the graves in hydroponics and the sick bay key.
 - Rusk is the skeleton in the lawn chair, not a ghoul, by Taffington Boathouse.
 
 ## For the author to check
