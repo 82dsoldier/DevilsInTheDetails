@@ -173,6 +173,9 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_leak_hints.py`**: the flare in Kessler's footlocker counts as the schedule does, and Brannock
   says what's missing when Nate names Kessler too soon. Run once, after `esp_leak_raiders.py`; then
   `make_silent_voice.py`.
+- **`esp_drive.py`**: the recruiting drive, part one: quest `DevilsDrive`, Brannock's ask, the "Recruit"
+  perk and who it shows on, the trip's packages, aliases and markers. Run once, after
+  `esp_leak_hints.py`; then `esp_group_order.py` and `make_silent_voice.py`.
 - **`navpieces.py plugin.esp X,Y ...`**: which connected piece of Hanscom's navmesh each point is
   on (a library too): actors can only walk between points on the same piece.
 

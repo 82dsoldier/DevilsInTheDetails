@@ -888,6 +888,21 @@ also sent out to bring in recruits.
   **Five** recruits. Each one who says yes **walks to Hanscom** and joins the line at the
   recruiting station (the traffic on Hanscom Drive; why it needs navmesh). NPC answers are
   silent subtitles unless they're ever voiced.
+- **Who can be recruited (decided, the author, 2026-12-10):** only nameless settlers from Nate's own
+  settlements (lost to that settlement for good; the game asks first) and nameless Goodneighbor
+  drifters. Never anyone unique (Preston's group, though the game lets some of them be moved; companions;
+  the farm families), vendors, doctors, guards, children, or anyone in Diamond City (even its nameless
+  residents are unique records). Not while running a shop, on a supply line or in another quest.
+- **Part one built (2026-12-10; `scripts/esp/esp_drive.py`, `DevilsDrive.psc`, `DevilsDrivePerk.psc`):**
+  quest `DevilsDrive`, **"Warm Bodies"** (a placeholder title). Brannock asks (I'll find you somebody /
+  Where do I look? / What's in it for them? / Not my problem); a perk puts a "Recruit" button on the
+  people above; whoever's asked walks off, is put away once out of sight, and a day later walks in from
+  the gate to the back of the line if Nate's at Hanscom, or is just there if not. **They come in just
+  north of the gate, not through it:** the gate's row of cells isn't joined to the navmesh. One recruit
+  for now, who always says yes. Untested in game.
+- **Still to build:** yes, no and "tell me more"; an honest pitch (harder check) and a lie (easier, and
+  they bring it up later) (proposed); all five; 75 XP and trust task 1 when the fifth arrives; a place to
+  sleep; fatigues and jobs on the ramp afterwards. Then the commander's offer, as 3 of 3 does nothing yet.
 - **Each recruit wins Nate some standing with the Devils** (a hidden score).
 - **Not the leak:** the raider scout is never one of Nate's recruits. He'd already have to be
   in disguise as a settler, which doesn't hold up.
