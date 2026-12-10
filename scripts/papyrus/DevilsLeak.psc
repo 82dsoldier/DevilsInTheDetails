@@ -60,6 +60,10 @@ ActorBase[] Property Raiders Auto Const Mandatory
 float Property MeetDistance = 900.0 Auto Const
 float Property FledDistance = 15000.0 Auto Const
 {Nate this far off during the fight: the Devils finish it without him.}
+int Property UnseenChecks = 5 Auto Const
+{A raider out of everyone's sight this many checks running (3 seconds each) goes back to his marker.}
+float Property Arrived = 1500.0 Auto Const
+{Unless he's this close to the caravan.}
 float Property DropBy = 4.0 Auto Const
 float Property ReadyAt = 8.0 Auto Const
 
@@ -70,6 +74,7 @@ int TimerParty = 3 Const
 int TimerDrop = 10 Const
 int TimerReady = 11 Const
 Actor[] attackers
+int[] unseen
 
 Event OnStageSet(int auiStageID, int auiItemID)
 	If auiStageID == StageStarted
@@ -146,7 +151,7 @@ Event OnDistanceLessThan(ObjectReference akObj1, ObjectReference akObj2, float a
 EndEvent
 
 Function Spring()
-	{The raiders, from behind the building by the gate.}
+	{The raiders, up the gate road, in plain sight: started out of sight, they stay there (2026-12-10).}
 	int i = 0
 	While i < Troopers.Length
 		Troopers[i].IgnoreFriendlyHits(true)		; a stray round of Nate's doesn't start a war
@@ -171,6 +176,9 @@ Function Fight()
 	Actor player = Game.GetPlayer()
 	bool fled = player.GetWorldSpace() != AmbushMarker.GetWorldSpace() || player.GetDistance(AmbushMarker) > FledDistance
 	Actor target = None
+	If !unseen || unseen.Length != attackers.Length
+		unseen = new int[attackers.Length]
+	EndIf
 	int i = 0
 	While i < attackers.Length
 		Actor a = attackers[i]
@@ -180,6 +188,17 @@ Function Fight()
 				a.Delete()
 			Else
 				target = a
+				If Seen(a, player)
+					unseen[i] = 0
+				Else
+					unseen[i] = unseen[i] + 1
+					If unseen[i] >= UnseenChecks
+						unseen[i] = 0
+						Debug.Trace("DevilsLeak: raider " + i + " stuck " + a.GetDistance(AmbushMarker) + " from the caravan; back to his marker")
+						a.StopCombat()
+						a.MoveTo(RaiderMarkers[i % RaiderMarkers.Length])
+					EndIf
+				EndIf
 				If !a.IsInCombat()
 					If i % 2 == 0
 						a.StartCombat(player)
@@ -204,6 +223,21 @@ Function Fight()
 		i += 1
 	EndWhile
 	StartTimer(3.0, TimerFight)
+EndFunction
+
+bool Function Seen(Actor a, Actor player)
+	{Is this raider in the fight: near the caravan, or in sight of Nate or a Devil?}
+	If a.GetDistance(AmbushMarker) <= Arrived || player.HasDetectionLOS(a) || a.HasDetectionLOS(player)
+		Return true
+	EndIf
+	int i = 0
+	While i < Troopers.Length
+		If a.HasDetectionLOS(Troopers[i])
+			Return true
+		EndIf
+		i += 1
+	EndWhile
+	Return false
 EndFunction
 
 Function Clue(string news)

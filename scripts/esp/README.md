@@ -167,6 +167,9 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_leak_turn.py`**: the leak's other ending: Kessler turned, the false schedule, the ambush on
   the gate road (`DevilsAmbushTrooper`, `DevilsPackBrahmin`, crates, one enable parent), stages 55
   and 65 to 90. Run once, after `esp_blackhat_night.py`; then `make_silent_voice.py`.
+- **`esp_leak_raiders.py`**: the ambush's raiders start on the open road, in sight of the caravan, not
+  behind the building (they stuck there); fresh form IDs for their markers. Run once, after
+  `esp_leak_turn.py`.
 - **`navpieces.py plugin.esp X,Y ...`**: which connected piece of Hanscom's navmesh each point is
   on (a library too): actors can only walk between points on the same piece.
 

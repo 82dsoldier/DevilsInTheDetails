@@ -1065,14 +1065,20 @@ watch the field.
   Kessler folds, no speech check (65), and at 02:00 walks a false schedule to his mailbox (70; if
   Nate sleeps or waits through it, it's done by 04:00). At 08:00 (75) four unnamed Devils, two pack
   brahmin and empty crates are out on the gate road; Brannock stays at his post. Nate there (80)
-  brings five raiders round the building by the gate; all dead is 85 (if Nate leaves, the Devils
+  brings five raiders up the gate road; all dead is 85 (if Nate leaves, the Devils
   finish it). Brannock's told: 90, 100 XP (handing him over is 75), the same trust task 2.
   **Kessler stays in the line,** a recruit the Devils own, with his own talk about it.
   - **Where:** Eglin Street, at 17100, -36850, not Hanscom Drive, which is off the cropped map. So
     the false schedule also says the gate watch is pulled, and the raiders come in. The row of
     cells along the south fence (y under -40960) isn't joined to the rest of the navmesh, so the
     whole fight is north of it.
-  - The lines are placeholders for the author. Untested in game.
+  - **Tested 2026-12-10:** played through to the end (stage 90, trust 2 of 3), but the raiders stuck
+    behind the building where they started and the author had to go and kill them. Their navmesh
+    route was whole; most likely, with nobody in sight, they just held there (the breach's start
+    in view, and come). `esp_leak_raiders.py` starts them in the open on the road, about 45 m south
+    of the caravan, and `DevilsLeak.psc` puts a raider nobody's seen for 15 seconds back there. Not
+    yet tested again.
+  - The lines are placeholders for the author.
 
 #### The black hats at night
 
