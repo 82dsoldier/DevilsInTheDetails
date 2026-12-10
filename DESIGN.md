@@ -1076,8 +1076,8 @@ watch the field.
     behind the building where they started and the author had to go and kill them. Their navmesh
     route was whole; most likely, with nobody in sight, they just held there (the breach's start
     in view, and come). `esp_leak_raiders.py` starts them in the open on the road, about 45 m south
-    of the caravan, and `DevilsLeak.psc` puts a raider nobody's seen for 15 seconds back there. Not
-    yet tested again.
+    of the caravan, and `DevilsLeak.psc` puts a raider nobody's seen for 15 seconds back there.
+    Tested again the same day: they came up the road.
   - The lines are placeholders for the author.
 
 #### The black hats at night
