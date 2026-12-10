@@ -261,6 +261,21 @@ Not realistic, and doesn't need to be: this is Fallout, and every pre-war base h
     raider-held tunnels, and a raider-held drain into town is how the raiders reach the settlers.
   - All of it: utility tunnels, pipes, steam, flooded sections.
 
+### The Bragg vault: the soldiers were the experiment (2026-12-10)
+
+The author on the idea: "That sounds good for a Bragg vault." The details are proposals.
+
+- **On paper** a Vault-Tec vault for the garrison's families, which is why the soldiers stayed.
+- **In reality** the experiment was the soldiers: how long does a unit hold if nobody ever relieves it?
+  The overseer had a relief order ready, and instructions never to send it. So "hold until relieved",
+  the Devils' founding order, was never going to be answered.
+- **Now:** unpopulated. Everyone inside is long dead; the monitoring system still files its daily report
+  ("Day 76,000. Subjects still holding.").
+- **Quests (proposed):** Top asks Nate to find out what became of the families; the families worked it
+  out and tried to send the order themselves; then what Nate does with the truth (tell the Devils, tell
+  only the reformer, bury it, or send the order). Could earn one of the peace ending's speech checks.
+- Not the **nuclear weapons storage vault** under the armory, which needs another name.
+
 ### The hot zone and the reactor
 
 **The armory sits behind a wall of radiation, and the radiation is full of feral ghouls.**
@@ -1099,6 +1114,22 @@ watch the field.
     of the caravan, and `DevilsLeak.psc` puts a raider nobody's seen for 15 seconds back there.
     Tested again the same day: they came up the road.
   - The lines are placeholders for the author.
+
+#### The Hanscom vault: all leaders (2026-12-10)
+
+- **The author's idea:** less intense than Bragg's, and unpopulated. A vault meant only for leaders:
+  colonels and up, and enlisted E-8 and up. About 90% were men, so they died off. Something important is
+  down there, such as a clue to what happened in the Bragg vault.
+- **Proposed, not decided:**
+  - **The joke:** everybody's in charge and there's nobody to do the work. Told in memos, duty rosters
+    and terminals; the last entries, by the last sergeant major, aren't funny.
+  - **The clue:** the real Hanscom was the Air Force's centre for command and communications systems, so
+    the reports from Bragg came through here. A printer still takes them: "Subjects still holding." It
+    doesn't say who the subjects are, or where.
+  - **A robot** left in charge of housekeeping, and Nate's answer to "Prior service?": an enlisted Nate is
+    the first person under E-8 it has ever met, and it has two hundred years of details for him; an
+    officer is late for a meeting.
+  - Open: where the door is, how Nate learns of it, what else is worth finding.
 
 #### The black hats at night
 
