@@ -1118,8 +1118,17 @@ watch the field.
 #### The Hanscom vault: all leaders (2026-12-10)
 
 - **The author's idea:** less intense than Bragg's, and unpopulated. A vault meant only for leaders:
-  colonels and up, and enlisted E-8 and up. About 90% were men, so they died off. Something important is
-  down there, such as a clue to what happened in the Bragg vault.
+  colonels (O-6) and up, and enlisted E-8 and up. About 90% were men, so they died off. Something
+  important is down there, such as a clue to what happened in the Bragg vault.
+- **Where (decided):** under the **base command post**, the mod's name for the five-story building
+  southwest of the recruiting station (OSM: "66 ABW Police Station", about 21600, -26160). No real command
+  building is inside the fence. The police desk on the ground floor was its cover. In through the lobby
+  and down the stairs; the vault door is in the basement, behind what looks like a records room. The
+  building is only an outer shell now: it gets a load door to an interior with the lobby, the stairs and
+  the basement, not all five floors.
+- **It replaces the sealed lab (decided)** as the third way to get the C-130's avionics part (see "The bird
+  is grounded"). The part is in the vault's communications room, beside the printer with the clue, so a
+  player who came for the part finds the clue. Optional: the other two ways still work.
 - **Proposed, not decided:**
   - **The joke:** everybody's in charge and there's nobody to do the work. Told in memos, duty rosters
     and terminals; the last entries, by the last sergeant major, aren't funny.
@@ -1129,7 +1138,9 @@ watch the field.
   - **A robot** left in charge of housekeeping, and Nate's answer to "Prior service?": an enlisted Nate is
     the first person under E-8 it has ever met, and it has two hundred years of details for him; an
     officer is late for a meeting.
-  - Open: where the door is, how Nate learns of it, what else is worth finding.
+  - **Mostly empty:** radroaches and a confused turret or two, fit for a low level. Not a trust task.
+  - **How Nate learns of it:** Brannock's people found a vault door they can't open; his Pip-Boy can.
+  - Open: what else is worth finding, the vault's number, what the leaders argued about (the author).
 
 #### The black hats at night
 
@@ -1347,10 +1358,11 @@ the hardliner and the reformer think of how he did it, whether the Devils owe hi
 2. **Strip it from a wreck at Boston Airport,** under the Brotherhood's nose: stealth, or a fight
    for a player at war with them.
 3. **Pre-war Hanscom itself.** The real Hanscom was the Air Force's electronics base (its
-   Electronic Systems Division, with MIT's Lincoln Laboratory beside the field). A sealed pre-war
-   lab under the field is a proper dungeon: ferals, a garrison that never left, and the part. It
-   can hint at how military authentication worked, setting up the codebook and the numbers
-   station at Bragg without giving them away.
+   Electronic Systems Division, with MIT's Lincoln Laboratory beside the field). The part is in
+   the communications room of the leaders' vault under the base command post (decided, 2026-12-10;
+   it was a sealed lab full of ferals before: see "The Hanscom vault"). It can also hint at how
+   military authentication worked, setting up the codebook and the numbers station at Bragg
+   without giving them away.
 
 ### Getting to Bragg: the jump
 
