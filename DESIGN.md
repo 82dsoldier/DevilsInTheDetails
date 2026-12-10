@@ -1117,6 +1117,8 @@ watch the field.
 
 #### The Hanscom vault: all leaders (2026-12-10)
 
+Story draft, for the author to mark up: [VAULT_HANSCOM.md](VAULT_HANSCOM.md).
+
 - **The author's idea:** less intense than Bragg's, and unpopulated. A vault meant only for leaders:
   colonels (O-6) and up, and enlisted E-8 and up. About 90% were men, so they died off. Something
   important is down there, such as a clue to what happened in the Bragg vault.

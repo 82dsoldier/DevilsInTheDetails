@@ -1,0 +1,118 @@
+# The Hanscom vault: story draft
+
+First draft, 2026-12-10, for the author to mark up. Where the vault is and what it's for:
+[DESIGN.md](DESIGN.md), "The Hanscom vault". From the author: the NCOs' fight over who outranks whom at the
+same pay grade, the NCOs calling the officers pansies and POGs, the officers arguing about everything (too
+senior to be watch commander, the NCOs are insubordinate), and "I'm not sure how they'd make it 10 days
+underground without lower enlisted unless they had a huge stash of MREs." The rest, and every name, is a
+placeholder.
+
+## The idea
+
+Sixty-four people went in: 3 generals, 25 colonels and 36 senior NCOs, six of the 64 women. Nobody under
+E-8. Vault-Tec's question: **what do leaders do with nobody to lead?**
+
+- **The vault works.** It has a full kitchen, a hydroponics bay and a laundry, and needs about forty
+  people doing ordinary jobs to run them. Nobody ever did. The kitchen is spotless: still in its plastic.
+- **The MREs.** The Army didn't trust Vault-Tec's plan and filled a warehouse: 1.5 million meals. So they
+  never had to solve the problem. They ate MREs for 38 years, next door to a working kitchen.
+- **The robot.** A Mr. Handy could have done most of it. It takes orders only from the NCO in charge of
+  housekeeping, and they never agreed who that was. It has been waiting ever since.
+- **Nobody read the reports from Bragg.** They arrived every day. Whose job it was to read them was
+  referred to a committee.
+
+## What Nate finds, roughly in order
+
+**1. Vault-Tec's projection (overseer's terminal).**
+> Population: senior leadership only. Support personnel: none.
+> Projected time to failure of basic services: **10 days.**
+> Note: the Army insists on storing its own rations. This may contaminate the results.
+
+**2. Day 1. Seating chart, dining hall.** Eleven versions. The last is stamped FINAL, and has been corrected
+by hand in four colors of ink.
+
+**3. Day 3. Memo, COL Stroud to all officers.**
+> SUBJECT: Watch Commander
+> 1. The duty of watch commander is inappropriate to the grade of colonel.
+> 2. There are no officers present below the grade of colonel.
+> 3. The position will remain vacant until a suitable officer is identified.
+
+Pencilled underneath: *Who's watching the door? -- 1SG Pruitt*
+Under that, in ink: *This remark is insubordinate. See me. -- COL Stroud*
+Under that: *Who's going to take me there? -- 1SG Pruitt*
+
+**4. Day 6. Two signs on one office door.** NCOIC, HOUSEKEEPING: 1SG PRUITT. NCOIC, HOUSEKEEPING: MSG DACEY.
+Both are screwed on. Inside, two desks face each other.
+> **Dacey:** Same pay grade. I've got four years' time in grade on him.
+> **Pruitt:** First sergeant outranks master sergeant. It's in the regulation. I have marked the page.
+> **Dacey:** First sergeant of WHAT? There's no company, Walt.
+
+**5. Day 10. Duty roster, trash detail.** The generals assigned it to the colonels, the colonels to the
+NCOs, and the NCOs by seniority down to the most junior: MSG Dacey. He has written in a new last line,
+*Private Snuffy*, and signed for him. Private Snuffy is on every roster after that. In year 4 he's up for
+a court-martial, for failure to report. In year 6 he makes corporal.
+
+**6. Day 11. Holotape, the NCOs' table.**
+> "Twenty-five colonels. Twenty-five. And not one of those pansies can work a can opener."
+> "They're MREs. There's no can."
+> "That's what I told him. He asked for somebody to open it."
+> "POGs."
+> "Every one."
+
+**7. Day 40. A line of tape down the middle of the common room.** OFFICERS one side, NCOs the other. The
+only working coffee pot sits exactly on it.
+
+**8. Year 2. KEEP OFF THE GRASS.** The sign stands in a bare concrete corridor. There's a file on it: who
+put it up, who authorized it, and nine counselling statements for walking there.
+
+**9. Year 7. COL Teague, communications room.**
+> Another report on the printer. Same as yesterday's. It's from some other site, and it isn't addressed to
+> us; I think we're only the relay. I've asked three times who should be reading these. The General has
+> formed a committee. I'm filing them by date.
+
+**10. The sick bay ledger.** The joke runs down. Most of them were past forty-five when the door closed,
+and there were no children. The entries get shorter. From year 20 the cause is mostly "age". The tape on
+the floor has been walked through so often there's only a smear left.
+
+**11. Year 31. The last duty roster.** Two names. Trash detail: PRUITT, DACEY, PRUITT, DACEY, all the way
+down, each initialled by the other.
+
+**12. Year 38. 1SG Pruitt's last log.** At his desk. The one across from it has been dusted.
+> Dacey went Tuesday. I did the paperwork. There's a block for the senior man present, and I put his name
+> in it. He had four years on me. He was right about that. I should have said so about thirty-five years
+> ago, but then what would we have talked about.
+>
+> I've been reading those reports Colonel Teague filed. Somebody ought to. Every day the same. "Subjects
+> still holding." I don't know who they are or what they're holding. I hope somebody's told them they're
+> doing a good job. I tried to. The thing only prints.
+>
+> Formation was at 0630. All present or accounted for.
+>
+> I took the trash out. Nobody told me to.
+
+**13. The communications room.** The avionics part is on the bench. Beside it the printer is still going,
+its paper run out long ago, hammering the same line into the bare roller. Colonel Teague's files stop in
+year 22; Pruitt's carry on, in pencil, to year 38. A screen shows today's:
+> DAY 76,701. SUBJECTS STILL HOLDING. NO ACTION REQUIRED.
+
+## The robot
+
+Sergeant Major Sparkle? Private Snuffy? (The author to name it.) It meets Nate at the door, and what it says
+depends on his answer to Brannock's "Prior service?".
+
+- **Enlisted (a corporal):** "A CORPORAL! Oh, sir. Not sir. Oh, THANK you. I have seventy-six thousand
+  days of trash." It has a list. Doing one job off it could be worth something.
+- **Officer:** "You're late for the meeting, sir. They did start without you."
+- **Either way, the appointment is still open.** Nate can make himself NCO in charge of housekeeping, or
+  give it to Pruitt, or to Dacey, or both. Then the robot finally cleans the vault, and if Nate comes back
+  later, it's done.
+
+## For the author to check
+
+- **The ranks.** As written, the same-grade fight is first sergeant against master sergeant, both E-8.
+  Sergeant major is E-9 as far as Claude knows.
+- **Army or Air Force?** Hanscom is an Air Force base, but everyone here is Army. Some Air Force colonels
+  would give the NCOs somebody new to call POGs.
+- **The voices:** the memo format, the insults, what's missing. MRE jokes especially: which meal does
+  everybody leave till last?
+- **The numbers:** 64 people for 38 years, at three meals a day as they die off, is about 1.5 million MREs.
