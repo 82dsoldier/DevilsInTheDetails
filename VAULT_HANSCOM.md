@@ -11,15 +11,15 @@ placeholder.
 
 ## The idea
 
-Sixty-four people went in: 3 generals, 25 colonels and 36 senior NCOs, six of the 64 women. Nobody under
-E-8. Vault-Tec's question: **what do leaders do with nobody to lead?**
+Sixty-four people went in: 3 generals, 25 colonels and 36 senior NCOs, six of the 64 women. Mostly Army, with
+seven Air Force colonels, since it's their base (decided; "Air Farce" to the Army enlisted). Nobody under E-8. Vault-Tec's question: **what do leaders do with nobody to lead?**
 
 - **The vault works.** It has a full kitchen, a hydroponics bay and a laundry, and needs about forty
   people doing ordinary jobs to run them. Nobody ever did. The kitchen is spotless: still in its plastic.
 - **The MREs.** The Army didn't trust Vault-Tec's plan and filled a warehouse: 1.5 million meals. So they
   never had to solve the problem. They ate MREs for 38 years, next door to a working kitchen.
-- **The robot.** A Mr. Handy could have done most of it. It takes orders only from the NCO in charge of
-  housekeeping, and they never agreed who that was. It has been waiting ever since.
+- **The robot is Private Snuffy (decided).** A Mr. Handy could have done most of it. It takes orders only
+  from the NCO in charge of housekeeping, and they never agreed who that was. It has been waiting ever since.
 - **Nobody read the reports from Bragg.** They arrived every day. Whose job it was to read them was
   referred to a committee.
 
@@ -52,7 +52,9 @@ Both are screwed on. Inside, two desks face each other.
 **5. Day 10. Duty roster, trash detail.** The generals assigned it to the colonels, the colonels to the
 NCOs, and the NCOs by seniority down to the most junior: MSG Dacey. He has written in a new last line,
 *Private Snuffy*, and signed for him. Private Snuffy is on every roster after that. In year 4 he's up for
-a court-martial, for failure to report. In year 6 he makes corporal.
+a court-martial, for failure to report. In year 6 he makes corporal. The player takes him for a joke on paper
+until he meets the robot: it read the roster, found nobody else answering to the name, and has reported for
+duty every morning since. Nobody was ever there to report to.
 
 **6. Day 11. Holotape, the NCOs' table.**
 > "Twenty-five colonels. Twenty-five. And not one of those pansies can work a can opener."
@@ -92,31 +94,42 @@ was three grades too junior for the vault.
 >
 > I held the door for a senator that morning. I told Ellis to wait by the car.
 
-**9. Day 40. A line of tape down the middle of the common room.** OFFICERS one side, NCOs the other. The
+**9. Day 26. Memo, the Air Force colonels to the commanding general.**
+> 1. This is an Air Force installation. Request that the vault be run as one.
+> 2. Request the location of the golf course.
+
+Pencilled underneath: *Air Farce. -- MSG Dacey*
+Under that: *It is FORCE, Sergeant. -- Col Brandt, USAF*
+Under that: *Not from where I'm sitting, sir.*
+
+Their end of the officers' quarters has the only comfortable chairs in the vault. Nobody knows how they got
+them past the door. There's a putting green marked out in the corridor in green tape.
+
+**10. Day 40. A line of tape down the middle of the common room.** OFFICERS one side, NCOs the other. The
 only working coffee pot sits exactly on it. Taped to the pot is a worn card: "1 scoop per cup. Cold water.
 Press the GREEN button." From year 1 the coffee roster has one name on it, every morning until he died:
 WHITCOMB. It's the only detail in the vault anybody ever volunteered for, and both sides of the line drank it.
 
-**10. Year 2. KEEP OFF THE GRASS.** The sign stands in a bare concrete corridor. There's a file on it: who
+**11. Year 2. KEEP OFF THE GRASS.** The sign stands in a bare concrete corridor, on the Air Force's putting green. There's a file on it: who
 put it up, who authorized it, and nine counselling statements for walking there.
 
-**11. Year 7. COL Teague, communications room.**
+**12. Year 7. COL Teague, communications room.**
 > Another report on the printer. Same as yesterday's. It's from some other site, and it isn't addressed to
 > us; I think we're only the relay. I've asked three times who should be reading these. The General has
 > formed a committee. I'm filing them by date.
 
-**12. The ration warehouse.** Empty shelving, row after row, and then a wall of cases to the ceiling:
+**13. The ration warehouse.** Empty shelving, row after row, and then a wall of cases to the ceiling:
 CHICKEN STEW. Thirty-eight years, and they ate everything else first. Someone has stencilled a sign: IN CASE
 OF EMERGENCY. Someone else has added: NOT THAT BIG AN EMERGENCY.
 
-**13. The sick bay ledger.** The joke runs down. Most of them were past forty-five when the door closed,
+**14. The sick bay ledger.** The joke runs down. Most of them were past forty-five when the door closed,
 and there were no children. The entries get shorter. From year 20 the cause is mostly "age". The tape on
 the floor has been walked through so often there's only a smear left.
 
-**14. Year 31. The last duty roster.** Two names. Trash detail: PRUITT, DACEY, PRUITT, DACEY, all the way
+**15. Year 31. The last duty roster.** Two names. Trash detail: PRUITT, DACEY, PRUITT, DACEY, all the way
 down, each initialled by the other.
 
-**15. Year 38. 1SG Pruitt's last log.** At his desk, with an empty chicken stew beside him. The
+**16. Year 38. 1SG Pruitt's last log.** At his desk, with an empty chicken stew beside him. The
 desk across from it has been dusted, and squarely in the middle of the blotter is a corned beef, unopened.
 > Dacey went Tuesday. I did the paperwork. There's a block for the senior man present, and I put his name
 > in it. He had four years on me. He was right about that. I should have said so about thirty-five years
@@ -133,30 +146,35 @@ desk across from it has been dusted, and squarely in the middle of the blotter i
 >
 > I took the trash out. Nobody told me to.
 
-**16. The communications room.** The avionics part is on the bench. Beside it the printer is still going,
+**17. The communications room.** The avionics part is on the bench. Beside it the printer is still going,
 its paper run out long ago, hammering the same line into the bare roller. Colonel Teague's files stop in
 year 22. After that the reports lie where they fell, except for one last stack from year 38, sorted by date and
 initialled in pencil: W.P. A screen shows today's:
 > DAY 76,701. SUBJECTS STILL HOLDING. NO ACTION REQUIRED.
 
-## The robot
+## Corporal Snuffy
 
-Sergeant Major Sparkle? Private Snuffy? (The author to name it.) It meets Nate at the door, and what it says
-depends on his answer to Brannock's "Prior service?".
+The robot, a Mr. Handy with two stripes painted on. It meets Nate at the door, and what it says depends on his
+answer to Brannock's "Prior service?".
 
-- **Enlisted (a corporal):** "A CORPORAL! Oh, sir. Not sir. Oh, THANK you. I have seventy-six thousand
-  days of trash." It has a list. Doing one job off it could be worth something.
+- **Enlisted (a corporal): the same fight, one last time.** "A corporal! I'm a corporal. Might I ask your date
+  of rank?" His is year 6. "Two hundred and four years' time in grade. I believe that makes me senior." He has
+  finally got somebody to give a detail to, and 76,000 days of trash.
 - **Officer:** "You're late for the meeting, sir. They did start without you."
-- **Either way, the appointment is still open.** Nate can make himself NCO in charge of housekeeping, or
-  give it to Pruitt, or to Dacey, or both. Then the robot finally cleans the vault, and if Nate comes back
+- **Either way, the appointment is still open.** Nate can make himself NCO in charge of housekeeping, or give it
+  to Pruitt, or to Dacey, or both, or to Snuffy. Then the vault finally gets cleaned, and if Nate comes back
   later, it's done.
+- **If Nate took the corned beef off Dacey's desk,** Snuffy noticed. "That was the first sergeant's to give, and
+  the master sergeant's to have." Put it back and he says no more about it.
+
+## Settled (the author, 2026-12-10)
+
+- The same-grade feud is first sergeant against master sergeant, both E-8.
+- Some of the colonels are Air Force.
+- The robot is Private (later Corporal) Snuffy.
+- Captain Ellis is never "he" or "she".
 
 ## For the author to check
 
-- **The ranks.** As written, the same-grade fight is first sergeant against master sergeant, both E-8.
-  Sergeant major is E-9 as far as Claude knows.
-- **Army or Air Force?** Hanscom is an Air Force base, but everyone here is Army. Some Air Force colonels
-  would give the NCOs somebody new to call POGs.
 - **The voices:** the memo format, the insults, what's missing.
-- **The aide:** a two-star's aide is a captain here. Ellis is never "he" or "she"; leave it that way?
 - **The numbers:** 64 people for 38 years, at three meals a day as they die off, is about 1.5 million MREs.
