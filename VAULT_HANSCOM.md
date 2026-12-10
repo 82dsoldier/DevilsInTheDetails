@@ -180,6 +180,26 @@ answer to Brannock's "Prior service?".
   - **Tell him he's past the limit for a corporal** and should have been put out around year 10: "I was rather
     hoping nobody would check."
 
+## Specialist Rusk gets out (proposed)
+
+A pre-war story in three pieces, two in the vault and one on the surface. Names are placeholders.
+
+- **The file, on 1SG Pruitt's desk.** SSG Rusk, E-6, caught selling Day Tripper to half his company. He gave up
+  everybody else, so he only lost two stripes. As an E-4 he was suddenly junior enough for the drawdown: early
+  retirement and a very large bonus. Approved in nine days. Pruitt has written across the front: *I had to SHAKE
+  HIS HAND.*
+- **Snuffy knows about it.** "Specialist Rusk's packet took nine days. I don't like to dwell on it."
+- **His last day: 22 October 2077.** From the gate guard's log:
+  > 1545. SPC Rusk cleared post. New truck. New trailer. New jet ski. Stopped at the formation, rolled down his
+  > window and told the company to go fuck itself. Departed at a high rate of speed. Nobody could think of a
+  > regulation.
+- **On the surface:** the truck, the trailer and the jet ski, 210 years rusted, pulled up by the water somewhere
+  the player can stumble on before or after the vault. A skeleton in a lawn chair, sunglasses on, a beer in its
+  hand. The bonus is in the glove box. He had one day of it, and by the look of things it was a good one.
+- **Or he's alive:** a ghoul, still retired, still not sorry. Funnier to talk to, but the lawn chair says it
+  without a word.
+- **Technical:** Fallout 4 has pickup trucks, but probably no jet ski; that would be a small model of our own.
+
 ## Settled (the author, 2026-12-10)
 
 - The same-grade feud is first sergeant against master sergeant, both E-8.
