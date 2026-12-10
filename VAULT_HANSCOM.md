@@ -193,10 +193,12 @@ A pre-war story in three pieces, two in the vault and one on the surface. Names 
   > 1545. SPC Rusk cleared post. New truck. New trailer. New jet ski. Stopped at the formation, rolled down his
   > window and told the company to go fuck itself. Departed at a high rate of speed. Nobody could think of a
   > regulation.
-- **On the surface:** the truck, the trailer and the jet ski, 210 years rusted, pulled up by the water somewhere
-  the player can stumble on before or after the vault. A skeleton in a lawn chair, sunglasses on, a beer in its
+- **On the surface:** the truck, the trailer and the jet ski, 210 years rusted, pulled up on the riverbank by
+  **Taffington Boathouse** (decided), where the player can stumble on them before or after the vault. A skeleton in a lawn chair, sunglasses on, a beer in its
   hand. The bonus is in the glove box. He had one day of it, and by the look of things it was a good one.
-- **Open:** which water. He had a truck and most of a day, so it needn't be at Hanscom.
+- **Where exactly:** in the Commonwealth, near the boathouse's map marker (6618, 46030) but outside the
+  settlement's build area, so he can't be scrapped or built over. Check the ground and what's already there
+  first. Keep it to a few objects: other mods change Taffington.
 - **Technical:** Fallout 4 has pickup trucks, but probably no jet ski; that would be a small model of our own.
 
 ## Settled (the author, 2026-12-10)
@@ -205,7 +207,7 @@ A pre-war story in three pieces, two in the vault and one on the surface. Names 
 - Some of the colonels are Air Force.
 - The robot is Private (later Corporal) Snuffy.
 - Captain Ellis is never "he" or "she".
-- Rusk is the skeleton in the lawn chair, not a ghoul.
+- Rusk is the skeleton in the lawn chair, not a ghoul, by Taffington Boathouse.
 
 ## For the author to check
 
