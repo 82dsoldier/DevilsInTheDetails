@@ -4,7 +4,9 @@ First draft, 2026-12-10, for the author to mark up. Where the vault is and what 
 [DESIGN.md](DESIGN.md), "The Hanscom vault". From the author: the NCOs' fight over who outranks whom at the
 same pay grade, the NCOs calling the officers pansies and POGs, the officers arguing about everything (too
 senior to be watch commander, the NCOs are insubordinate), and "I'm not sure how they'd make it 10 days
-underground without lower enlisted unless they had a huge stash of MREs." The rest, and every name, is a
+underground without lower enlisted unless they had a huge stash of MREs." Also his: everybody hated the
+chicken stew, fights nearly started over the corned beef, and an officer's diary about how he can't survive
+without his assistant, which "should almost sound like a love affair". The rest, and every name, is a
 placeholder.
 
 ## The idea
@@ -59,28 +61,69 @@ a court-martial, for failure to report. In year 6 he makes corporal.
 > "POGs."
 > "Every one."
 
-**7. Day 40. A line of tape down the middle of the common room.** OFFICERS one side, NCOs the other. The
-only working coffee pot sits exactly on it.
+**7. Day 19. The corned beef incident (a formal investigation, 41 pages).**
+> Q. Describe the events at the ration point.
+> A. There was one corned beef left in the case. COL Stroud reached for it.
+> Q. And then?
+> A. MSG Dacey asked the colonel if he'd like to keep the hand.
 
-**8. Year 2. KEEP OFF THE GRASS.** The sign stands in a bare concrete corridor. There's a file on it: who
+Findings: corned beef will be issued by lottery. Every later note in the vault that's a bet, a bribe or an
+apology is priced in corned beef.
+
+**8. The general's diary.** MG Whitcomb's, in pieces through the officers' quarters. His aide, Captain Ellis,
+was three grades too junior for the vault.
+> *Day 2.* I reached for my coffee this morning and there was no coffee. There was no Ellis. I stood there
+> with my hand out for some time.
+>
+> *Day 5.* I have found my other boot. Ellis always knew where it was. Ellis always knew.
+>
+> *Day 12.* Colonel Stroud offered to keep my calendar. I was civil about it. But it isn't the same, and we
+> both knew it.
+>
+> *Day 33.* I said "Ellis, what's my ten o'clock?" aloud, in front of everyone. No one spoke. I have no ten
+> o'clock. I haven't had a ten o'clock in a month.
+>
+> *Day 90.* Two sugars. I have been telling people one. Ellis put in two and let me believe it was one. Six
+> years, and never a word.
+>
+> *Year 1.* I opened the briefcase at last. I hadn't been able to. Ellis had packed it that morning. Reading
+> glasses, the spare pair. A card, in that handwriting: "Sir: 1 scoop per cup. Cold water. Press the GREEN
+> button. You'll be fine."
+>
+> I held the door for a senator that morning. I told Ellis to wait by the car.
+
+**9. Day 40. A line of tape down the middle of the common room.** OFFICERS one side, NCOs the other. The
+only working coffee pot sits exactly on it. Taped to the pot is a worn card: "1 scoop per cup. Cold water.
+Press the GREEN button." From year 1 the coffee roster has one name on it, every morning until he died:
+WHITCOMB. It's the only detail in the vault anybody ever volunteered for, and both sides of the line drank it.
+
+**10. Year 2. KEEP OFF THE GRASS.** The sign stands in a bare concrete corridor. There's a file on it: who
 put it up, who authorized it, and nine counselling statements for walking there.
 
-**9. Year 7. COL Teague, communications room.**
+**11. Year 7. COL Teague, communications room.**
 > Another report on the printer. Same as yesterday's. It's from some other site, and it isn't addressed to
 > us; I think we're only the relay. I've asked three times who should be reading these. The General has
 > formed a committee. I'm filing them by date.
 
-**10. The sick bay ledger.** The joke runs down. Most of them were past forty-five when the door closed,
+**12. The ration warehouse.** Empty shelving, row after row, and then a wall of cases to the ceiling:
+CHICKEN STEW. Thirty-eight years, and they ate everything else first. Someone has stencilled a sign: IN CASE
+OF EMERGENCY. Someone else has added: NOT THAT BIG AN EMERGENCY.
+
+**13. The sick bay ledger.** The joke runs down. Most of them were past forty-five when the door closed,
 and there were no children. The entries get shorter. From year 20 the cause is mostly "age". The tape on
 the floor has been walked through so often there's only a smear left.
 
-**11. Year 31. The last duty roster.** Two names. Trash detail: PRUITT, DACEY, PRUITT, DACEY, all the way
+**14. Year 31. The last duty roster.** Two names. Trash detail: PRUITT, DACEY, PRUITT, DACEY, all the way
 down, each initialled by the other.
 
-**12. Year 38. 1SG Pruitt's last log.** At his desk. The one across from it has been dusted.
+**15. Year 38. 1SG Pruitt's last log.** At his desk, with an empty chicken stew beside him. The
+desk across from it has been dusted, and squarely in the middle of the blotter is a corned beef, unopened.
 > Dacey went Tuesday. I did the paperwork. There's a block for the senior man present, and I put his name
 > in it. He had four years on me. He was right about that. I should have said so about thirty-five years
 > ago, but then what would we have talked about.
+>
+> Found one corned beef behind all that stew. I've put it on his desk. He won the last lottery, and
+> I never did pay up.
 >
 > I've been reading those reports Colonel Teague filed. Somebody ought to. Every day the same. "Subjects
 > still holding." I don't know who they are or what they're holding. I hope somebody's told them they're
@@ -90,9 +133,10 @@ down, each initialled by the other.
 >
 > I took the trash out. Nobody told me to.
 
-**13. The communications room.** The avionics part is on the bench. Beside it the printer is still going,
+**16. The communications room.** The avionics part is on the bench. Beside it the printer is still going,
 its paper run out long ago, hammering the same line into the bare roller. Colonel Teague's files stop in
-year 22; Pruitt's carry on, in pencil, to year 38. A screen shows today's:
+year 22. After that the reports lie where they fell, except for one last stack from year 38, sorted by date and
+initialled in pencil: W.P. A screen shows today's:
 > DAY 76,701. SUBJECTS STILL HOLDING. NO ACTION REQUIRED.
 
 ## The robot
@@ -113,6 +157,6 @@ depends on his answer to Brannock's "Prior service?".
   Sergeant major is E-9 as far as Claude knows.
 - **Army or Air Force?** Hanscom is an Air Force base, but everyone here is Army. Some Air Force colonels
   would give the NCOs somebody new to call POGs.
-- **The voices:** the memo format, the insults, what's missing. MRE jokes especially: which meal does
-  everybody leave till last?
+- **The voices:** the memo format, the insults, what's missing.
+- **The aide:** a two-star's aide is a captain here. Ellis is never "he" or "she"; leave it that way?
 - **The numbers:** 64 people for 38 years, at three meals a day as they die off, is about 1.5 million MREs.
