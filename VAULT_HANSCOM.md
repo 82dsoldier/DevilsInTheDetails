@@ -167,6 +167,19 @@ answer to Brannock's "Prior service?".
 - **If Nate took the corned beef off Dacey's desk,** Snuffy noticed. "That was the first sergeant's to give, and
   the master sergeant's to have." Put it back and he says no more about it.
 
+- **Snuffy's separation packet** (from the author: with 204 years' time in grade he's eligible for "Clinton's
+  retention program and retirement with a huge bonus", the 1990s drawdown buyouts). No president named: the
+  game's history isn't ours. He has had the form filled in since year 20. It needs one signature, from somebody
+  who outranks him or at least exists.
+  > "Fifteen percent of annual base pay, times years of service. I've been over it several times. The Army owes
+  > me thirty-one years' pay. I'd settle for a handshake and a plaque."
+  - **Sign it** (an officer signs; an enlisted Nate signs as "acting"): he retires, with full honors, such as
+    they are. The finance office closed in 2077, so the bonus is paid from stores: chicken stew, by the pallet.
+    He could turn up on the ramp at Hanscom afterwards, as one of the settlement's first residents.
+  - **Talk him into re-enlisting:** he stays, cleans the vault, and makes sergeant at last.
+  - **Tell him he's past the limit for a corporal** and should have been put out around year 10: "I was rather
+    hoping nobody would check."
+
 ## Settled (the author, 2026-12-10)
 
 - The same-grade feud is first sergeant against master sergeant, both E-8.
