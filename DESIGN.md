@@ -1047,7 +1047,8 @@ watch the field.
   door is on its -Y side); turned round, with a fresh form ID.
   **Walk there, walk back (the author, 2026-12-09):** no hanging about the mailbox. At the drop he
   sets DevilsKesslerDropDone, which his drop package needs at 0, and heads back to his cot
-  (`esp_leak_drop_return.py`, `DevilsLeakDrop.psc`); it's reset outside 02:00 to 03:30.
+  (`esp_leak_drop_return.py`, `DevilsLeakDrop.psc`); it's reset outside 02:00 to 03:30. Tested
+  2026-12-10: works.
   Brannock asks once Nate's
   signed up and been asked about the breach ("Somebody in my line is counting trucks for them"):
   I'll find him / How do you know? / Why not you? / Not my problem (he asks again later). Each
@@ -1072,7 +1073,7 @@ watch the field.
   first in each talk quest. The jump school's floor was an island: the author's doorway triangles
   met the ramp's along the whole hangar door but 2 units apart, unjoined ("sometimes it draws
   navmesh, sometimes it removes" in the CK); `esp_nav_weld.py` joined the seam, and now the cots,
-  the stations, the station and the mailbox are all one navmesh. Untested in game.
+  the stations, the station and the mailbox are all one navmesh. **Tested 2026-12-10: works.**
 
 #### Jump school's mock door
 
