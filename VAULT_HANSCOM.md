@@ -189,7 +189,7 @@ A pre-war story in three pieces, two in the vault and one on the surface. Names 
   retirement and a very large bonus. Approved in nine days. Pruitt has written across the front: *I had to SHAKE
   HIS HAND.*
 - **Snuffy knows about it.** "Specialist Rusk's packet took nine days. I don't like to dwell on it."
-- **His last day: 22 October 2077.** From the gate guard's log:
+- **His last day: 22 October 2077.** From the gate guard's log (proposed place: the police desk above the vault):
   > 1545. SPC Rusk cleared post. New truck. New trailer. New jet ski. Stopped at the formation, rolled down his
   > window and told the company to go fuck itself. Departed at a high rate of speed. Nobody could think of a
   > regulation.
@@ -200,6 +200,61 @@ A pre-war story in three pieces, two in the vault and one on the surface. Names 
   settlement's build area, so he can't be scrapped or built over. Check the ground and what's already there
   first. Keep it to a few objects: other mods change Taffington.
 - **Technical:** Fallout 4 has pickup trucks, but probably no jet ski; that would be a small model of our own.
+
+## The room plan (proposed, 2026-12-10)
+
+![Floor plan](docs/vault_hanscom_plan.png)
+
+Drawn by `scripts/make_vault_plan.py`, which also checks that the rooms fit and can all be reached. One level,
+20 rooms and halls, 382 floor tiles of the game's vault kit (256 units, about 3.7 m, each).
+
+**How it plays.** The jokes are in the open and the ending is behind one locked door. The player passes the two
+signs on the housekeeping door early, in the common room, but the key is in the sick bay, after the story has
+turned. Housekeeping leads to communications, so whoever comes for the avionics part passes Pruitt's desk. From
+communications a door opens back to the entrance.
+
+**Above the vault (the command post, a separate small interior):**
+- **Lobby and police desk.** The gate guard's log, with Rusk's last day.
+- **Stairs, then the basement records room.** Its back wall of filing cabinets stands open on bare concrete and
+  the way to the vault door. Brannock's people got this far.
+
+| # | Room | What's there (numbers in brackets: the story's list above) |
+|---|---|---|
+| 1 | Vault door | Corporal Snuffy, reporting for duty. |
+| 2 | Entry hall | The trash: 76,000 days of it, bagged, squared away and never taken out. |
+| 3 | Watch office | The vacant post: a clean desk, a chair never sat in, the watch commander memo [3]. The shortcut from 20. |
+| 4 | Overseer's office | Vault-Tec's projection [1]. Three generals' nameplates on one desk. |
+| 5 | Common room | The tape, the coffee pot on it, Ellis's card and the coffee roster [10]. The trash rosters [5]. The housekeeping door and its two signs [4]. |
+| 6 | Officers' hall | The putting green at the far end, and KEEP OFF THE GRASS [11]. |
+| 7 | General's suite | Whitcomb's diary, the briefcase, the other boot [8]. |
+| 8 | Colonels' quarters | More of the diary's pages, picked up and passed around. Bets and apologies priced in corned beef. |
+| 9 | Committee room | The corned beef investigation [7], the grass file [11], and an empty folder: "Reports, Reading of". |
+| 10 | Air Force lounge | The comfortable chairs and the golf course memo [9]. |
+| 11 | North hall | Signs to everything, corrected by hand. |
+| 12 | Dining hall | Eleven seating charts [2]. The NCOs' holotape, at their table [6]. |
+| 13 | Kitchen | Spotless, still wrapped. MRE wrappers on the floor outside it. |
+| 14 | Ration warehouse | Empty shelves, then the wall of chicken stew [13]. Radroaches, the main fight. They haven't touched the stew either. |
+| 15 | NCO quarters | Thirty-six bunks made tight enough to bounce a cap off. Two are closer together than the rest. |
+| 16 | Sick bay | The ledger [14], the last duty roster [15], and Dacey's effects, with his key. |
+| 17 | Hydroponics | **New:** the only soil in the vault. Nothing was ever planted. Sixty-three graves: the first rows strictly by rank, the later ones just next to whoever they'd sat with. |
+| 18 | Housekeeping | Two desks, Pruitt, the corned beef, his last log [16]. Rusk's file. |
+| 19 | Back hall | A path worn in the floor. |
+| 20 | Communications | The avionics part, the printer, the filed reports [17], Teague's log [12]. |
+
+- **Enemies:** radroaches in 14 and one turret in 20, which a terminal in 18 shuts off. Nothing in 16, 17 or 18.
+- **The housekeeping door** can also be picked by a good enough lockpicker. They miss the order, not the ending.
+- **Cut:** the laundry. A sign in 11 points to it, and the door is sealed.
+
+**What the base game has:** the vault walls, halls, doors, lockers, bunks, signs (even "Hydroponics" and
+"Cafeteria") and the gear door; coffee pots, filing cabinets, graves, bones, pickup trucks and patio chairs.
+
+**What we'd have to make:** MRE cases and the two meals, the tape, the hand-corrected signs, the printer, and the
+jet ski. A search of the base game by name found no jet ski and no office printer.
+
+**To try out first:** opening the gear door with the Pip-Boy, and walkable ground (navmesh) for an interior this
+size, so Snuffy and the roaches can move.
+
+**For the author to decide:** the layout, the graves in hydroponics, and the key in the sick bay.
 
 ## Settled (the author, 2026-12-10)
 
