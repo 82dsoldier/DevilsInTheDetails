@@ -180,7 +180,7 @@ answer to Brannock's "Prior service?".
   - **Tell him he's past the limit for a corporal** and should have been put out around year 10: "I was rather
     hoping nobody would check."
 
-## Specialist Rusk gets out (proposed)
+## Specialist Rusk gets out (decided)
 
 A pre-war story in three pieces, two in the vault and one on the surface. Names are placeholders.
 
@@ -196,8 +196,7 @@ A pre-war story in three pieces, two in the vault and one on the surface. Names 
 - **On the surface:** the truck, the trailer and the jet ski, 210 years rusted, pulled up by the water somewhere
   the player can stumble on before or after the vault. A skeleton in a lawn chair, sunglasses on, a beer in its
   hand. The bonus is in the glove box. He had one day of it, and by the look of things it was a good one.
-- **Or he's alive:** a ghoul, still retired, still not sorry. Funnier to talk to, but the lawn chair says it
-  without a word.
+- **Open:** which water. He had a truck and most of a day, so it needn't be at Hanscom.
 - **Technical:** Fallout 4 has pickup trucks, but probably no jet ski; that would be a small model of our own.
 
 ## Settled (the author, 2026-12-10)
@@ -206,6 +205,7 @@ A pre-war story in three pieces, two in the vault and one on the surface. Names 
 - Some of the colonels are Air Force.
 - The robot is Private (later Corporal) Snuffy.
 - Captain Ellis is never "he" or "she".
+- Rusk is the skeleton in the lawn chair, not a ghoul.
 
 ## For the author to check
 
