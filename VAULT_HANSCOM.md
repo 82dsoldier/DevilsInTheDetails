@@ -277,9 +277,15 @@ test build (the gear door, the entry hall and Snuffy), after the weekend's playt
   unaggressive and essential, no stripes yet. His greeting and four answers are placeholders; the
   enlisted/officer lines come next.
 
-To get there in game: the double door on the command post's east wall, or `coc DevilsHanscomVault`.
+To get there in game: the double door on the command post's east wall, or `coc DevilsHanscomVault`. In game the cell is "Vault 66".
+
+- **Vault 66** (the author, 2026-12-11), after the 66th Air Base Wing, Hanscom's host unit. The gear
+  door, the gear room's "Vault" sign and the cell's name say 66, not 114 (`scripts/make_vault_number.py` paints it in vanilla's own
+  lettering; `scripts/esp/esp_vault_number.py` swaps the materials).
 
 ## Settled (the author, 2026-12-10)
+
+- The vault is **Vault 66**, for the 66th Air Base Wing (2026-12-11).
 
 - The same-grade feud is first sergeant against master sergeant, both E-8.
 - Some of the colonels are Air Force.

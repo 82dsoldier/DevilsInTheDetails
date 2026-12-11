@@ -2,7 +2,7 @@
 hall and Corporal Snuffy, to try out what the plan says to try first: opening the gear door with the
 Pip-Boy, and an interior the size of a vault for navmesh.
 
-  - a new interior cell DevilsHanscomVault ("Command Post Vault"), lit as Vault 114, laid out in
+  - a new interior cell DevilsHanscomVault ("Vault 66"), lit as Vault 114, laid out in
     Vault 114's own frame so its pieces can be copied as they stand
   - from Vault 114 (Park Street), unchanged: the gear door room, the gear door, its stairs and gate,
     the outer frame, the collision across the closed door, the Pip-Boy console and the furniture the
@@ -146,7 +146,7 @@ def local(x, y):
 _, cb = esm_body("CELL", V114)
 light = dict(sublist(cb))
 cell_fid = new_fid()
-cell_subs = [(b"EDID", z("DevilsHanscomVault")), (b"FULL", z("Command Post Vault")), (b"DATA", light[b"DATA"])]
+cell_subs = [(b"EDID", z("DevilsHanscomVault")), (b"FULL", z("Vault 66")), (b"DATA", light[b"DATA"])]
 for t in (b"XCLL", b"LTMP", b"XCLW", b"XCIM", b"XCMO", b"XCAS"):
     if t in light:
         cell_subs.append((t, light[t]))

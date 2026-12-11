@@ -184,6 +184,10 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
   in the room, corner trims at inside corners); Corporal Snuffy (`DevilsSnuffy`, a vanilla Mr. Handy) and
   his talk (`DevilsVaultTalk`). Run once, then `esp_group_order.py` and `make_silent_voice.py --install`.
   `esmcells.py` reads Fallout4.esm's interior cells for it.
+- **`esp_vault_number.py`**: the vault is Vault 66: a material swap for the gear door's number
+  (`DevilsVaultGearDoor66Swap`) on a copy of its base (`DevilsVltGearDoor66`), and the gear room's
+  swap (`DevilsVaultGearRoom66`: Vault 114's damage theme plus the "Vault" sign). Run once, after
+  `esp_vault_test.py`; the materials and textures are `make_vault_number.py --install`'s.
 - **`navpieces.py plugin.esp X,Y ...`**: which connected piece of Hanscom's navmesh each point is
   on (a library too): actors can only walk between points on the same piece.
 
