@@ -257,6 +257,28 @@ size, so Snuffy and the roaches can move.
 **Approved by the author:** the layout, the graves in hydroponics, and the key in the sick bay. Next: a small
 test build (the gear door, the entry hall and Snuffy), after the weekend's playtest.
 
+## The first test build (2026-12-11, untested)
+
+`scripts/esp/esp_vault_test.py`. What it's for: the plan's two things to try first.
+
+- **The gear door and the Pip-Boy.** Copied from Vault 114 (Park Street), the one vanilla vault whose door
+  is opened from outside by plugging in the Pip-Boy: the gear room, the door, the stairs, the console and
+  the spot the player stands in. Our script on the console (`DevilsVaultConsole.psc`) opens the door
+  itself, with the klaxon, and keeps it open. In power armor it skips the plug-in and just opens, as
+  vanilla's does.
+- **Room for navmesh.** Inside, the entry hall from the vault kit: one row four tiles wide across the gear
+  room's opening, then two tiles wide for three more, closed at the end for now. The gear door's walkway
+  runs 389 units into it, so the hall is centred on the walkway. No navmesh yet: that's the author's, in
+  the CK.
+- **Outside the door,** a bare concrete passage (Vault 75 does the same under its school), with a metal
+  door at the end. For this test that door goes straight out to Hanscom, on the command post's east
+  face: the lobby, police desk and records room come later.
+- **Corporal Snuffy** stands in the hall past the end of the walkway, facing the door: a vanilla Mr. Handy,
+  unaggressive and essential, no stripes yet. His greeting and four answers are placeholders; the
+  enlisted/officer lines come next.
+
+To get there in game: the double door on the command post's east wall, or `coc DevilsHanscomVault`.
+
 ## Settled (the author, 2026-12-10)
 
 - The same-grade feud is first sergeant against master sergeant, both E-8.

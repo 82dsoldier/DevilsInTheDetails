@@ -1143,6 +1143,9 @@ Story draft, for the author to mark up: [VAULT_HANSCOM.md](VAULT_HANSCOM.md).
   - **Mostly empty:** radroaches and a confused turret or two, fit for a low level. Not a trust task.
   - **How Nate learns of it:** Brannock's people found a vault door they can't open; his Pip-Boy can.
   - Open: what else is worth finding, the vault's number, what the leaders argued about (the author).
+- **First test build (2026-12-11, `esp_vault_test.py`, untested):** the gear door from Vault 114 opened
+  with the Pip-Boy, a concrete passage outside it with a door to the command post's east face, the entry
+  hall, and Corporal Snuffy with placeholder lines. Details in VAULT_HANSCOM.md.
 
 #### The black hats at night
 

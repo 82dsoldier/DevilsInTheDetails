@@ -176,8 +176,19 @@ Paths in some tools are the author's (the repo at `C:/source/repos/BraggMap`, th
 - **`esp_drive.py`**: the recruiting drive, part one: quest `DevilsDrive`, Brannock's ask, the "Recruit"
   perk and who it shows on, the trip's packages, aliases and markers. Run once, after
   `esp_leak_hints.py`; then `esp_group_order.py` and `make_silent_voice.py`.
+- **`esp_vault_test.py`**: the Hanscom vault's first test build: interior cell `DevilsHanscomVault`
+  laid out in Vault 114's frame, with Vault 114's gear door room, gear door, stairs, collision and Pip-Boy
+  console copied as they stand (the console on its own base, `DevilsVaultConsole`, with our script); a bare
+  concrete passage outside the door (vanilla `BldConc` kit) with a load door to the command post's east face;
+  the entry hall from the vault kit (`VltRmRes`, placed tile by tile: walls where a tile's neighbour isn't
+  in the room, corner trims at inside corners); Corporal Snuffy (`DevilsSnuffy`, a vanilla Mr. Handy) and
+  his talk (`DevilsVaultTalk`). Run once, then `esp_group_order.py` and `make_silent_voice.py --install`.
+  `esmcells.py` reads Fallout4.esm's interior cells for it.
 - **`navpieces.py plugin.esp X,Y ...`**: which connected piece of Hanscom's navmesh each point is
   on (a library too): actors can only walk between points on the same piece.
+
+Checking a layout without the game: `scripts/vault_preview.py out.png --esp plugin.esp --cell <editor ID>`
+draws an interior's pieces from above (walls dark, floors light, a 256 grid), from the real meshes.
 
 Compiling a script: copy it to the game's `Data/Scripts/Source/User` first. The compiler takes the
 copy there over one on the import path, and says it succeeded either way.
